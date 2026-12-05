@@ -110,7 +110,7 @@ def fam_list():
 
 def foot():
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
-    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a></span></div></footer>
+    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a> · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
 </body>
 </html>
 '''
@@ -125,6 +125,7 @@ def write(path, content):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Dunong", "url": BASE + "/",
        "logo": BASE + "/icon-512.png",
+       "sameAs": ["https://www.facebook.com/profile.php?id=61597358663423"],
        "description": "Libreng Bible-inspired na tools, games, reading practice at good news para sa mga Pilipino.",
        "subOrganization": [{"@type": "WebSite", "name": s["name"], "url": s["url"]} for s in STRANDS]}
 SITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong", "url": BASE + "/", "inLanguage": "fil",
@@ -471,7 +472,7 @@ about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
 <p>Ang Dunong ay personal na proyekto ng isang Pilipinong pastor na naglilingkod sa mga bata at pamilya sa urban poor na komunidad. Nagsimula ito sa pangangailangan sa sariling ministry: reading practice para sa mga bata, at mga tool na magpapagaan sa trabaho ng church. Ngayon, bukas na ito para sa lahat.</p>
 
 <h2>Makipag-ugnayan</h2>
-<p>May suggestion, nakitang mali, o gustong gamitin ang Dunong sa church o school ninyo? Mag-message sa amin sa Dunong Facebook page. Malugod naming tinatanggap ang feedback, lalo na mula sa mga teacher at pastor na gumagamit ng tools.</p>
+<p>May suggestion, nakitang mali, o gustong gamitin ang Dunong sa church o school ninyo? Mag-message sa amin sa <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>. Malugod naming tinatanggap ang feedback, lalo na mula sa mga teacher at pastor na gumagamit ng tools.</p>
 </article></div></main>
 ''' + foot()
 write("/tungkol/", about)
@@ -512,7 +513,7 @@ priv = head("Privacy Policy ng Dunong (dunong.org)",
 <p>Kapag may binago kami sa policy na ito, ia-update namin ang petsa sa itaas.</p>
 
 <h2>Makipag-ugnayan</h2>
-<p>May tanong tungkol sa privacy? Mag-message sa Dunong Facebook page.</p>
+<p>May tanong tungkol sa privacy? Mag-message sa <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>.</p>
 </article></div></main>
 ''' + foot()
 write("/privacy/", priv)
