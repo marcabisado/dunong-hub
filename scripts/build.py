@@ -153,7 +153,7 @@ home = head("Dunong: Libreng Tools, Bible Games, Reading Practice at Good News p
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
 <p>Libreng good news, church tools, reading practice at Bible games, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
-<p class="verse">“Ang salita mo'y ilawan sa aking mga paa, at liwanag sa aking landas.”<cite>Awit 119:105, Ang Biblia (1905)</cite></p>
+<p class="verse">“Ang marunong ay magliliwanag.”<cite>Daniel 12:3</cite></p>
 </div></div></section>
 <main class="lift"><div class="wrap">
 <div class="grid two" id="sites">
