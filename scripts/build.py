@@ -87,7 +87,7 @@ def head(title, desc, path, ld=None, og_type="website"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0e3533">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#14386c">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
@@ -100,7 +100,7 @@ def head(title, desc, path, ld=None, og_type="website"):
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="top"><a href="/"><img src="/assets/logo.svg" alt="" width="46" height="31">Dunong</a><nav aria-label="Pangunahing menu"><a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a></nav></header>
+<header class="top"><a href="/"><img src="/assets/logo-96.png" alt="" width="40" height="40">Dunong</a><nav aria-label="Pangunahing menu"><a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a></nav></header>
 '''
 
 
@@ -110,7 +110,7 @@ def fam_list():
 
 def foot():
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
-    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo.svg" alt="" width="36" height="24">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a></span></div></footer>
+    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a></span></div></footer>
 </body>
 </html>
 '''
@@ -149,7 +149,7 @@ def guide_cards():
 home = head("Dunong: Libreng Tools, Bible Games, Reading Practice at Good News para sa Pilipino",
             "Dunong ang tahanan ng Balitang Panalo, Dunong Agapay, Dunong Basa at Dunong Laro: libreng good news, church tools, Bible-based reading practice at Bible games para sa bawat Pilipino. Walang sign-up.",
             "/", [ORG, SITE]) + f'''<section class="hero"><div class="hero-in">
-<img class="hero-logo" src="/assets/logo.svg" alt="Dunong logo: isang sinaunang ilawang langis na may apoy" width="230" height="149">
+<img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
 <p>Libreng good news, church tools, reading practice at Bible games, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
