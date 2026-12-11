@@ -42,6 +42,15 @@ STRANDS = [
          items=[("The Shepherd Squad: Road to Zion", "https://laro.dunong.org/shepherd-squad/"),
                 ("Guides para sa magulang at teacher", "https://laro.dunong.org/guides/")],
          go="Maglaro na"),
+    dict(key="bantay", name="Dunong Bantay", emo="🛡️", c="#d9684f", url="https://bantay.dunong.org/",
+         host="bantay.dunong.org",
+         tag="Libreng gabay laban sa scam.",
+         desc="Simpleng paliwanag ng mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin. Sa Taglish at English.",
+         items=[("OTP at MPIN scam", "https://bantay.dunong.org/gabay/otp-mpin-scam"),
+                ("Task scam at pekeng online job", "https://bantay.dunong.org/gabay/task-job-scam"),
+                ("Pekeng ayuda at investment scam", "https://bantay.dunong.org/gabay/"),
+                ("Saan magre-report ng scam (1326)", "https://bantay.dunong.org/saan-magreport")],
+         go="Basahin ang mga gabay"),
 ]
 
 GUIDES = [
@@ -148,12 +157,12 @@ def guide_cards():
 
 
 home = head("Dunong: Libreng Tools, Bible Games, Reading Practice at Good News para sa Pilipino",
-            "Dunong ang tahanan ng Balitang Panalo, Dunong Agapay, Dunong Basa at Dunong Laro: libreng good news, church tools, Bible-based reading practice at Bible games para sa bawat Pilipino. Walang sign-up.",
+            "Dunong ang tahanan ng Balitang Panalo, Dunong Agapay, Dunong Basa, Dunong Laro at Dunong Bantay: libreng good news, church tools, Bible-based reading practice, Bible games at gabay laban sa scam para sa bawat Pilipino. Walang sign-up.",
             "/", [ORG, SITE]) + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
-<p>Libreng good news, church tools, reading practice at Bible games, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
+<p>Libreng good news, church tools, reading practice, Bible games at gabay laban sa scam, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
 <p class="verse">“Ang marunong ay magliliwanag.”<cite>Hango sa Daniel 12:3</cite></p>
 </div></div></section>
 <main class="lift"><div class="wrap">
@@ -191,6 +200,7 @@ others = "".join(
         ("balita", "Gabay ng Balitang Panalo", "https://balita.dunong.org/gabay/", "Paano i-claim ang benefits, ayuda at libreng serbisyo ng gobyerno."),
         ("agapay", "Guides ng Dunong Agapay", "https://agapay.dunong.org/guides/", "Sermon slides, online registration, Christmas raffle at certificate wording."),
         ("laro", "Guides ng Dunong Laro", "https://laro.dunong.org/guides/", "Paano laruin ang Shepherd Squad at gamitin ito sa VBS at Sunday School."),
+        ("bantay", "Gabay ng Dunong Bantay", "https://bantay.dunong.org/gabay/", "OTP scam, task scam, parcel scam, loan app, pekeng ayuda at iba pa, at saan magre-report."),
     ])
 idx_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides ng Dunong", "url": BASE + "/gabay/",
           "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{BASE}/gabay/{g['slug']}/"} for g in GUIDES]}
@@ -436,7 +446,7 @@ for g in GUIDES:
 about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Tungkol sa Dunong", "url": BASE + "/tungkol/"}
 strand_rows = "".join(f'<li><a href="{s["url"]}"><b>{s["emo"]} {s["name"]}</b></a> ({s["host"]}): {esc(s["tag"])} {esc(s["desc"])}</li>' for s in STRANDS)
 about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
-             "Ano ang Dunong, bakit ilawang langis ang logo, para kanino ang Balitang Panalo, Dunong Agapay, Dunong Basa at Dunong Laro, at ang mga prinsipyong sinusunod namin.",
+             "Ano ang Dunong, bakit ilawang langis ang logo, para kanino ang Balitang Panalo, Dunong Agapay, Dunong Basa, Dunong Laro at Dunong Bantay, at ang mga prinsipyong sinusunod namin.",
              "/tungkol/", [about_ld]) + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Tungkol</p>
 <h1>Tungkol sa Dunong</h1><p>Libreng tools, games, reading practice at good news, nakaugat sa Biblia at ginawa para sa mga Pilipino.</p></div></section>
 <main><div class="wrap"><article>
@@ -501,6 +511,7 @@ priv = head("Privacy Policy ng Dunong (dunong.org)",
 <li><a href="https://agapay.dunong.org/privacy/">Dunong Agapay</a></li>
 <li><a href="https://basa.dunong.org/">Dunong Basa</a></li>
 <li><a href="https://laro.dunong.org/privacy/">Dunong Laro</a></li>
+<li><a href="https://bantay.dunong.org/tungkol">Dunong Bantay</a></li>
 </ul>
 
 <h2>Advertising</h2>
