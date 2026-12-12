@@ -34,12 +34,6 @@ STRANDS_EN = {
                           ("Parcel, loan app and love scams, fake aid and more", "https://bantay.dunong.org/en/guides/"),
                           ("Where to report a scam (1326)", "https://bantay.dunong.org/en/report")],
                    go="Read the guides"),
-    "asenso": dict(tag="Free tools for business, savings and money.",
-                   desc="For sari-sari stores, carinderias, online sellers and every Filipino family that wants to get ahead. Free, easy to use, and no sign-up.",
-                   items=["Dunong Tinda: a free POS for sari-sari stores and carinderias", "Credit (utang) list, stock, profit and cash count, even offline",
-                          ("How to use Dunong Tinda", "https://asenso.dunong.org/guides/en/how-to-use-dunong-tinda/"),
-                          ("Guides on credit, pricing, profit and inventory", "https://asenso.dunong.org/guides/en/")],
-                   go="Open Dunong Asenso"),
 }
 
 
@@ -79,7 +73,7 @@ for g in GUIDES:
 
 EN_PATHS = ["/en/", "/en/guides/", "/en/about/", "/en/privacy/"] + [f"/en/guides/{g['en_slug']}/" for g in GUIDES]
 
-ORG_EN = dict(ORG, description="Free Bible-inspired tools, games, reading practice, business guides and good news for Filipinos.")
+ORG_EN = dict(ORG, description="Free Bible-inspired tools, games, reading practice and good news for Filipinos.")
 SITE_EN = dict(SITE, url=BASE + "/en/", inLanguage="en")
 
 
@@ -99,16 +93,16 @@ def en_guide_cards():
 
 
 TAGLISH_NOTE = ('<div class="box"><p><b>A note on language:</b> Most Dunong sites are written in Taglish (Tagalog mixed with English), '
-                'the way many Filipinos talk every day. Dunong Agapay, Dunong Laro, Dunong Bantay and Dunong Asenso also have English versions.</p></div>')
+                'the way many Filipinos talk every day. Dunong Agapay, Dunong Laro and Dunong Bantay also have English versions.</p></div>')
 
 # ---------------- Home ----------------
-home_en = head("Dunong: Free Tools, Bible Games, Reading Practice, Business Guides and Good News for Filipinos",
-               "Dunong is home to Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro, Dunong Bantay and Dunong Asenso: free good news, Bible-based reading practice, church tools, Bible games, guides against scams and tools for small businesses. No sign-up.",
+home_en = head("Dunong: Free Tools, Bible Games, Reading Practice and Good News for Filipinos",
+               "Dunong is home to Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro and Dunong Bantay: free good news, Bible-based reading practice, church tools, Bible games and guides against scams for every Filipino. No sign-up.",
                "/en/", [ORG_EN, SITE_EN], lang="en", alt="/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: a turquoise ancient oil lamp with a flame" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Wisdom and light for every Filipino</h1>
-<p>Free good news, reading practice, church tools, Bible games, guides against scams and tools for small businesses, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
+<p>Free good news, reading practice, church tools, Bible games and guides against scams, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
 <p class="verse">“Those who are wise will shine.”<cite>Inspired by Daniel 12:3</cite></p>
 </div></div></section>
 <main class="lift"><div class="wrap">
@@ -118,7 +112,7 @@ home_en = head("Dunong: Free Tools, Bible Games, Reading Practice, Business Guid
 
 <section class="sec" aria-labelledby="h-ano">
 <h2 id="h-ano">What is Dunong?</h2>
-<p class="lead">“Dunong” is the Tagalog word for wisdom. We made Dunong so families, teachers, tutors, churches and small businesses can use tools and materials that are usually paid or hard to use. Every site makes the same promise:</p>
+<p class="lead">“Dunong” is the Tagalog word for wisdom. We made Dunong so families, teachers, tutors and churches can use tools and materials that are usually paid or hard to use. Every site makes the same promise:</p>
 <div class="values">
 <div><b>Free</b><span>All tools, games and lessons cost nothing.</span></div>
 <div><b>No sign-up</b><span>Just open it and use it. No account or password to remember.</span></div>
@@ -148,7 +142,6 @@ others_en = "".join(
         ("agapay", "Dunong Agapay guides", "https://agapay.dunong.org/guides/", "Awitan, Awitan Presenter and Pangaral, lyrics on the livestream, sermon slides, online registration, Christmas raffles and certificate wording."),
         ("laro", "Dunong Laro guides", "https://laro.dunong.org/guides/", "How to play Shepherd Squad, run a Bible quiz bee or Bible Family Feud, and use the games in VBS and Sunday School."),
         ("bantay", "Dunong Bantay guides", "https://bantay.dunong.org/en/guides/", "OTP scams, task scams, parcel scams, loan apps, fake aid and more, and where to report them."),
-        ("asenso", "Dunong Asenso guides", "https://asenso.dunong.org/guides/en/", "Customer credit (utang), pricing and markup, carinderia profit, inventory, and starting a sari-sari store."),
     ])
 idx_ld_en = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dunong Guides", "url": BASE + "/en/guides/", "inLanguage": "en",
              "hasPart": [{"@type": "Article", "headline": g["en"]["title"], "url": f"{BASE}/en/guides/{g['en_slug']}/"} for g in GUIDES]}
@@ -396,7 +389,7 @@ for g in GUIDES:
 about_ld_en = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Dunong", "url": BASE + "/en/about/", "inLanguage": "en"}
 strand_rows_en = "".join(f'<li><a href="{s["url"]}"><b>{s["emo"]} {s["name"]}</b></a> ({s["host"]}): {esc(s["tag"])} {esc(s["desc"])}</li>' for s in SE)
 about_en = head("About Dunong: Why We Made It",
-                "What Dunong is, why our logo is an oil lamp, who Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro, Dunong Bantay and Dunong Asenso are for, and the principles we follow.",
+                "What Dunong is, why our logo is an oil lamp, who Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro and Dunong Bantay are for, and the principles we follow.",
                 "/en/about/", [about_ld_en], lang="en", alt="/tungkol/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/en/">Dunong</a> › About</p>
 <h1>About Dunong</h1><p>Free tools, games, reading practice and good news, rooted in the Bible and made for Filipinos.</p></div></section>
 <main><div class="wrap"><article>
@@ -417,7 +410,6 @@ about_en = head("About Dunong: Why We Made It",
 <li><b>Children and youth</b> who want to learn and grow, especially in communities with few resources.</li>
 <li><b>Parents, tutors and teachers</b> looking for simple, free materials.</li>
 <li><b>Pastors and church volunteers</b>, especially in small churches where a few people do everything.</li>
-<li><b>Small business owners</b>, like sari-sari stores and carinderias, who want to keep sales, credit and savings in order.</li>
 <li><b>Every Filipino</b> who wants to read good news from reliable sources.</li>
 </ul>
 
@@ -465,7 +457,6 @@ priv_en = head("Privacy Policy for Dunong (dunong.org)",
 <li><a href="https://basa.dunong.org/privacy/">Dunong Basa</a></li>
 <li><a href="https://laro.dunong.org/privacy/">Dunong Laro</a></li>
 <li><a href="https://bantay.dunong.org/tungkol">Dunong Bantay</a></li>
-<li><a href="https://asenso.dunong.org/privacy/">Dunong Asenso</a></li>
 </ul>
 
 <h2>Advertising</h2>
