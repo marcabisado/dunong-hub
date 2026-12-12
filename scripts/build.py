@@ -120,6 +120,7 @@ def fam_list():
 def foot():
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
     return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a> · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
