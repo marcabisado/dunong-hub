@@ -509,7 +509,7 @@ priv = head("Privacy Policy ng Dunong (dunong.org)",
 <ul>
 <li><a href="https://balita.dunong.org/privacy.html">Balitang Panalo</a></li>
 <li><a href="https://agapay.dunong.org/privacy/">Dunong Agapay</a></li>
-<li><a href="https://basa.dunong.org/">Dunong Basa</a></li>
+<li><a href="https://basa.dunong.org/privacy/">Dunong Basa</a></li>
 <li><a href="https://laro.dunong.org/privacy/">Dunong Laro</a></li>
 <li><a href="https://bantay.dunong.org/tungkol">Dunong Bantay</a></li>
 </ul>
