@@ -54,25 +54,25 @@ STRANDS = [
 ]
 
 GUIDES = [
-    dict(slug="libreng-tools-para-sa-maliit-na-church",
+    dict(slug="libreng-tools-para-sa-maliit-na-church", en_slug="free-digital-tools-for-small-churches",
          title="Libreng Digital Tools para sa Maliit na Church: Gabay para sa Pastor na Halos Mag-isa sa Trabaho",
          short="Libreng digital tools para sa maliit na church",
          desc="Paano gamitin ang libreng tools para sa certificates, IDs, registration, raffle at sermon slides, kahit ikaw lang ang gumagawa ng lahat sa church. May kalendaryo ng gamit sa buong taon.",
          blurb="Certificates, IDs, registration, raffle at sermon slides, kahit ikaw lang ang gumagawa. May kalendaryo para sa buong taon.",
          strand="agapay"),
-    dict(slug="paano-turuan-magbasa-ang-bata-sa-bahay",
+    dict(slug="paano-turuan-magbasa-ang-bata-sa-bahay", en_slug="teach-your-child-to-read-at-home",
          title="Paano Turuan Magbasa ang Bata sa Bahay: 15 Minuto Araw-araw",
          short="Paano turuan magbasa ang bata sa bahay",
          desc="Simpleng 15-minute routine para tulungan ang batang Grade 1 hanggang Grade 6 na bumilis at gumaling sa pagbasa sa bahay, gamit ang repeated reading at mga kuwento mula sa Biblia.",
          blurb="Isang simpleng routine para sa Grades 1 hanggang 6: warm-up, read-aloud, sabayang pagbasa at repeated reading.",
          strand="basa"),
-    dict(slug="paano-malaman-kung-totoo-ang-balita",
+    dict(slug="paano-malaman-kung-totoo-ang-balita", en_slug="how-to-tell-if-news-is-true",
          title="Paano Malaman Kung Totoo ang Balita: 7 Tanong Bago Mag-share",
          short="Paano malaman kung totoo ang balita",
          desc="Pitong simpleng tanong para malaman kung totoo ang balita o post bago mo i-share, at paano iwasan ang ayuda scams at pekeng announcements.",
          blurb="Pitong tanong bago mag-share, at paano iwasan ang pekeng ayuda announcements at scams.",
          strand="balita"),
-    dict(slug="paano-turuan-ang-bata-ng-biblia-sa-bahay",
+    dict(slug="paano-turuan-ang-bata-ng-biblia-sa-bahay", en_slug="teach-your-child-the-bible-at-home",
          title="Paano Turuan ang Bata ng Biblia sa Bahay: Simpleng Family Bible Time",
          short="Paano turuan ang bata ng Biblia sa bahay",
          desc="Isang 15-minute family Bible time na kaya ng kahit sinong magulang: kanta, kuwento, tanong, memory verse, dasal at laro. May gabay ayon sa edad at lingguhang plano.",
@@ -88,11 +88,35 @@ def esc(t):
     return html.escape(t, quote=True)
 
 
-def head(title, desc, path, ld=None, og_type="website"):
+def lang_switch(lang, path, alt):
+    tl, en = (path, alt) if lang == "fil" else (alt, path)
+    def a(href, code, label):
+        cur = ' aria-current="page"' if code == lang else ""
+        return f'<a href="{href}" lang="{code}" hreflang="{code}" data-lang="{code}"{cur}>{label}</a>'
+    return f'<div class="lang" role="group" aria-label="Wika / Language">{a(tl, "fil", "Tagalog")}{a(en, "en", "English")}</div>'
+
+
+def head(title, desc, path, ld=None, og_type="website", lang="fil", alt=None):
     url = BASE + path
+    en = lang == "en"
+    if alt:
+        tl_p, en_p = (alt, path) if en else (path, alt)
+        alts = (f'<link rel="alternate" hreflang="fil" href="{BASE}{tl_p}"><link rel="alternate" hreflang="en" href="{BASE}{en_p}">'
+                f'<link rel="alternate" hreflang="x-default" href="{BASE}{tl_p}">')
+        # Remembers the visitor's language choice and opens the matching page next time.
+        remember = ("<script>(function(){var k='dunong-lang';try{var p=localStorage.getItem(k);"
+                    f"if(p&&p!=='{lang}')location.replace('{alt}'+location.hash)}}catch(e){{}}"
+                    "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');"
+                    "if(a)try{localStorage.setItem(k,a.getAttribute('data-lang'))}catch(e){}})})()</script>")
+        switch = lang_switch(lang, path, alt)
+    else:
+        alts = remember = switch = ""
+    home_p = "/en/" if en else "/"
+    nav = (f'<a href="/en/#sites">Sites</a><a href="/en/guides/">Guides</a><a href="/en/about/">About</a>' if en else
+           '<a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a>')
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f'''<!DOCTYPE html>
-<html lang="fil">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,16 +124,18 @@ def head(title, desc, path, ld=None, og_type="website"):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
+{alts}
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Dunong">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:locale" content="fil_PH">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.png"><meta property="og:locale" content="{"en_US" if en else "fil_PH"}">
 <meta name="twitter:card" content="summary_large_image">
 {lds}
 {FONT}
 <link rel="stylesheet" href="/assets/site.css">
+{remember}
 </head>
 <body>
-<header class="top"><a href="/"><img src="/assets/logo-96.png" alt="" width="40" height="40">Dunong</a><nav aria-label="Pangunahing menu"><a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a></nav></header>
+<header class="top"><a href="{home_p}"><img src="/assets/logo-96.png" alt="" width="40" height="40">Dunong</a><nav aria-label="{"Main menu" if en else "Pangunahing menu"}">{nav}</nav>{switch}</header>
 '''
 
 
@@ -117,9 +143,11 @@ def fam_list():
     return "".join(f'<li><a href="{s["url"]}" style="--c:{s["c"]}"><b>{s["emo"]} {s["name"]}</b><span>{s["tag"]}</span></a></li>' for s in STRANDS)
 
 
-def foot():
+def foot(lang="fil"):
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
-    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span><a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a> · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
+    pages = ('<a href="/en/guides/">Guides</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a>' if lang == "en" else
+             '<a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a>')
+    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span>{pages} · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -159,7 +187,7 @@ def guide_cards():
 
 home = head("Dunong: Libreng Tools, Bible Games, Reading Practice at Good News para sa Pilipino",
             "Dunong ang tahanan ng Balitang Panalo, Dunong Agapay, Dunong Basa, Dunong Laro at Dunong Bantay: libreng good news, church tools, Bible-based reading practice, Bible games at gabay laban sa scam para sa bawat Pilipino. Walang sign-up.",
-            "/", [ORG, SITE]) + f'''<section class="hero"><div class="hero-in">
+            "/", [ORG, SITE], alt="/en/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
@@ -207,7 +235,7 @@ idx_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "
           "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{BASE}/gabay/{g['slug']}/"} for g in GUIDES]}
 gidx = head("Guides ng Dunong: Gabay para sa Magulang, Teacher at Pastor",
             "Praktikal na guides sa Taglish: pagtuturo ng pagbasa sa bahay, family Bible time, pag-check kung totoo ang balita, at libreng tools para sa maliit na church.",
-            "/gabay/", [idx_ld]) + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Guides</p>
+            "/gabay/", [idx_ld], alt="/en/guides/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Guides</p>
 <h1>Guides</h1><p>Praktikal na gabay sa Taglish para sa magulang, teacher, tutor at pastor.</p></div></section>
 <main><div class="wrap">
 <section class="sec" style="margin-top:36px"><div class="grid two">{guide_cards()}</div></section>
@@ -230,7 +258,7 @@ def guide_page(g, body, toc=None):
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/gabay/"},
         {"@type": "ListItem", "position": 3, "name": g["short"], "item": f"{BASE}/gabay/{g['slug']}/"}]}
     more = "".join(f'<a class="card" href="/gabay/{o["slug"]}/"><h3>{esc(o["short"])}</h3><p>{esc(o["blurb"])}</p></a>' for o in GUIDES if o is not g)
-    return head(g["title"], g["desc"], f"/gabay/{g['slug']}/", [ld, bc], "article") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › <a href="/gabay/">Guides</a></p>
+    return head(g["title"], g["desc"], f"/gabay/{g['slug']}/", [ld, bc], "article", alt=f"/en/guides/{g['en_slug']}/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › <a href="/gabay/">Guides</a></p>
 <h1>{esc(g["title"])}</h1><p>{esc(g["desc"])}</p><p class="meta">Huling update: {UPDATED_TL}</p></div></section>
 <main><div class="wrap"><article>
 {body}
@@ -448,7 +476,7 @@ about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Tun
 strand_rows = "".join(f'<li><a href="{s["url"]}"><b>{s["emo"]} {s["name"]}</b></a> ({s["host"]}): {esc(s["tag"])} {esc(s["desc"])}</li>' for s in STRANDS)
 about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
              "Ano ang Dunong, bakit ilawang langis ang logo, para kanino ang Balitang Panalo, Dunong Agapay, Dunong Basa, Dunong Laro at Dunong Bantay, at ang mga prinsipyong sinusunod namin.",
-             "/tungkol/", [about_ld]) + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Tungkol</p>
+             "/tungkol/", [about_ld], alt="/en/about/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Tungkol</p>
 <h1>Tungkol sa Dunong</h1><p>Libreng tools, games, reading practice at good news, nakaugat sa Biblia at ginawa para sa mga Pilipino.</p></div></section>
 <main><div class="wrap"><article>
 <h2>Ano ang Dunong?</h2>
@@ -459,7 +487,7 @@ about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
 <div class="vq">“Ang salita mo'y ilawan sa aking mga paa, at liwanag sa aking landas.”<cite>Awit 119:105, Ang Biblia (1905)</cite></div>
 <div class="vq">“Sapagka't ang Panginoon ay nagbibigay ng karunungan, sa kaniyang bibig nanggagaling ang kaalaman at kaunawaan.”<cite>Kawikaan 2:6, Ang Biblia (1905)</cite></div>
 
-<h2>Ang apat na bahagi ng Dunong</h2>
+<h2>Ang mga bahagi ng Dunong</h2>
 <ul>{strand_rows}</ul>
 
 <h2>Para kanino ito?</h2>
@@ -491,7 +519,7 @@ write("/tungkol/", about)
 # ---------------- Privacy ----------------
 priv = head("Privacy Policy ng Dunong (dunong.org)",
             "Paano hinahawakan ng dunong.org ang impormasyon mo: walang account, walang cookies sa main site, at paano ito naiiba sa bawat Dunong site.",
-            "/privacy/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Privacy</p>
+            "/privacy/", alt="/en/privacy/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Privacy</p>
 <h1>Privacy Policy</h1><p>Paano namin hinahawakan ang impormasyon mo sa dunong.org.</p><p class="meta">Huling update: {UPDATED_TL}</p></div></section>
 <main><div class="wrap"><article>
 <h2>Maikling buod</h2>
@@ -504,6 +532,7 @@ priv = head("Privacy Policy ng Dunong (dunong.org)",
 <h2>Anong impormasyon ang maaaring makolekta</h2>
 <p><b>Hosting.</b> Naka-host ang dunong.org sa GitHub Pages, at dumadaan ang domain sa Cloudflare. Gaya ng halos lahat ng website, maaaring awtomatikong mag-log ang mga serbisyong ito ng teknikal na impormasyon tulad ng IP address at uri ng browser para sa seguridad at operasyon. Sakop ito ng privacy policies ng GitHub at Cloudflare.</p>
 <p><b>Fonts.</b> Gumagamit ang site ng Google Fonts para sa font na “Outfit.” Kapag binuksan mo ang page, kinukuha ng browser mo ang font mula sa servers ng Google.</p>
+<p><b>Pinili mong wika.</b> Kapag pumili ka ng Tagalog o English sa language switch, tinatandaan ito ng browser mo sa device mo, para sa parehong wika bubukas ang susunod na page. Hindi ito ipinapadala sa amin.</p>
 
 <h2>Ang ibang Dunong sites</h2>
 <p>May sariling privacy page ang bawat site sa pamilya ng Dunong, dahil iba-iba ang ginagawa nila. Halimbawa, ang ilang tools sa Dunong Agapay ay nagtatabi ng tina-type mo sa device mo lang, at ang leaderboard sa Dunong Laro ay nagpapakita ng pangalang inilagay ng manlalaro. Basahin ang privacy page ng site na ginagamit mo:</p>
@@ -532,14 +561,17 @@ write("/privacy/", priv)
 
 # ---------------- 404 ----------------
 nf = head("Hindi makita ang page | Dunong", "Hindi namin makita ang page na hinahanap mo.", "/404.html").replace(
-    '<link rel="canonical" href="https://dunong.org/404.html">', '<meta name="robots" content="noindex">') + f'''<section class="pghero"><div class="in"><h1>Hindi namin makita ang page na ito</h1><p>Baka nalipat o mali ang link. Narito ang mga Dunong site:</p></div></section>
+    '<link rel="canonical" href="https://dunong.org/404.html">', '<meta name="robots" content="noindex">') + f'''<section class="pghero"><div class="in"><h1>Hindi namin makita ang page na ito</h1><p>Baka nalipat o mali ang link. Narito ang mga Dunong site:</p><p lang="en" style="margin-top:6px;font-size:16px">Page not found. <a href="/en/" style="color:var(--tq)">Go to the English home page ›</a></p></div></section>
 <main><div class="wrap"><ul class="fam">{fam_list()}</ul><p style="margin-top:20px"><a href="/">Bumalik sa dunong.org ›</a></p></div></main>
 ''' + foot()
 with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
     f.write(nf)
 
+# English pages (/en/) live in build_en.py and share this script's helpers and data.
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_en.py"), encoding="utf-8").read())
+
 # ---------------- sitemap / robots ----------------
-paths = ["/", "/gabay/", "/tungkol/", "/privacy/"] + [f"/gabay/{g['slug']}/" for g in GUIDES]
+paths = ["/", "/gabay/", "/tungkol/", "/privacy/"] + [f"/gabay/{g['slug']}/" for g in GUIDES] + EN_PATHS
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
