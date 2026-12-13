@@ -9,7 +9,7 @@ UPDATED_TL = "Disyembre 5, 2026"
 HOME_UPDATED = "2026-12-12"
 
 STRANDS = [
-    dict(key="balita", name="Balitang Panalo", emo="☀️", c="#ffb733", url="https://balita.dunong.org/",
+    dict(key="balita", name="Balitang Panalo", emo='<img class="si" src="/assets/strands/balita-128.png" alt="" width="128" height="128">', c="#ffb733", url="https://balita.dunong.org/",
          host="balita.dunong.org",
          tag="Good news para sa bawat Pilipino, araw-araw.",
          desc="Mabubuting balita mula sa official pages ng gobyerno, LGUs at news sites, isinulat sa simpleng Taglish. Laging may source, walang pulitika.",
@@ -17,7 +17,7 @@ STRANDS = [
                 ("Gabay sa benefits, ayuda at libreng serbisyo", "https://balita.dunong.org/gabay/"),
                 ("Kalendaryo ng holidays at long weekends", "https://balita.dunong.org/kalendaryo/")],
          go="Basahin ang good news"),
-    dict(key="basa", name="Dunong Basa", emo="📖", c="#63cccb", url="https://basa.dunong.org/",
+    dict(key="basa", name="Dunong Basa", emo='<img class="si" src="/assets/strands/basa-128.png" alt="" width="128" height="128">', c="#63cccb", url="https://basa.dunong.org/",
          host="basa.dunong.org",
          tag="Bible-based reading practice para sa mga bata.",
          desc="Para bumilis at gumaling sa pagbasa ang mga bata gamit ang mga kuwento at verses mula sa Biblia, sa kontekstong Pilipino. Para sa tutors, teachers at magulang.",
@@ -25,7 +25,7 @@ STRANDS = [
                 ("Progress ng bawat bata, may records para sa buong church o school", None),
                 ("Puwedeng i-install sa phone, gumagana kahit walang internet", None)],
          go="Simulan ang pagbasa"),
-    dict(key="agapay", name="Dunong Agapay", emo="⭐", c="#e3c786", url="https://agapay.dunong.org/",
+    dict(key="agapay", name="Dunong Agapay", emo='<img class="si" src="/assets/strands/agapay-128.png" alt="" width="128" height="128">', c="#e3c786", url="https://agapay.dunong.org/",
          host="agapay.dunong.org",
          tag="Libreng tools para sa church, school at iba pang organization.",
          desc="Mula sa songs at sermon hanggang sa church TV, certificates at schedule ng worship team. Walang sign-up, walang account, walang password na kailangang tandaan.",
@@ -39,7 +39,7 @@ STRANDS = [
                 ("Raffle Draw para sa church TV", "https://agapay.dunong.org/raffle/"),
                 ("Bible Illustrations para sa bata", "https://agapay.dunong.org/bible-illustrations/")],
          go="Buksan ang tools"),
-    dict(key="laro", name="Dunong Laro", emo="🎮", c="#8fcf6a", url="https://laro.dunong.org/",
+    dict(key="laro", name="Dunong Laro", emo='<img class="si" src="/assets/strands/laro-128.png" alt="" width="128" height="128">', c="#8fcf6a", url="https://laro.dunong.org/",
          host="laro.dunong.org",
          tag="Libreng Bible games para sa mga bata at kabataan.",
          desc="Laro na may aral mula sa Biblia, sa phone, tablet o computer, pati games para sa buong church group sa projector. Walang sign-up, at may leaderboard para sa VBS at Sunday School.",
@@ -50,7 +50,7 @@ STRANDS = [
                 ("Bible Quiz Bee sa projector", "https://laro.dunong.org/quizbee/"),
                 ("Guides para sa magulang at teacher", "https://laro.dunong.org/guides/")],
          go="Maglaro na"),
-    dict(key="bantay", name="Dunong Bantay", emo="🛡️", c="#d9684f", url="https://bantay.dunong.org/",
+    dict(key="bantay", name="Dunong Bantay", emo='<img class="si" src="/assets/strands/bantay-128.png" alt="" width="128" height="128">', c="#d9684f", url="https://bantay.dunong.org/",
          host="bantay.dunong.org",
          tag="Libreng gabay laban sa scam.",
          desc="Simpleng paliwanag ng mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin. Sa Taglish at English.",
@@ -140,7 +140,7 @@ def head(title, desc, path, ld=None, og_type="website", lang="fil", alt=None):
 <meta name="twitter:card" content="summary_large_image">
 {lds}
 {FONT}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=si">
 {remember}
 </head>
 <body>
