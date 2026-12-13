@@ -154,8 +154,8 @@ def fam_list():
 
 def foot(lang="fil"):
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
-    pages = ('<a href="/en/guides/">Guides</a> · <a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a>' if lang == "en" else
-             '<a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/privacy/">Privacy</a>')
+    pages = ('<a href="/en/guides/">Guides</a> · <a href="/en/about/">About</a> · <a href="/en/feedback/">Feedback</a> · <a href="/en/privacy/">Privacy</a>' if lang == "en" else
+             '<a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/feedback/">May mali o suggestion?</a> · <a href="/privacy/">Privacy</a>')
     return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span>{pages} · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
@@ -520,7 +520,7 @@ about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
 <p>Ang Dunong ay personal na proyekto ng isang Pilipinong pastor na naglilingkod sa mga bata at pamilya sa urban poor na komunidad. Nagsimula ito sa pangangailangan sa sariling ministry: reading practice para sa mga bata, at mga tool na magpapagaan sa trabaho ng church. Ngayon, bukas na ito para sa lahat.</p>
 
 <h2>Makipag-ugnayan</h2>
-<p>May suggestion, nakitang mali, o gustong gamitin ang Dunong sa church o school ninyo? Mag-message sa amin sa <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>. Malugod naming tinatanggap ang feedback, lalo na mula sa mga teacher at pastor na gumagamit ng tools.</p>
+<p>May suggestion, nakitang mali, o gustong gamitin ang Dunong sa church o school ninyo? <a href="/feedback/">Sabihin sa amin dito</a>, mag-email sa <a href="mailto:dunong.org@gmail.com">dunong.org@gmail.com</a>, o mag-message sa <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>. Malugod naming tinatanggap ang feedback, lalo na mula sa mga teacher at pastor na gumagamit ng tools.</p>
 </article></div></main>
 ''' + foot()
 write("/tungkol/", about)
@@ -579,8 +579,11 @@ with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
 # English pages (/en/) live in build_en.py and share this script's helpers and data.
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_en.py"), encoding="utf-8").read())
 
+# Feedback page (/feedback/, /en/feedback/) linked from every Dunong site
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "feedback.py"), encoding="utf-8").read())
+
 # ---------------- sitemap / robots ----------------
-paths = ["/", "/gabay/", "/tungkol/", "/privacy/"] + [f"/gabay/{g['slug']}/" for g in GUIDES] + EN_PATHS
+paths = ["/", "/gabay/", "/tungkol/", "/privacy/"] + [f"/gabay/{g['slug']}/" for g in GUIDES] + EN_PATHS + FEEDBACK_PATHS
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{BASE}{p}</loc><lastmod>{HOME_UPDATED if p in ('/', '/en/', '/gabay/', '/en/guides/', '/tungkol/', '/en/about/') else UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)

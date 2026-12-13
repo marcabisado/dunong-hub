@@ -426,7 +426,7 @@ about_en = head("About Dunong: Why We Made It",
 <p>Dunong is the personal project of a Filipino pastor who serves children and families in an urban poor community. It began with needs in his own ministry: reading practice for children, and tools to lighten church work. Now it is open to everyone.</p>
 
 <h2>Get in touch</h2>
-<p>Have a suggestion, found a mistake, or want to use Dunong in your church or school? Message us on the <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>. We welcome feedback, especially from teachers and pastors who use the tools.</p>
+<p>Have a suggestion, found a mistake, or want to use Dunong in your church or school? <a href="/en/feedback/">Tell us here</a>, email <a href="mailto:dunong.org@gmail.com">dunong.org@gmail.com</a>, or message the <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Dunong Facebook page</a>. We welcome feedback, especially from teachers and pastors who use the tools.</p>
 </article></div></main>
 ''' + foot("en")
 write("/en/about/", about_en)
