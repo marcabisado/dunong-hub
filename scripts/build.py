@@ -64,15 +64,15 @@ STRANDS = [
 
 GUIDES = [
     dict(slug="libreng-tools-para-sa-maliit-na-church", en_slug="free-digital-tools-for-small-churches",
-         title="Libreng Digital Tools para sa Maliit na Church: Gabay para sa Pastor na Halos Mag-isa sa Trabaho",
+         title="Libreng Digital Tools para sa Maliit na Church: Gabay sa Pastor",
          short="Libreng digital tools para sa maliit na church",
-         desc="Paano gamitin ang libreng tools para sa certificates, IDs, registration, raffle at sermon slides, kahit ikaw lang ang gumagawa ng lahat sa church. May kalendaryo ng gamit sa buong taon.",
+         desc="Libreng tools para sa certificates, IDs, registration, raffle at sermon slides, kahit ikaw lang ang gumagawa ng lahat sa church. May kalendaryo para sa buong taon.",
          blurb="Certificates, IDs, registration, raffle at sermon slides, kahit ikaw lang ang gumagawa. May kalendaryo para sa buong taon.",
          strand="agapay"),
     dict(slug="paano-turuan-magbasa-ang-bata-sa-bahay", en_slug="teach-your-child-to-read-at-home",
          title="Paano Turuan Magbasa ang Bata sa Bahay: 15 Minuto Araw-araw",
          short="Paano turuan magbasa ang bata sa bahay",
-         desc="Simpleng 15-minute routine para tulungan ang batang Grade 1 hanggang Grade 6 na bumilis at gumaling sa pagbasa sa bahay, gamit ang repeated reading at mga kuwento mula sa Biblia.",
+         desc="Simpleng 15-minute routine para bumilis at gumaling sa pagbasa ang batang Grade 1 hanggang 6 sa bahay, gamit ang repeated reading at kuwento mula sa Biblia.",
          blurb="Isang simpleng routine para sa Grades 1 hanggang 6: warm-up, read-aloud, sabayang pagbasa at repeated reading.",
          strand="basa"),
     dict(slug="paano-malaman-kung-totoo-ang-balita", en_slug="how-to-tell-if-news-is-true",
@@ -82,7 +82,7 @@ GUIDES = [
          blurb="Pitong tanong bago mag-share, at paano iwasan ang pekeng ayuda announcements at scams.",
          strand="balita"),
     dict(slug="paano-turuan-ang-bata-ng-biblia-sa-bahay", en_slug="teach-your-child-the-bible-at-home",
-         title="Paano Turuan ang Bata ng Biblia sa Bahay: Simpleng Family Bible Time",
+         title="Paano Turuan ang Bata ng Biblia sa Bahay: Family Bible Time",
          short="Paano turuan ang bata ng Biblia sa bahay",
          desc="Isang 15-minute family Bible time na kaya ng kahit sinong magulang: kanta, kuwento, tanong, memory verse, dasal at laro. May gabay ayon sa edad at lingguhang plano.",
          blurb="Kanta, kuwento, tanong, memory verse, dasal at laro sa loob ng 15 minuto, may gabay ayon sa edad.",
@@ -194,7 +194,7 @@ def guide_cards():
     return "".join(f'<a class="card" href="/gabay/{g["slug"]}/"><h3>{esc(g["short"])}</h3><p>{esc(g["blurb"])}</p><span class="go">Basahin ›</span></a>' for g in GUIDES)
 
 
-home = head("Dunong: Libreng Tools, Bible Games, Reading Practice at Good News para sa Pilipino",
+home = head("Dunong: Libreng Tools, Bible Games at Good News para sa Pilipino",
             "Dunong ang tahanan ng Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro at Dunong Bantay: libreng good news, Bible-based reading practice, church tools, Bible games at gabay laban sa scam para sa bawat Pilipino. Walang sign-up.",
             "/", [ORG, SITE], alt="/en/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">

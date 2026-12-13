@@ -48,7 +48,7 @@ SEK = {s["key"]: s for s in SE}
 
 GUIDES_EN = {
     "libreng-tools-para-sa-maliit-na-church": dict(
-        title="Free Digital Tools for Small Churches: A Guide for the Pastor Who Does Almost Everything",
+        title="Free Digital Tools for Small Churches: A Pastor's Guide",
         short="Free digital tools for small churches",
         desc="How to use free tools for certificates, IDs, registration, raffles and sermon slides, even when you do everything at church yourself. Includes a year-round calendar.",
         blurb="Certificates, IDs, registration, raffles and sermon slides, even if you do it all yourself. With a calendar for the whole year."),
@@ -63,7 +63,7 @@ GUIDES_EN = {
         desc="Seven simple questions to check whether a news story or post is true before you share it, and how to avoid aid scams and fake announcements.",
         blurb="Seven questions before you share, and how to avoid fake aid announcements and scams."),
     "paano-turuan-ang-bata-ng-biblia-sa-bahay": dict(
-        title="How to Teach Your Child the Bible at Home: A Simple Family Bible Time",
+        title="How to Teach Your Child the Bible at Home: Family Bible Time",
         short="How to teach your child the Bible at home",
         desc="A 15-minute family Bible time any parent can do: song, story, questions, memory verse, prayer and a game. With tips by age and a weekly plan.",
         blurb="Song, story, questions, memory verse, prayer and a game in 15 minutes, with tips by age."),
@@ -96,8 +96,8 @@ TAGLISH_NOTE = ('<div class="box"><p><b>A note on language:</b> Most Dunong site
                 'the way many Filipinos talk every day. Dunong Agapay, Dunong Laro and Dunong Bantay also have English versions.</p></div>')
 
 # ---------------- Home ----------------
-home_en = head("Dunong: Free Tools, Bible Games, Reading Practice and Good News for Filipinos",
-               "Dunong is home to Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro and Dunong Bantay: free good news, Bible-based reading practice, church tools, Bible games and guides against scams for every Filipino. No sign-up.",
+home_en = head("Dunong: Free Tools, Bible Games and Good News for Filipinos",
+               "Free good news, Bible-based reading practice, church tools, Bible games and scam guides for every Filipino, all in one place. No sign-up needed.",
                "/en/", [ORG_EN, SITE_EN], lang="en", alt="/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: a turquoise ancient oil lamp with a flame" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
