@@ -1,0 +1,39 @@
+{
+ "about": "Queue for the weekly guide-writing task. Each week: 2 guides from 2 different strands, taking the strand that waited longest (see 'last' dates). Status: todo -> drafted (PR open, waiting for the owner's approval) -> published (merged) or dropped. Add new ideas to the end of a strand's list.",
+ "strands": {
+  "asenso":  {"repo": "marcabisado/dunong-asenso", "site": "asenso.dunong.org", "last": null, "topics": [
+     {"title": "Emergency fund: magkano at saan itatabi", "status": "todo"},
+     {"title": "SSS PESO Fund (Personal Equity and Savings Option): paano magsimula", "status": "todo"},
+     {"title": "Paano iwasan ang investment scam: mga tanong bago maglabas ng pera", "status": "todo"},
+     {"title": "Digital bank savings: ano ang dapat tingnan (PDIC insurance, interest, tax)", "status": "todo"},
+     {"title": "Paano turuan ang anak tungkol sa pera", "status": "todo"}]},
+  "balita":  {"repo": "marcabisado/balitang-panalo", "site": "balita.dunong.org/gabay", "last": null, "topics": [
+     {"title": "PhilSys National ID: paano kumuha at gamitin", "status": "todo"},
+     {"title": "Voter registration: requirements at schedule", "status": "todo"},
+     {"title": "Senior citizen at PWD discount: magkano at saan", "status": "todo"}]},
+  "damayan": {"repo": "marcabisado/damayan", "site": "damayan.dunong.org", "last": null, "topics": [
+     {"title": "Tulong mula sa LGU kapag may namatay sa pamilya", "status": "todo"},
+     {"title": "Paano ibalita ang pagpanaw (text, post at tawag)", "status": "todo"},
+     {"title": "Pasasalamat pagkatapos ng libing: sulat at post", "status": "todo"}]},
+  "basa":    {"repo": "marcabisado/dunong-basa", "site": "basa.dunong.org", "last": null, "topics": [
+     {"title": "Reading sa bahay para sa Grades 1 to 3", "status": "todo"},
+     {"title": "Summer reading plan para sa bata", "status": "todo"},
+     {"title": "Pagbasa para sa adults na ngayon lang natututo", "status": "todo"}]},
+  "dunong":  {"repo": "marcabisado/dunong-hub", "site": "dunong.org/gabay", "last": null, "topics": [
+     {"title": "Ligtas na paggamit ng phone ng bata", "status": "todo"},
+     {"title": "Family devotion sa bahay: simpleng paraan", "status": "todo"}]},
+  "bantay":  {"repo": "marcabisado/dunong-bantay", "site": "bantay.dunong.org", "last": null, "topics": [
+     {"title": "Valentine at love scam (bago mag-Pebrero)", "status": "todo"},
+     {"title": "Graduation at job scam (Marso)", "status": "todo"},
+     {"title": "Travel at promo ticket scam (bago mag-summer)", "status": "todo"}]},
+  "presyo":  {"repo": "marcabisado/dunong-presyo", "site": "presyo.dunong.org", "last": null, "topics": [
+     {"title": "Tipid sa kuryente sa bahay: ano ang malaki ang konsumo", "status": "todo"},
+     {"title": "Paano basahin ang Meralco bill", "status": "todo"}]},
+  "agapay":  {"repo": "marcabisado/dunong-lingkod", "site": "agapay.dunong.org", "last": null, "topics": [
+     {"title": "VBS checklist gamit ang libreng tools", "status": "todo"},
+     {"title": "Graduation certificate wording (Sunday School at Bible class)", "status": "todo"}]},
+  "laro":    {"repo": "marcabisado/dunong-laro", "site": "laro.dunong.org", "last": null, "topics": [
+     {"title": "Holy Week Bible quiz night: paano ihanda", "status": "todo"},
+     {"title": "Valentine youth night games mula sa Biblia", "status": "todo"}]}
+ }
+}
