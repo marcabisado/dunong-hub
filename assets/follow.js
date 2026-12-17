@@ -10,7 +10,7 @@
     { k: 'yt', url: 'https://www.youtube.com/@dunong-ph',
       tl: ['Panoorin sa YouTube kung paano gamitin ang bawat libreng Dunong tool', 'Panoorin kami sa YouTube', 'Subscribe'],
       en: ['Watch short how-to videos for every free Dunong tool on YouTube', 'Watch us on YouTube', 'Subscribe'] },
-    { k: 'tt', url: '',
+    { k: 'tt', url: 'https://www.tiktok.com/@dunong.org',
       tl: ['Nasa TikTok na rin ang Dunong: mabilis na tips, libre, walang sign-up', 'Sundan kami sa TikTok', 'I-follow'],
       en: ['Dunong is on TikTok: quick tips, free, no sign-up', 'Follow us on TikTok', 'Follow'] },
     { k: 'ig', url: 'https://www.instagram.com/dunong.org86/',
