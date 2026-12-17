@@ -780,6 +780,84 @@
    "story": "Countdown sticker: \"Christmas party!\" + link sticker sa Raffle Draw"
   },
   {
+   "id": "b01",
+   "kind": "carousel",
+   "date": "2026-12-19",
+   "time": "9:00 PM",
+   "strand": "balita",
+   "bg": "bp-benefits",
+   "audience": "Every Filipino",
+   "pillar": "Balitang Panalo",
+   "topic": "Good news na may silbi",
+   "title": "Good news: year-end incentives ng government workers",
+   "cards": [
+    {
+     "t": "cover",
+     "pill": "BALITANG PANALO",
+     "head": "Government worker ka? May year-end incentives ka.",
+     "sub": "PEI, SRI at gratuity para sa COS at JO. I-swipe para malaman kung qualified ka."
+    },
+    {
+     "t": "point",
+     "label": "PEI",
+     "head": "₱5,000 Productivity Enhancement Incentive",
+     "body": [
+      "Para sa qualified na government employees sa national agencies, SUCs at covered GOCCs, pati military at uniformed personnel.",
+      "Buong ₱5,000 kung nasa serbisyo pa as of Nov. 30 at may at least 6 na buwan ng satisfactory service; prorated kung kulang.",
+      "Release: Dec. 15 hanggang Dec. 31 (DBM Budget Circular No. 2026-2)."
+     ]
+    },
+    {
+     "t": "point",
+     "label": "SRI",
+     "head": "Hanggang ₱20,000 Service Recognition Incentive",
+     "body": [
+      "Para sa civilian government employees, military at uniformed personnel (Administrative Order 52).",
+      "\"Hanggang\" ang halaga: depende sa eligibility at sa pondo ng ahensya."
+     ]
+    },
+    {
+     "t": "point",
+     "label": "COS AT JO",
+     "head": "Hanggang ₱10,000 one-time gratuity",
+     "body": [
+      "Para sa contract of service at job order workers (Administrative Order 51).",
+      "Kailangan: at least 6 na buwan ng satisfactory service as of Dec. 31, at may bisa pa ang kontrata sa Dec. 31."
+     ]
+    },
+    {
+     "t": "point",
+     "label": "TANDAAN",
+     "head": "Ang ahensya mo ang magre-release",
+     "body": [
+      "Walang kailangang i-claim online at walang dapat bayaran.",
+      "Wala pa rin pagdating ng Dec. 31? Itanong sa HR o accounting office ng inyong ahensya.",
+      "Mag-ingat sa text o link na nag-aalok na \"i-process\" ang bonus mo."
+     ]
+    },
+    {
+     "t": "end",
+     "head": "Araw-araw na good news na may silbi",
+     "url": "balita.dunong.org",
+     "line": "I-share sa kakilalang government worker."
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Year-end incentives ng government workers: PEI, SRI at gratuity",
+     "text": "Government worker ka ba, o may kakilala ka? 🎁 Ito ang year-end incentives ngayong Disyembre:\n\n• ₱5,000 PEI: release Dec. 15 hanggang Dec. 31 (DBM Budget Circular No. 2026-2)\n• Hanggang ₱20,000 SRI para sa civilian employees, military at uniformed personnel (AO 52)\n• Hanggang ₱10,000 gratuity para sa COS at JO workers na may 6 na buwang satisfactory service (AO 51)\n\nAng ahensya mismo ang magre-release; wala kang kailangang bayaran o i-claim online. Wala pa pagdating ng Dec. 31? Itanong sa HR o accounting.\n\nSources: Inquirer (PEI) at The Philippine Star (SRI at gratuity), via Balitang Panalo: https://balita.dunong.org\n\nLibre, walang sign-up, para sa Pilipino. #PEI #SRI #GovernmentWorkers #BalitangPanalo #Dunong"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Government worker ka? 🎁 I-swipe ➡️ PEI ₱5,000, SRI hanggang ₱20K, at gratuity hanggang ₱10K para sa COS at JO. Ahensya mo ang magre-release; walang babayaran. Sources: Inquirer at Philstar. Araw-araw na good news: link sa bio. Libre, walang sign-up, para sa Pilipino. #governmentemployee #yearendbonus #pei #sri #balitangpanalo #dunong"
+    },
+    "tt": {
+     "title": "Gov't worker ka? May year-end incentives ka 🎁",
+     "text": "PEI, SRI at gratuity, i-swipe! Walang babayaran, ahensya ang magre-release. Libre, walang sign-up, para sa Pilipino. #governmentemployee #yearendbonus #learnontiktok"
+    }
+   }
+  },
+  {
    "id": "i06",
    "kind": "image",
    "date": "2026-12-20",
@@ -1120,6 +1198,38 @@
     }
    },
    "voice": "Optional voice-over (ikaw, walang mukha): \"Alam mo ba na may libreng tools para sa church, para sa mga bata, at para hindi ka ma-scam? Walang bayad, walang sign-up. Puntahan lang ang dunong.org.\" I-record sa CapCut o sa editor ng TikTok/Reels at hinaan ang music."
+  },
+  {
+   "id": "b02",
+   "kind": "image",
+   "date": "2026-12-20",
+   "time": "9:00 PM",
+   "strand": "balita",
+   "bg": "bp-inspiring",
+   "audience": "Every Filipino",
+   "pillar": "Balitang Panalo",
+   "title": "Kuwentong Panalo: working student na nakabayad ng utang dahil sa SPES",
+   "layout": {
+    "pill": "KUWENTONG PANALO",
+    "head": "Estudyante, nangutang para sa OJT. Nabayaran niya dahil sa SPES.",
+    "sub": "Isang working student ng PUP Bansud sa Oriental Mindoro ang nangutang sa kamag-anak para sa medical exam at uniform. Sa kinita niya sa SPES ng DOLE, nabayaran niya ang utang, at kinilala siya bilang SPES Youth Achiever ng DOLE MIMAROPA.",
+    "items": [
+     "SPES: Special Program for Employment of Students ng DOLE",
+     "Tanungin ang PESO ng inyong LGU tungkol sa susunod na SPES"
+    ],
+    "ifs": 36,
+    "url": "balita.dunong.org"
+   },
+   "captions": {
+    "fb": {
+     "title": "Kuwentong Panalo: nabayaran ang utang dahil sa SPES",
+     "text": "Kuwentong panalo ngayong Linggo 🙌\n\nNangutang sa kamag-anak ang isang working student ng PUP Bansud para sa medical exam at uniform bago ang OJT. Sa kinita niya sa SPES (Special Program for Employment of Students) ng DOLE, nabayaran niya ang mga utang, at kinilala pa siya bilang SPES Youth Achiever ng DOLE MIMAROPA.\n\nMay estudyanteng kakilala? Ipaalam sa kanila ang SPES; magtanong sa PESO ng inyong LGU.\n\nSource: Philippine Information Agency (PIA MIMAROPA). Higit pang good news: https://balita.dunong.org\n\nLibre, walang sign-up, para sa Pilipino. #SPES #DOLE #KuwentongPanalo #BalitangPanalo #Dunong"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Kuwentong panalo 🙌 Working student sa Oriental Mindoro, nabayaran ang utang para sa OJT dahil sa SPES ng DOLE, at kinilala pa bilang SPES Youth Achiever. I-share sa estudyanteng kakilala! Source: PIA MIMAROPA. Libre, walang sign-up, para sa Pilipino. #spes #dole #workingstudent #goodnewsph #balitangpanalo #dunong"
+    }
+   }
   }
  ]
 }

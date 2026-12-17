@@ -33,3 +33,10 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 - A carousel post: `"kind": "carousel"`, `"pillar": "Gabay"`, `"topic"`, and `"cards"`: `cover` (pill, head, sub, img?), `point` (num or label, head, body list; "- " for bullets; big; note), `end` (head, url, line). 5 to 8 cards. Output: `<id>-1.jpg` … and `<id>.zip`.
 - Captions for carousels: fb, ig and tt (TikTok photo mode); no YouTube.
 - Facts only from the guide page itself (with its sources); never add numbers or dates the page doesn't state.
+
+## Balitang Panalo pillar (good news that teaches)
+
+- Source: `stories.json` in marcabisado/balitang-panalo. Pick stories that are educational, eye-opening or impactful: Benefits, Jobs & Economy, Education, Health, Infrastructure, Technology, Achievers, Inspiring, with a `howto` or `when` section when possible. Skip sales/promos, sports scores and anything political.
+- Use only the story's `summary`, `howto`, `when` and `note` (and its source URL if you need detail). Name the source in the caption. No private persons' full names.
+- Backgrounds: Balitang Panalo's own category backgrounds are in `kit/src/bg/bp-<category key>-v.jpg / -p.jpg` (bg key = the story's `bg`); set `"bg": "bp-<key>"`.
+- `"strand": "balita"`, `"pillar": "Balitang Panalo"`, audience "Every Filipino".

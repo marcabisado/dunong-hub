@@ -389,27 +389,35 @@ def render_carousel(post, outdir):
             y = text_block(d, (80, y), c.get("line", "I-save at i-share sa pamilya at kaibigan."), font("semi", 42), tx, 920, 1.3, "center") + 16
             text_block(d, (80, y), "Libre, walang sign-up, para sa Pilipino.", font("body", 36), ac, 920, 1.3, "center")
         else:
-            y = 150
-            if c.get("num"):
-                nf = font("head", 170); d.text((76, y - 30), str(c["num"]), font=nf, fill=ac); y += 190
-            if c.get("label"): y = pill(d, (80, y), c["label"], p, 36) + 40
-            f = fit_font(d, c["head"], "head", c.get("fs", 92), 920, 4)
-            y = text_block(d, (80, y), c["head"], f, tx, 920, 1.06) + 40
-            for para in c.get("body", []):
-                if para.startswith("- "):
-                    bs = c.get("bfs", 48)
-                    d.ellipse((84, y + bs * .45, 104, y + bs * .45 + 20), fill=ac)
-                    y = text_block(d, (128, y), para[2:], font("body", bs), tx, 872, 1.28) + 18
-                else:
-                    y = text_block(d, (80, y), para, font("body", c.get("bfs", 48)), tx, 920, 1.28) + 26
-            if c.get("big"):
-                y += 10; bf = fit_font(d, c["big"], "head", 96, 920, 3)
-                y = text_block(d, (80, y), c["big"], bf, ac, 920, 1.08) + 20
+            def draw_point(dd, k):
+                y = 150
+                if c.get("num"):
+                    nf = font("head", int(170 * k)); dd.text((76, y - 30), str(c["num"]), font=nf, fill=ac); y += int(190 * k)
+                if c.get("label"): y = pill(dd, (80, y), c["label"], p, 36) + 40
+                f = fit_font(dd, c["head"], "head", int(c.get("fs", 92) * k), 920, 4)
+                y = text_block(dd, (80, y), c["head"], f, tx, 920, 1.06) + 40
+                bs = int(c.get("bfs", 48) * k)
+                for para in c.get("body", []):
+                    if para.startswith("- "):
+                        dd.ellipse((84, y + bs * .45, 104, y + bs * .45 + 20), fill=ac)
+                        y = text_block(dd, (128, y), para[2:], font("body", bs), tx, 872, 1.28) + 18
+                    else:
+                        y = text_block(dd, (80, y), para, font("body", bs), tx, 920, 1.28) + 26
+                if c.get("big"):
+                    y += 10; bf = fit_font(dd, c["big"], "head", int(96 * k), 920, 3)
+                    y = text_block(dd, (80, y), c["big"], bf, ac, 920, 1.08) + 20
+                return y
+            k = 1.0
+            while k > 0.6:  # shrink until the card clears the footer
+                scratch = ImageDraw.Draw(Image.new("RGB", (w, h)))
+                if draw_point(scratch, k) <= h - (300 if c.get("note") else 170): break
+                k -= 0.06
+            draw_point(d, k)
             if c.get("note"): text_block(d, (80, h - 260), c["note"], font("body", 32), ac, 920, 1.3)
         # footer: brand, page count, swipe hint
         lg, m = logo(64); im.paste(lg, (80, h - 110), m)
         d.text((160, h - 106), NAMES[p], font=font("bold", 30), fill=tx)
-        d.text((160, h - 70), "Gabay · " + post.get("topic", "Para sa Pilipino"), font=font("body", 26), fill=ac)
+        d.text((160, h - 70), post.get("pillar", "Gabay") + " · " + post.get("topic", "Para sa Pilipino"), font=font("body", 26), fill=ac)
         pg = f"{i + 1}/{n}" + ("  Swipe \u00bb" if i < n - 1 else "")
         fp = font("bold", 30); d.text((w - 80 - d.textlength(pg, font=fp), h - 92), pg, font=fp, fill=tx)
         fn = os.path.join(outdir, f"{post['id']}-{i + 1}.jpg"); im.save(fn, quality=90); files.append(fn)
