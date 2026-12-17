@@ -70,7 +70,29 @@ def logo(size):
     m = Image.new("L", (size, size), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, size - 1, size - 1), size // 4, fill=255)
     return im, m
 
+BG_DIR = os.path.join(SRC, "bg")
+CUR_BG = {"key": None}  # set per post: post["bg"] or its strand
+
+def photo_bg(key, w, h):
+    """Themed photo background kit/src/bg/<key>-v.jpg (9:16) or -p.jpg (4:5), cover-cropped (keep top-right),
+    darkened a little so white text stays readable. None if the file is missing."""
+    if not key: return None
+    tall = h / w > 1.5
+    for n in ([f"{key}-v.jpg", f"{key}-p.jpg"] if tall else [f"{key}-p.jpg", f"{key}-v.jpg"]):
+        fp = os.path.join(BG_DIR, n)
+        if os.path.exists(fp):
+            im = Image.open(fp).convert("RGB"); sw, sh = im.size; sc = max(w / sw, h / sh)
+            im = im.resize((int(sw * sc + .5), int(sh * sc + .5)), Image.LANCZOS)
+            x0 = im.width - w; y0 = 0
+            im = np.asarray(im.crop((x0, y0, x0 + w, y0 + h))).astype(np.float32)
+            xx = np.linspace(0, 1, w, dtype=np.float32)[None, :, None]
+            shade = 0.80 - 0.42 * np.clip((xx - .15) / .85, 0, 1)   # darker on the left where the text sits
+            return Image.fromarray(np.clip(im * shade, 0, 255).astype(np.uint8))
+    return None
+
 def background(p, w=W, h=H):
+    ph = photo_bg(CUR_BG["key"], w, h)
+    if ph is not None: return ph
     bg, ac, tx, a2 = [np.array(rgb(c), np.float32) for c in PAL[p]]
     yy = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
     top = bg * 1.25 + 6; bot = bg * .72
@@ -278,6 +300,7 @@ def main():
     outdir = os.path.join(ROOT, "kit", "media", spec["id"]); os.makedirs(outdir, exist_ok=True)
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
+        CUR_BG["key"] = post.get("bg", post["strand"])
         if post["kind"] == "reel":
             render_reel(post, os.path.join(outdir, post["id"] + ".mp4"), music_offset=(i * 17) % 120)
         elif post["kind"] == "image":

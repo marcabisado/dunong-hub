@@ -16,4 +16,6 @@ Slide types for reels: `hook` (pill, head, sub), `screen` (img; phone shots scro
 
 Strands: agapay, laro, basa, bantay, presyo, dunong (hub). Dunong Asenso is not in the kit yet.
 
+Backgrounds: `kit/src/bg/<key>-v.jpg` (9:16, reels) and `<key>-p.jpg` (4:5, images), made in Gemini; a post uses `bg` if set, else its strand; missing files fall back to the gradient.
+
 Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
