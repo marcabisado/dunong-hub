@@ -1,0 +1,19 @@
+# Dunong Posting Kit (dunong.org/kit/)
+
+Private page (noindex, not linked) with every reel and image for the week, plus titles and captions per platform.
+
+- `kit/weeks/index.json`: list of weeks, newest first: `{id, label, start, end}`.
+- `kit/weeks/<id>.json`: the week spec. Each post: `id, kind (reel|image), date, time, strand, title, slides|layout, captions {fb, ig, tt, yt}, story?, voice?`.
+- `kit/src/`: real screenshots of the Dunong sites (webp) and the official logo. Re-capture when a site changes.
+- `kit/media/<id>/`: rendered files (`rNN.mp4`, `iNN.jpg`, and `-poster.jpg` previews). Keep only the latest 8 weeks of media so the site stays small; older weeks stay in the index with their captions only if their media is kept, so remove them from `index.json` when pruning.
+
+Build a week (needs ffmpeg, Pillow, numpy, opencv-python):
+
+    python3 scripts/kit/build.py kit/weeks/<id>.json            # everything
+    python3 scripts/kit/build.py kit/weeks/<id>.json r03 i02    # some posts
+
+Slide types for reels: `hook` (pill, head, sub), `screen` (img; phone shots scroll with `scroll:[a,b]`, desktop shots zoom with `focus:[x,y]`, `zoom`), `art` (cover art + head), `list` (head + items shown one by one), `end` (head, url, line). Image layout: pill, head, sub, items, img, crop:[x0,y0,x1,y1], url.
+
+Strands: agapay, laro, basa, bantay, presyo, dunong (hub). Dunong Asenso is not in the kit yet.
+
+Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).

@@ -1,0 +1,950 @@
+{
+ "id": "2026-12-17",
+ "label": "Week of Dec 17–20, 2026",
+ "start": "2026-12-17",
+ "end": "2026-12-20",
+ "note": "First week of the kit (Thu–Sun). From Sunday Dec 20, a new week appears here every Sunday, covering Monday to Sunday.",
+ "posts": [
+  {
+   "id": "r01",
+   "kind": "reel",
+   "date": "2026-12-17",
+   "time": "8:00 PM",
+   "strand": "bantay",
+   "title": "13th month pay scam: ingat ngayong Pasko",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "BABALA NGAYONG PASKO",
+     "head": "May text na \"i-claim ang 13th month pay mo dito\"?",
+     "sub": "Scam iyan. Ganito makikilala.",
+     "dur": 3.2
+    },
+    {
+     "t": "screen",
+     "img": "b13.webp",
+     "head": "Ganito ang itsura ng scam",
+     "scroll": [
+      0,
+      0.08
+     ],
+     "dur": 4
+    },
+    {
+     "t": "list",
+     "head": "Senyales na scam",
+     "items": [
+      "May link para \"i-claim\" ang 13th month pay",
+      "Pinapapalitan ang bank account mo sa payroll",
+      "Nagmamadali: \"hanggang 5 PM lang\"",
+      "Hinihingi ang OTP, MPIN o password"
+     ],
+     "ifs": 48,
+     "dur": 6.5
+    },
+    {
+     "t": "hook",
+     "head": "Ang 13th month pay ay galing mismo sa employer mo.",
+     "sub": "Dapat bayad on or before December 24, ayon sa DOLE. Walang link, walang fee, walang OTP.",
+     "fs": 90,
+     "dur": 4.2
+    },
+    {
+     "t": "end",
+     "head": "Basahin ang buong gabay",
+     "url": "bantay.dunong.org",
+     "line": "Libreng gabay laban sa scam, sa Taglish",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "13th month pay scam: ingat ngayong Pasko",
+     "text": "May nag-text na \"i-claim ang 13th month pay mo dito\"? Scam iyan. 🚫\n\nAng 13th month pay ay diretso mula sa employer mo, on or before December 24 ayon sa DOLE. Hindi mo kailangang mag-click ng link, magbayad ng fee o magbigay ng OTP.\n\nSenyales na scam: may link para i-claim, pinapapalitan ang bank account sa payroll, nagmamadali, at hinihingi ang OTP o MPIN.\n\nBuong gabay (kasama ang \"12 Scams of Christmas\" ng CICC): https://bantay.dunong.org/gabay/holiday-13th-month-scam\n\nI-share sa pamilya at katrabaho. 🙏 #13thMonthPay #ScamAlert #Pasko2026 #DunongBantay"
+    },
+    "ig": {
+     "cover": "13TH MONTH PAY SCAM",
+     "text": "Walang link para i-claim ang 13th month pay mo. 🚫 Galing iyan mismo sa employer, on or before Dec 24 (DOLE). Senyales ng scam: may link, pinapapalitan ang bank account, nagmamadali, hinihingi ang OTP. Buong gabay: link sa bio → Dunong Bantay. #13thmonthpay #scamalert #scamph #pasko #christmas2026 #ofw #pinoy #dunong"
+    },
+    "tt": {
+     "title": "13th month pay scam: huwag i-click!",
+     "text": "Walang link para i-claim ang 13th month pay 🚫 I-share sa katrabaho! #13thmonthpay #scamalert #scamph #pasko #learnontiktok"
+    },
+    "yt": {
+     "title": "13th Month Pay Scam: Paano Makikilala (Pasko 2026)",
+     "text": "Ang 13th month pay ay galing mismo sa employer, on or before December 24 ayon sa DOLE. Walang link, fee o OTP. Buong gabay: https://bantay.dunong.org/gabay/holiday-13th-month-scam #shorts #13thmonthpay #scamalert"
+    }
+   },
+   "story": "Poll: \"May natanggap ka na bang text tungkol sa 13th month pay?\" Oo / Wala pa + link sticker sa gabay"
+  },
+  {
+   "id": "i01",
+   "kind": "image",
+   "date": "2026-12-17",
+   "time": "9:00 PM",
+   "strand": "bantay",
+   "title": "12 Scams of Christmas ayon sa CICC",
+   "layout": {
+    "pill": "I-SAVE AT I-SHARE",
+    "head": "12 Scams of Christmas",
+    "sub": "Listahan ng CICC (Dec 11, 2026) ng mga scam na madalas ngayong Pasko",
+    "items": [
+     "Fake online shopping at sellers",
+     "Fake products at fake delivery",
+     "Man-in-the-middle: may sumisingit sa usapan",
+     "Love, investment at charity scams",
+     "Impersonation: kunwari HR, boss o bangko",
+     "Job, loan at travel scams"
+    ],
+    "ifs": 36,
+    "url": "bantay.dunong.org",
+    "img": "b13.webp",
+    "crop": [
+     0,
+     0.12,
+     1,
+     0.42
+    ]
+   },
+   "captions": {
+    "fb": {
+     "title": "12 Scams of Christmas ayon sa CICC",
+     "text": "Ngayong Pasko, ito ang 12 scam na binabantayan ng CICC: fake online shopping, fake sellers, fake products, fake delivery, man-in-the-middle, love scams, investment scams, charity scams, impersonation, job scams, loan scams at travel scams. 🎄🚫\n\nTip: bumili at magbayad sa loob lang ng app, huwag pumayag na \"sa GCash na lang para mas mura.\"\n\nBuong gabay: https://bantay.dunong.org/gabay/holiday-13th-month-scam #ScamAlert #Pasko2026 #DunongBantay"
+    },
+    "ig": {
+     "cover": "",
+     "text": "I-save bago mag-Christmas shopping! 🎄🚫 12 Scams of Christmas ayon sa CICC. Buong gabay: link sa bio → Dunong Bantay. #scamalert #scamph #christmasshopping #pasko #onlineshopping #pinoy #dunong"
+    }
+   }
+  },
+  {
+   "id": "i02",
+   "kind": "image",
+   "date": "2026-12-18",
+   "time": "9:00 AM",
+   "strand": "agapay",
+   "title": "Pagbati: libreng greeting cards para sa members",
+   "layout": {
+    "pill": "BAGO SA AGAPAY",
+    "head": "Greeting card para sa bawat member, in minutes",
+    "sub": "Birthday, anniversary, graduation, new baby, sympathy at iba pa. May photo, Bible verse at logo ng church.",
+    "img": "pagbati2.webp",
+    "crop": [
+     0,
+     0,
+     1,
+     0.36
+    ],
+    "url": "agapay.dunong.org/pagbati"
+   },
+   "captions": {
+    "fb": {
+     "title": "Pagbati: libreng greeting card maker para sa church",
+     "text": "Pastor, admin o social media volunteer ng church: may libreng Greeting Card Maker na! 🎂💍🎓\n\nBirthday, anniversary, board exam, graduation, new baby, welcome, get well, sympathy at thank-you cards, may photo, Bible verse at logo ng church. Square para sa Facebook, Story, o 16:9 para sa church TV. Puwede pang gumawa ng isang buwang cards mula sa Members list at i-download bilang ZIP.\n\nLibre at walang sign-up: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Birthday card ng bawat member, isang click lang 🎂 Photo, Bible verse at church logo. Square, Story o TV size. Libre, link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
+    }
+   }
+  },
+  {
+   "id": "r02",
+   "kind": "reel",
+   "date": "2026-12-18",
+   "time": "12:00 NN",
+   "strand": "laro",
+   "title": "Bible Henyo para sa Christmas party",
+   "slides": [
+    {
+     "t": "art",
+     "img": "henyo-title.webp",
+     "pill": "BAGONG LARO",
+     "head": "Pinoy Henyo, pero Bible edition!",
+     "sub": "Para sa Christmas party ng church, youth at pamilya.",
+     "dur": 3.6
+    },
+    {
+     "t": "list",
+     "head": "Paano laruin",
+     "items": [
+      "Hula ang isang player sa nakatagong salita mula sa Biblia",
+      "Partner: Oo, Hindi o Pwede lang ang sagot",
+      "May teams, timer at scores"
+     ],
+     "dur": 6
+    },
+    {
+     "t": "screen",
+     "img": "henyo-setup.webp",
+     "head": "I-type ang teams, tapos laro na sa projector o TV",
+     "focus": [
+      0.3,
+      0.58
+     ],
+     "zoom": 1.9,
+     "dur": 4
+    },
+    {
+     "t": "hook",
+     "head": "Group Mode sa projector, o Solo Mode sa phone.",
+     "sub": "May bagong salita bawat buwan.",
+     "fs": 96,
+     "dur": 3.2
+    },
+    {
+     "t": "end",
+     "head": "Bible Henyo",
+     "url": "laro.dunong.org/henyo",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Bible Henyo: libreng Christmas party game para sa church",
+     "text": "Naghahanap ng laro para sa Christmas party ng church? 🎄 Subukan ang Bible Henyo: Pinoy Henyo-style na hulaan, pero ang salita ay mula sa Biblia!\n\n🧠 Isa ang huhula, Oo, Hindi o Pwede lang ang sagot ng partner\n⏱️ May teams, timer at scores\n📺 Group Mode sa projector o TV, o Solo Mode sa phone\n\nLibre at walang sign-up: https://laro.dunong.org/henyo/ #BibleHenyo #ChristmasPartyGames #YouthMinistry #DunongLaro"
+    },
+    "ig": {
+     "cover": "BIBLE HENYO!",
+     "text": "Pinoy Henyo, Bible edition! 🧠🎄 Oo, Hindi o Pwede lang ang sagot. May teams, timer at scores. Libre, link sa bio → Dunong Laro. #biblehenyo #christmaspartygames #youthministry #sundayschool #pinoychristian #churchph #biblegames #dunong"
+    },
+    "tt": {
+     "title": "Pinoy Henyo pero Bible edition 😂",
+     "text": "Oo, Hindi, Pwede lang! Laro sa Christmas party ng church 🎄 Libre, link sa bio #biblehenyo #christmasparty #youthministry #churchtok #pinoychristian"
+    },
+    "yt": {
+     "title": "Bible Henyo: Libreng Pinoy Henyo-Style Bible Game",
+     "text": "Libreng Bible guessing game para sa church groups at pamilya: Oo, Hindi o Pwede lang ang sagot ng partner. Teams, timer at scores. https://laro.dunong.org/henyo/ #shorts #biblegames #christmasparty"
+    }
+   },
+   "story": "Quiz sticker: \"Anong salita ito? Oo / Hindi / Pwede\" + link sa Bible Henyo"
+  },
+  {
+   "id": "i03",
+   "kind": "image",
+   "date": "2026-12-18",
+   "time": "3:00 PM",
+   "strand": "presyo",
+   "title": "Krudo: DOE price range ngayong linggo",
+   "layout": {
+    "pill": "BAGO: DUNONG PRESYO",
+    "head": "Magkano ang diesel sa station niyo ngayong linggo?",
+    "sub": "Krudo: presyo sa bawat station sa Parañaque at lingguhang DOE price range sa Metro Manila.",
+    "img": "krudo-doe.webp",
+    "crop": [
+     0,
+     0,
+     1,
+     0.62
+    ],
+    "url": "presyo.dunong.org/krudo"
+   },
+   "captions": {
+    "fb": {
+     "title": "Krudo: saan pinakamura ang gas ngayon?",
+     "text": "Bago mag-full tank para sa biyahe ngayong Pasko, i-check muna ang presyo! ⛽\n\nKrudo ng Dunong Presyo: presyo ng diesel at gasolina sa bawat station sa Parañaque (mula sa report ng drivers) at ang lingguhang DOE price range sa Metro Manila. May mapa at listahan. Libre at walang sign-up.\n\nhttps://presyo.dunong.org/krudo/ #PresyoNgGas #Diesel #Gasolina #Paranaque #DunongPresyo"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Saan pinakamura ang gas ngayon? ⛽ Presyo sa bawat station sa Parañaque at DOE range sa Metro Manila. Libre, link sa bio → Dunong Presyo. #presyongas #diesel #gasolina #paranaque #metromanila #pinoydriver #dunong"
+    }
+   }
+  },
+  {
+   "id": "r03",
+   "kind": "reel",
+   "date": "2026-12-18",
+   "time": "6:00 PM",
+   "strand": "agapay",
+   "title": "Pagbati: isang buwang birthday cards sa isang ZIP",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "PARA SA CHURCH ADMIN",
+     "head": "Sino ang gumagawa ng birthday greetings sa church niyo?",
+     "sub": "Ito na ang shortcut.",
+     "dur": 3
+    },
+    {
+     "t": "screen",
+     "img": "pagbati.webp",
+     "head": "Pagbati: libreng Greeting Card Maker",
+     "scroll": [
+      0,
+      0.3
+     ],
+     "dur": 4.2
+    },
+    {
+     "t": "screen",
+     "img": "pagbati2.webp",
+     "head": "Pumili ng okasyon: birthday, kasal, graduation, new baby at iba pa",
+     "scroll": [
+      0.15,
+      0.75
+     ],
+     "dur": 4.5
+    },
+    {
+     "t": "screen",
+     "img": "pagbati-d.webp",
+     "head": "Square para sa FB, Story, o 16:9 para sa church TV",
+     "focus": [
+      0.27,
+      0.55
+     ],
+     "zoom": 1.6,
+     "dur": 4
+    },
+    {
+     "t": "hook",
+     "head": "Isang buwang cards mula sa Members list.",
+     "sub": "I-download bilang ZIP at i-schedule sa Facebook Page.",
+     "fs": 96,
+     "dur": 3.4
+    },
+    {
+     "t": "end",
+     "head": "Pagbati",
+     "url": "agapay.dunong.org/pagbati",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Isang buwang birthday cards para sa church members, isang ZIP lang",
+     "text": "Church admin, ito na ang shortcut sa birthday greetings! 🎂\n\nSa Pagbati, i-paste o i-import ang Members list, tapos gawin ang lahat ng birthday at anniversary cards ng buwan. May photo, Bible verse at logo ng church. I-download bilang ZIP at i-schedule sa Facebook Page.\n\nMay birthday, anniversary, board exam, graduation, new baby, welcome, get well, sympathy at thank-you cards. Libre, walang sign-up: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
+    },
+    "ig": {
+     "cover": "BIRTHDAY CARDS NG BUONG BUWAN",
+     "text": "Isang buwang birthday cards ng church members, isang ZIP lang 🎂 Photo, Bible verse at logo. Libre at walang sign-up. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #churchph #pinoychristian #canvaalternative #dunong"
+    },
+    "tt": {
+     "title": "Church admin hack: buong buwang birthday cards",
+     "text": "Isang ZIP lang ang birthday cards ng buong buwan 🎂 Libre, link sa bio #churchtok #churchmedia #pinoychristian #churchadmin"
+    },
+    "yt": {
+     "title": "Libreng Greeting Card Maker para sa Church (Pagbati)",
+     "text": "Birthday, anniversary, graduation at iba pang cards para sa church members, may photo, Bible verse at logo. Isang buwang cards sa isang ZIP. https://agapay.dunong.org/pagbati/ #shorts #churchmedia"
+    }
+   }
+  },
+  {
+   "id": "r04",
+   "kind": "reel",
+   "date": "2026-12-18",
+   "time": "8:00 PM",
+   "strand": "agapay",
+   "title": "Certificate Maker: year-end recognition in minutes",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "YEAR-END RECOGNITION",
+     "head": "50 certificates para sa Christmas program? Kaya in 5 minutes.",
+     "dur": 3.2
+    },
+    {
+     "t": "screen",
+     "img": "cert-pick.webp",
+     "head": "Pumili sa 12 templates",
+     "focus": [
+      0.5,
+      0.6
+     ],
+     "zoom": 1.5,
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "cert-names.webp",
+     "head": "I-paste ang lahat ng pangalan, isang beses lang",
+     "focus": [
+      0.4,
+      0.32
+     ],
+     "zoom": 2.0,
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "cert-preview.webp",
+     "head": "Isang certificate bawat tao, may logo at hanggang 4 na pirma",
+     "focus": [
+      0.5,
+      0.38
+     ],
+     "zoom": 1.25,
+     "dur": 4
+    },
+    {
+     "t": "end",
+     "head": "Certificate Maker",
+     "url": "agapay.dunong.org/certificate",
+     "line": "Print o PDF · Libre · Walang sign-up",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Libreng Certificate Maker para sa Christmas program",
+     "text": "Year-end recognition sa church, Sunday School o school? 🏅 Sa libreng Certificate Maker, i-paste ang lahat ng pangalan at isang certificate bawat tao ang lalabas, may logo, date, place at hanggang 4 na pirma.\n\n12 templates: generic, baptismal, VBS, Bible class graduation, appreciation at iba pa. Print o i-download bilang PDF.\n\nhttps://agapay.dunong.org/certificate/ #CertificateMaker #ChristmasProgram #SundaySchool #DunongAgapay"
+    },
+    "ig": {
+     "cover": "50 CERTIFICATES, 5 MINUTES",
+     "text": "Christmas program certificates, isang paste lang ng names 🏅 12 templates, logo at hanggang 4 na pirma. Libre, link sa bio → Dunong Agapay. #certificate #christmasprogram #sundayschool #teacherph #churchph #dunong"
+    },
+    "tt": {
+     "title": "50 certificates in 5 minutes 🏅",
+     "text": "Libreng Certificate Maker, isang paste lang ng names! Link sa bio #teachertok #certificate #sundayschool #churchtok"
+    },
+    "yt": {
+     "title": "Libreng Certificate Maker: 12 Templates, Bulk Names",
+     "text": "Isang certificate bawat pangalan, may logo at hanggang 4 na pirma. Print o PDF. https://agapay.dunong.org/certificate/ #shorts #certificate"
+    }
+   }
+  },
+  {
+   "id": "i04",
+   "kind": "image",
+   "date": "2026-12-19",
+   "time": "9:00 AM",
+   "strand": "agapay",
+   "title": "Tunog: soundcheck gamit ang isang phone",
+   "layout": {
+    "pill": "PARA SA SOUND TEAM",
+    "head": "Isang phone lang, maayos na ang sound tuwing Sunday",
+    "sub": "Tunog: i-check ang bawat instrument, ang lakas ng tunog sa hall, at tandaan ang Sunday na tama ang tunog.",
+    "img": "tunog.webp",
+    "crop": [
+     0,
+     0.08,
+     1,
+     0.62
+    ],
+    "url": "agapay.dunong.org/sound"
+   },
+   "captions": {
+    "fb": {
+     "title": "Tunog: libreng soundcheck app para sa worship team",
+     "text": "Sound team, bago ang Christmas Sunday: ilagay ang phone sa gitna ng congregation at pindutin ang Makinig. 🎚️\n\nTunog: i-check isa-isa ang bawat instrument, tingnan kung malinaw ang banda, panatilihin ang tamang lakas sa hall, at tandaan ang Sunday na tama ang tunog para pareho bawat linggo. Isang phone, walang sign-up.\n\nhttps://agapay.dunong.org/sound/ · Quick start: https://agapay.dunong.org/guides/tunog-quick-start/ #SoundTeam #WorshipTeam #ChurchSound #DunongAgapay"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Soundcheck gamit ang isang phone 🎚️ Para pareho ang tunog bawat Sunday. Libre, link sa bio → Dunong Agapay. #churchsound #soundteam #worshipteam #audioengineer #pinoychristian #dunong"
+    }
+   }
+  },
+  {
+   "id": "r05",
+   "kind": "reel",
+   "date": "2026-12-19",
+   "time": "12:00 NN",
+   "strand": "agapay",
+   "title": "Sermon to slides: Pangaral para sa Christmas Sunday",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "PARA SA PASTOR",
+     "head": "Christmas Sunday bukas. Wala pang verse slides?",
+     "dur": 3
+    },
+    {
+     "t": "screen",
+     "img": "pangaral.webp",
+     "head": "I-upload ang sermon: Word, PDF o text",
+     "scroll": [
+      0,
+      0.25
+     ],
+     "dur": 4
+    },
+    {
+     "t": "hook",
+     "head": "Bawat Bible verse sa sermon, may sariling slide.",
+     "sub": "KJV, Berean Standard Bible o Ang Biblia 1905. Puwedeng dalawang version sa isang slide.",
+     "fs": 92,
+     "dur": 4.2
+    },
+    {
+     "t": "screen",
+     "img": "pres-verse.webp",
+     "head": "Ipakita sa church TV gamit ang Awitan Presenter",
+     "focus": [
+      0.8,
+      0.28
+     ],
+     "zoom": 2.0,
+     "dur": 4
+    },
+    {
+     "t": "end",
+     "head": "Pangaral",
+     "url": "agapay.dunong.org/sermon-slides",
+     "line": "O i-download bilang PowerPoint o PDF · Libre",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Sermon to slides in one minute: Pangaral",
+     "text": "Pastor, Christmas Sunday na bukas. 🎄 I-upload ang sermon mo (Word, PDF o text) sa Pangaral at bawat Bible verse ay may sariling slide, ayon sa pagkakasunod. Ang bold na main points ay may slides din.\n\nKJV, Berean Standard Bible o Ang Biblia 1905, o dalawang version sa isang slide. Ipakita sa church TV o i-download bilang PowerPoint o PDF.\n\nLibre at walang sign-up: https://agapay.dunong.org/sermon-slides/ #Pastor #SermonSlides #ChurchMedia #DunongAgapay"
+    },
+    "ig": {
+     "cover": "SERMON → SLIDES",
+     "text": "I-upload ang sermon, lahat ng verses may slide na 📖 KJV, BSB o Ang Biblia 1905. TV, PowerPoint o PDF. Libre, link sa bio → Dunong Agapay. #pastor #sermon #churchmedia #worshipteam #pinoychristian #churchph #dunong"
+    },
+    "tt": {
+     "title": "Pastor hack: sermon to slides 📖",
+     "text": "I-upload ang sermon, lahat ng verses may slide na. Libre, link sa bio #pastortok #churchtok #churchmedia #pinoychristian"
+    },
+    "yt": {
+     "title": "Sermon to Bible Verse Slides in One Minute (Pangaral)",
+     "text": "I-upload ang sermon (Word, PDF o text) at bawat verse ay may slide. KJV, BSB, Ang Biblia 1905. PowerPoint o PDF. https://agapay.dunong.org/sermon-slides/ #shorts #pastor #sermon"
+    }
+   },
+   "story": "\"Pastor, tapos na ba ang slides para bukas?\" + link sticker sa Pangaral"
+  },
+  {
+   "id": "i05",
+   "kind": "image",
+   "date": "2026-12-19",
+   "time": "3:00 PM",
+   "strand": "agapay",
+   "title": "Takda: schedule ng worship team sa isang click",
+   "layout": {
+    "pill": "CHRISTMAS SERVICES",
+    "head": "Sino ang naka-schedule sa Christmas Eve service?",
+    "sub": "Takda: punuin ang bawat Sunday nang patas sa isang click, may babala kapag doble ang pangalan, at picture para sa Messenger.",
+    "img": "takda.webp",
+    "crop": [
+     0,
+     0.06,
+     1,
+     0.6
+    ],
+    "url": "agapay.dunong.org/scheduler"
+   },
+   "captions": {
+    "fb": {
+     "title": "Takda: libreng worship team schedule maker",
+     "text": "Maraming service ngayong Disyembre, kaya madaling madoble ang pangalan! 📅\n\nSa Takda, ilista ang speakers, worship leaders, emcees at musicians, tapos punuin ang bawat Sunday nang patas sa isang click. May babala kapag doble ang pangalan sa church at sa ibang activities. May special events, fixed assignments, days off, at picture para sa Messenger.\n\nLibre at walang sign-up: https://agapay.dunong.org/scheduler/ #WorshipTeam #ChurchSchedule #DunongAgapay"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Christmas services schedule, isang click 📅 May babala kapag doble ang pangalan. Libre, link sa bio → Dunong Agapay. #worshipteam #churchschedule #worshipleader #pinoychristian #churchph #dunong"
+    }
+   }
+  },
+  {
+   "id": "r06",
+   "kind": "reel",
+   "date": "2026-12-19",
+   "time": "6:00 PM",
+   "strand": "laro",
+   "title": "Bible Sino Ako? at Bible Climb: bagong laro",
+   "slides": [
+    {
+     "t": "art",
+     "img": "sinoako-title.webp",
+     "pill": "BAGONG LARO",
+     "head": "Sino Ako? Hulaan mula sa 5 clues.",
+     "sub": "Mas maagang hula, mas malaking points.",
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "sinoako-setup.webp",
+     "head": "Tao sa Biblia (Sino Ako?) o bagay, lugar at pangyayari (Ano Ako?)",
+     "focus": [
+      0.5,
+      0.7
+     ],
+     "zoom": 1.8,
+     "dur": 4.2
+    },
+    {
+     "t": "art",
+     "img": "climb-title.webp",
+     "pill": "BAGONG LARO",
+     "head": "Bible Climb: 15 hakbang pataas",
+     "sub": "Millionaire-style, may lifelines, safe steps at leaderboard.",
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "climb-setup.webp",
+     "head": "300 ready-made na tanong",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "zoom": 1.5,
+     "dur": 3.6
+    },
+    {
+     "t": "end",
+     "head": "Dunong Laro",
+     "url": "laro.dunong.org",
+     "line": "Group Mode sa projector · Solo Mode sa phone · Libre",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Dalawang bagong Bible games: Sino Ako? at Bible Climb",
+     "text": "Dalawang bagong laro sa Dunong Laro para sa Christmas party at Sunday School! 🎮\n\n❓ Bible Sino Ako?: hulaan ang tao sa Biblia (o bagay, lugar at pangyayari) mula sa hanggang 5 clues. Mas maagang hula, mas malaking points.\n🪜 Bible Climb: Millionaire-style na quiz, 15 hakbang ng palalim na tanong, may lifelines, safe steps at leaderboard.\n\nGroup Mode sa projector o TV, o Solo Mode sa phone. Libre at walang sign-up: https://laro.dunong.org/ #BibleGames #SundaySchool #YouthMinistry #DunongLaro"
+    },
+    "ig": {
+     "cover": "2 BAGONG BIBLE GAMES",
+     "text": "Sino Ako? at Bible Climb, bago sa Dunong Laro! 🎮 Para sa Christmas party, youth at Sunday School. Libre, link sa bio. #biblegames #sundayschool #youthministry #christmaspartygames #biblequiz #pinoychristian #dunong"
+    },
+    "tt": {
+     "title": "Sino ako? 5 clues lang 🤔",
+     "text": "Hulaan ang tao sa Biblia! Bagong libreng Bible games, link sa bio #biblequiz #churchtok #youthministry #pinoychristian"
+    },
+    "yt": {
+     "title": "Bible Sino Ako? at Bible Climb: Bagong Libreng Bible Games",
+     "text": "Clue-by-clue na hulaan at Millionaire-style Bible quiz, para sa church groups sa projector o solo sa phone. https://laro.dunong.org/ #shorts #biblegames"
+    }
+   }
+  },
+  {
+   "id": "r07",
+   "kind": "reel",
+   "date": "2026-12-19",
+   "time": "8:00 PM",
+   "strand": "agapay",
+   "title": "Raffle Draw: Christmas party sa church TV",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "CHRISTMAS PARTY",
+     "head": "Bunutan sa bowl? Sa TV na ang raffle ngayong taon.",
+     "dur": 3
+    },
+    {
+     "t": "screen",
+     "img": "raf-win1.webp",
+     "head": "Wheel, slot o name flash",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.15,
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "raf-win2.webp",
+     "head": "Hanggang 3 sabay na draw: Adults, Youth, Children",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.15,
+     "dur": 3.8
+    },
+    {
+     "t": "screen",
+     "img": "raf-redraw.webp",
+     "head": "Wala ang nanalo? Draw ulit.",
+     "focus": [
+      0.45,
+      0.6
+     ],
+     "zoom": 1.3,
+     "dur": 3.4
+    },
+    {
+     "t": "end",
+     "head": "Raffle Draw",
+     "url": "agapay.dunong.org/raffle",
+     "line": "Full screen sa church TV · Libre · Walang watermark",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Libreng Raffle Draw para sa church Christmas party",
+     "text": "Christmas party na ng church niyo? 🎄 'Wag na mag-bunutan sa bowl. Libreng Raffle Draw para sa church TV: hanggang 3 sabay na draw (Adults, Youth, Children), wheel, slot o name flash, drum roll at winner sounds, at full screen na kitang-kita ng lahat ang pangalan ng nanalo.\n\nWalang sign-up: https://agapay.dunong.org/raffle/ · Guide: https://agapay.dunong.org/guides/church-christmas-raffle/ #ChristmasParty #RaffleDraw #DunongAgapay"
+    },
+    "ig": {
+     "cover": "RAFFLE SA TV, LIBRE!",
+     "text": "Raffle sa church Christmas party, sa TV na! 🎄 3 sabay na draw, wheel o slot. Libre at walang sign-up. Link sa bio → Dunong Agapay. #christmasparty #raffledraw #youthministry #pinoychristian #churchph #christmas2026 #dunong"
+    },
+    "tt": {
+     "title": "Raffle sa church, sa TV na! 🎁",
+     "text": "POV: hindi na bowl ang raffle sa Christmas party 😎 Libre, link sa bio #christmasparty #raffledraw #churchtok #pinoychristian"
+    },
+    "yt": {
+     "title": "Libreng Raffle Draw para sa Church Christmas Party",
+     "text": "Free raffle tool for church TV: 3 draws at once, wheel/slot/name flash. Walang sign-up. https://agapay.dunong.org/raffle/ #shorts #christmasparty"
+    }
+   },
+   "story": "Countdown sticker: \"Christmas party!\" + link sticker sa Raffle Draw"
+  },
+  {
+   "id": "i06",
+   "kind": "image",
+   "date": "2026-12-20",
+   "time": "9:00 AM",
+   "strand": "laro",
+   "title": "Bible Quiz Bee sa projector",
+   "layout": {
+    "pill": "PARA SA CHURCH PROGRAM",
+    "head": "Quiz Bee sa Christmas program? Handa na ang tanong.",
+    "sub": "Easy, Average at Difficult rounds, Sword Drill, timer, scoreboard at tie-breaker.",
+    "img": "qb-q.webp",
+    "url": "laro.dunong.org/quizbee"
+   },
+   "captions": {
+    "fb": {
+     "title": "Libreng Bible Quiz Bee sa projector",
+     "text": "Bible Quiz Bee para sa Christmas program o youth fellowship? 📖 Handa na ang Easy, Average at Difficult rounds, may Sword Drill round, timer, scoreboard at tie-breaker. May bagong tanong bawat buwan.\n\nLibre at walang sign-up: https://laro.dunong.org/quizbee/ #BibleQuizBee #YouthMinistry #SundaySchool #DunongLaro"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Quiz Bee sa projector, handa na ang tanong 📖 May Sword Drill, timer at scoreboard. Libre, link sa bio → Dunong Laro. #biblequiz #quizbee #youthministry #sundayschool #pinoychristian #dunong"
+    }
+   }
+  },
+  {
+   "id": "r08",
+   "kind": "reel",
+   "date": "2026-12-20",
+   "time": "12:00 NN",
+   "strand": "agapay",
+   "title": "Kasal sa garden o resort? Affidavit of Change of Venue",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "PARA SA IKAKASAL",
+     "head": "Kasal sa garden, resort o bahay?",
+     "sub": "Kailangan ng Affidavit of Request for Change of Venue.",
+     "dur": 3.4
+    },
+    {
+     "t": "screen",
+     "img": "venue.webp",
+     "head": "I-type ang detalye ng ikakasal",
+     "scroll": [
+      0,
+      0.55
+     ],
+     "dur": 4.6
+    },
+    {
+     "t": "hook",
+     "head": "I-print ang sworn statement na hinihingi ng Article 8 ng Family Code.",
+     "sub": "Ipa-notaryo at ibigay sa solemnizing officer.",
+     "fs": 88,
+     "dur": 4
+    },
+    {
+     "t": "hook",
+     "pill": "MAY GABAY DIN",
+     "head": "Requirements, marriage license, church at civil wedding, timeline at checklist.",
+     "fs": 80,
+     "dur": 3.6
+    },
+    {
+     "t": "end",
+     "head": "Affidavit Maker",
+     "url": "agapay.dunong.org/change-of-venue",
+     "line": "Libre · Nasa device mo lang ang data",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Kasal sa garden, resort o bahay? Libreng Affidavit of Change of Venue",
+     "text": "Ikakasal sa garden, hotel, resort o bahay imbes na sa church, court o office ng mayor? 💍 Kailangan ng Affidavit of Request for Change of Venue (Article 8, Family Code).\n\nSa libreng maker, i-type ang detalye ng ikakasal at venue, tapos i-print. Ipa-notaryo at ibigay sa solemnizing officer. Nasa device mo lang ang data.\n\nhttps://agapay.dunong.org/change-of-venue/ · Wedding guide: https://agapay.dunong.org/guides/wedding-philippines-guide/ #Kasal #WeddingPH #GardenWedding #DunongAgapay"
+    },
+    "ig": {
+     "cover": "KASAL SA GARDEN? BASAHIN!",
+     "text": "Kasal sa garden, resort o bahay? 💍 Kailangan ng Affidavit of Change of Venue. Libreng maker at wedding guides, link sa bio → Dunong Agapay. #weddingph #kasal #gardenwedding #beachwedding #brideph #pinoywedding #dunong"
+    },
+    "tt": {
+     "title": "Garden wedding? Kailangan mo ito 💍",
+     "text": "Affidavit of Change of Venue, libre! Link sa bio #weddingph #kasal #bridetobe #pinoywedding"
+    },
+    "yt": {
+     "title": "Affidavit of Change of Venue para sa Garden o Beach Wedding (Libre)",
+     "text": "Para sa kasal sa labas ng church, court o mayor's office: libreng affidavit maker at wedding guides. https://agapay.dunong.org/change-of-venue/ #shorts #weddingph"
+    }
+   },
+   "story": "Poll: \"Church wedding o garden wedding?\" + link sticker sa wedding guide"
+  },
+  {
+   "id": "i07",
+   "kind": "image",
+   "date": "2026-12-20",
+   "time": "3:00 PM",
+   "strand": "basa",
+   "title": "Bakasyon na, tuloy ang pagbasa",
+   "layout": {
+    "pill": "CHRISTMAS BREAK",
+    "head": "Bakasyon na, pero tuloy ang pagbasa!",
+    "sub": "Dunong Basa: Bible-based reading practice para sa Grades 1 hanggang 6. 48 lessons, gumagana kahit walang internet.",
+    "img": "basa-story.webp",
+    "crop": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "url": "basa.dunong.org"
+   },
+   "captions": {
+    "fb": {
+     "title": "Bakasyon na, pero tuloy ang pagbasa",
+     "text": "Christmas break na! 📚 Huwag hayaang mabawasan ang galing magbasa ng bata. Ilang minuto lang bawat araw sa Dunong Basa: mga kuwento at verses mula sa Biblia, sa kontekstong Pilipino, para sa Grades 1 hanggang 6.\n\n48 lessons, may progress ng bawat bata, at puwedeng i-install sa phone para gumana kahit walang internet.\n\nhttps://basa.dunong.org/ · Tips: https://basa.dunong.org/gabay/bumilis-magbasa.html #ReadingPractice #Magulang #Teacher #DunongBasa"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Bakasyon na, tuloy ang pagbasa 📚 Bible-based reading practice para sa Grades 1–6, offline pa. Libre, link sa bio → Dunong Basa. #readingpractice #batangpinoy #homeschoolph #teacherph #parenting #dunong"
+    }
+   }
+  },
+  {
+   "id": "r09",
+   "kind": "reel",
+   "date": "2026-12-20",
+   "time": "6:00 PM",
+   "strand": "laro",
+   "title": "Shepherd Squad: laro ng bata ngayong bakasyon",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "PARA SA MGA BATA",
+     "head": "Bakasyon na! Gawin nating Bible adventure ang screen time.",
+     "dur": 3.2
+    },
+    {
+     "t": "screen",
+     "img": "ss-menu.webp",
+     "head": "Tumakbo kasama sina Moses, Joshua, David at Jesus",
+     "focus": [
+      0.55,
+      0.5
+     ],
+     "zoom": 1.25,
+     "dur": 4
+    },
+    {
+     "t": "screen",
+     "img": "ss-run.webp",
+     "head": "Mula Egypt hanggang Spiritual Zion",
+     "focus": [
+      0.3,
+      0.6
+     ],
+     "zoom": 1.35,
+     "dur": 4
+    },
+    {
+     "t": "screen",
+     "img": "ss-score.webp",
+     "head": "Shared leaderboard para sa daily, weekly at monthly prizes",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1.3,
+     "dur": 4
+    },
+    {
+     "t": "end",
+     "head": "Shepherd Squad",
+     "url": "laro.dunong.org",
+     "line": "Libre · Walang sign-up · Nickname lang",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Shepherd Squad: libreng Bible game para sa bata ngayong bakasyon",
+     "text": "Bakasyon na ng mga bata! 🏃 Gawing Bible adventure ang screen time sa Shepherd Squad: Road to Zion. Tumakbo kasama sina Moses, Joshua, David at Jesus mula Egypt hanggang Spiritual Zion.\n\nMay shared leaderboard, kaya madali ang daily, weekly at monthly prizes para sa Sunday School o VBS. Libre, walang sign-up, nickname lang.\n\nhttps://laro.dunong.org/shepherd-squad/ #BibleGames #SundaySchool #KidsMinistry #DunongLaro"
+    },
+    "ig": {
+     "cover": "BIBLE GAME PARA SA BATA",
+     "text": "Screen time na may aral 🏃 Shepherd Squad: tumakbo kasama sina Moses, David at Jesus. Libre, link sa bio → Dunong Laro. #biblegames #kidsministry #sundayschool #batangpinoy #christmasbreak #dunong"
+    },
+    "tt": {
+     "title": "Bible game na tinalo ang Subway Surfers? 😂",
+     "text": "Tumakbo kasama sina Moses at David! Libre, link sa bio #biblegame #kidsministry #sundayschool #churchtok"
+    },
+    "yt": {
+     "title": "Shepherd Squad: Libreng Bible Running Game para sa Bata",
+     "text": "Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. Leaderboard para sa Sunday School prizes. https://laro.dunong.org/shepherd-squad/ #shorts #biblegames"
+    }
+   }
+  },
+  {
+   "id": "r10",
+   "kind": "reel",
+   "date": "2026-12-20",
+   "time": "8:00 PM",
+   "strand": "dunong",
+   "title": "Dunong: libreng tools para sa bawat Pilipino",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "DUNONG.ORG",
+     "head": "Isang pamilya ng libreng tools para sa Pilipino.",
+     "sub": "Walang bayad. Walang sign-up. Walang password.",
+     "dur": 3.4
+    },
+    {
+     "t": "screen",
+     "img": "hub.webp",
+     "head": "Good news, reading practice, church tools, Bible games, presyo ng gas at gabay laban sa scam",
+     "fs": 60,
+     "scroll": [
+      0,
+      0.45
+     ],
+     "dur": 6
+    },
+    {
+     "t": "list",
+     "head": "Ngayong Pasko",
+     "items": [
+      "Raffle, certificates at greeting cards para sa church",
+      "Bible Henyo, Sino Ako? at Quiz Bee sa party",
+      "Gabay laban sa 13th month pay scam",
+      "Presyo ng gas bago bumiyahe"
+     ],
+     "ifs": 46,
+     "dur": 6.5
+    },
+    {
+     "t": "end",
+     "head": "Dunong",
+     "url": "dunong.org",
+     "line": "Karunungan at liwanag para sa bawat Pilipino",
+     "dur": 3.2
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Dunong: libreng tools para sa bawat Pilipino",
+     "text": "Ang \"dunong\" ay karunungan. 💡 Sa dunong.org, iisang pamilya ang libreng good news, reading practice para sa bata, church tools, Bible games, presyo ng gas at gabay laban sa scam. Lahat gumagana sa phone, tablet at computer, at walang kailangang sign-up.\n\nNgayong Pasko: raffle, certificates at greeting cards para sa church; Bible Henyo, Sino Ako? at Quiz Bee para sa party; gabay laban sa 13th month pay scam; at presyo ng gas bago bumiyahe.\n\nhttps://dunong.org/ #Dunong #LibrengTools #Pasko2026"
+    },
+    "ig": {
+     "cover": "LIBRE LAHAT, WALANG SIGN-UP",
+     "text": "Isang pamilya ng libreng tools para sa Pilipino 💡 Church tools, Bible games, reading practice, presyo ng gas at gabay laban sa scam. Link sa bio → dunong.org #dunong #librengtools #pinoy #church #teacherph #pasko2026"
+    },
+    "tt": {
+     "title": "Libreng tools na dapat alam ng bawat Pinoy 💡",
+     "text": "Walang bayad, walang sign-up! dunong.org #pinoytips #learnontiktok #librengtools #churchtok"
+    },
+    "yt": {
+     "title": "Dunong: Libreng Tools para sa Bawat Pilipino",
+     "text": "Good news, reading practice, church tools, Bible games, presyo ng gas at gabay laban sa scam, lahat libre at walang sign-up. https://dunong.org/ #shorts"
+    }
+   },
+   "voice": "Optional voice-over (ikaw, walang mukha): \"Alam mo ba na may libreng tools para sa church, para sa mga bata, at para hindi ka ma-scam? Walang bayad, walang sign-up. Puntahan lang ang dunong.org.\" I-record sa CapCut o sa editor ng TikTok/Reels at hinaan ang music."
+  }
+ ]
+}
