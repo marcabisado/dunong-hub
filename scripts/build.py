@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 BASE = "https://dunong.org"
 UPDATED = "2026-12-05"
 UPDATED_TL = "Disyembre 5, 2026"
-HOME_UPDATED = "2026-12-16"
+HOME_UPDATED = "2026-12-17"
 
 STRANDS = [
     dict(key="balita", name="Balitang Panalo", emo='<img class="si" src="/assets/strands/balita-128.png" alt="" width="128" height="128">', c="#ffb733", url="https://balita.dunong.org/",
@@ -39,6 +39,13 @@ STRANDS = [
                 ("Raffle Draw para sa church TV", "https://agapay.dunong.org/raffle/"),
                 ("Bible Illustrations para sa bata", "https://agapay.dunong.org/bible-illustrations/")],
          go="Buksan ang tools"),
+    dict(key="presyo", name="Dunong Presyo", emo='<img class="si" src="/assets/strands/presyo-128.png" alt="" width="128" height="128">', c="#2f7fd0", fg="#ffffff", url="https://presyo.dunong.org/",
+         host="presyo.dunong.org",
+         tag="Libreng tools para malaman ang presyo.",
+         desc="Para makita kung magkano at saan mas mura bago bumili. Ang unang app ay Krudo, ang presyo ng diesel at gasolina sa bawat station sa Parañaque at ang lingguhang DOE price range sa Metro Manila. Walang sign-up.",
+         items=[("Krudo: saan pinakamura ang gas ngayon", "https://presyo.dunong.org/krudo/"),
+                ("Gabay sa presyo ng gas, RON, diesel at fuel subsidy", "https://presyo.dunong.org/guides/")],
+         go="Buksan ang Presyo"),
     dict(key="laro", name="Dunong Laro", emo='<img class="si" src="/assets/strands/laro-128.png" alt="" width="128" height="128">', c="#8fcf6a", url="https://laro.dunong.org/",
          host="laro.dunong.org",
          tag="Libreng Bible games para sa mga bata at kabataan.",
@@ -205,12 +212,12 @@ def guide_cards():
 
 
 home = head("Dunong: Libreng Tools, Bible Games at Good News para sa Pilipino",
-            "Dunong ang tahanan ng Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro, Dunong Bantay at Dunong Asenso: libreng good news, Bible-based reading practice, church tools, Bible games, gabay laban sa scam at tools para sa negosyo at pera ng bawat Pilipino. Walang sign-up.",
+            "Dunong ang tahanan ng Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Presyo, Dunong Laro, Dunong Bantay at Dunong Asenso: libreng good news, Bible-based reading practice, church tools, presyo ng gas, Bible games, gabay laban sa scam at tools para sa negosyo at pera ng bawat Pilipino. Walang sign-up.",
             "/", [ORG, SITE], alt="/en/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
-<p>Libreng good news, reading practice, church tools, Bible games, gabay laban sa scam at tools para sa negosyo at pera, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
+<p>Libreng good news, reading practice, church tools, presyo ng gas, Bible games, gabay laban sa scam at tools para sa negosyo at pera, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
 <p class="verse">“Ang marunong ay magliliwanag.”<cite>Hango sa Daniel 12:3</cite></p>
 </div></div></section>
 <main class="lift"><div class="wrap">
@@ -495,7 +502,7 @@ for g in GUIDES:
 about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Tungkol sa Dunong", "url": BASE + "/tungkol/"}
 strand_rows = "".join(f'<li><a href="{s["url"]}"><b>{s["emo"]} {s["name"]}</b></a> ({s["host"]}): {esc(s["tag"])} {esc(s["desc"])}</li>' for s in STRANDS)
 about = head("Tungkol sa Dunong: Bakit Namin Ito Ginawa",
-             "Ano ang Dunong, bakit ilawang langis ang logo, para kanino ang Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro, Dunong Bantay at Dunong Asenso, at ang mga prinsipyong sinusunod namin.",
+             "Ano ang Dunong, bakit ilawang langis ang logo, para kanino ang Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Presyo, Dunong Laro, Dunong Bantay at Dunong Asenso, at ang mga prinsipyong sinusunod namin.",
              "/tungkol/", [about_ld], alt="/en/about/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/">Dunong</a> › Tungkol</p>
 <h1>Tungkol sa Dunong</h1><p>Libreng tools, games, reading practice at good news, nakaugat sa Biblia at ginawa para sa mga Pilipino.</p></div></section>
 <main><div class="wrap"><article>

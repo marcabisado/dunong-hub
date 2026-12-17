@@ -34,6 +34,10 @@ STRANDS_EN = {
                           ("Parcel, loan app and love scams, fake aid and more", "https://bantay.dunong.org/en/guides/"),
                           ("Where to report a scam (1326)", "https://bantay.dunong.org/en/report")],
                    go="Read the guides"),
+    "presyo": dict(tag="Free tools to know the price.",
+                   desc="See how much things cost and where it is cheaper before you buy. The first app is Krudo: diesel and gasoline prices at each station in Parañaque, plus the weekly DOE price range across Metro Manila. No sign-up.",
+                   items=["Krudo: where gas is cheapest right now", "Guides on gas prices, RON, diesel and fuel subsidies"],
+                   go="Open Presyo"),
     "asenso": dict(tag="Free tools for small business, pay and money.",
                    desc="For sari-sari stores, carinderias, home bakers and every Filipino worker: a POS, product costing, take-home pay and the true cost of loans. Free, with no sign-up.",
                    items=["Sahod: take-home pay and 13th month pay calculator", "Hiram: the true cost of online, SSS and Pag-IBIG loans",
@@ -103,12 +107,12 @@ TAGLISH_NOTE = ('<div class="box"><p><b>A note on language:</b> Most Dunong site
 
 # ---------------- Home ----------------
 home_en = head("Dunong: Free Tools, Bible Games and Good News for Filipinos",
-               "Free good news, Bible-based reading practice, church tools, Bible games, scam guides and money tools for every Filipino, all in one place. No sign-up needed.",
+               "Free good news, Bible-based reading practice, church tools, gas prices, Bible games, scam guides and money tools for every Filipino, all in one place. No sign-up needed.",
                "/en/", [ORG_EN, SITE_EN], lang="en", alt="/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: a turquoise ancient oil lamp with a flame" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Wisdom and light for every Filipino</h1>
-<p>Free good news, reading practice, church tools, Bible games, guides against scams and tools for business and money, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
+<p>Free good news, reading practice, church tools, gas prices, Bible games, guides against scams and tools for business and money, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
 <p class="verse">“Those who are wise will shine.”<cite>Inspired by Daniel 12:3</cite></p>
 </div></div></section>
 <main class="lift"><div class="wrap">
@@ -396,7 +400,7 @@ for g in GUIDES:
 about_ld_en = {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Dunong", "url": BASE + "/en/about/", "inLanguage": "en"}
 strand_rows_en = "".join(f'<li><a href="{s["url"]}"><b>{s["emo"]} {s["name"]}</b></a> ({s["host"]}): {esc(s["tag"])} {esc(s["desc"])}</li>' for s in SE)
 about_en = head("About Dunong: Why We Made It",
-                "What Dunong is, why our logo is an oil lamp, who Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Laro, Dunong Bantay and Dunong Asenso are for, and the principles we follow.",
+                "What Dunong is, why our logo is an oil lamp, who Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Presyo, Dunong Laro, Dunong Bantay and Dunong Asenso are for, and the principles we follow.",
                 "/en/about/", [about_ld_en], lang="en", alt="/tungkol/") + f'''<section class="pghero"><div class="in"><p class="crumb"><a href="/en/">Dunong</a> › About</p>
 <h1>About Dunong</h1><p>Free tools, games, reading practice and good news, rooted in the Bible and made for Filipinos.</p></div></section>
 <main><div class="wrap"><article>
