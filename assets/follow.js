@@ -13,7 +13,7 @@
     { k: 'tt', url: '',
       tl: ['Nasa TikTok na rin ang Dunong: mabilis na tips, libre, walang sign-up', 'Sundan kami sa TikTok', 'I-follow'],
       en: ['Dunong is on TikTok: quick tips, free, no sign-up', 'Follow us on TikTok', 'Follow'] },
-    { k: 'ig', url: '',
+    { k: 'ig', url: 'https://www.instagram.com/dunong.org86/',
       tl: ['Sundan ang Dunong sa Instagram para sa bagong tools at guides', 'Sundan kami sa Instagram', 'I-follow'],
       en: ['Follow Dunong on Instagram for new tools and guides', 'Follow us on Instagram', 'Follow'] },
     { k: 'grp', url: '', only: ['agapay', 'dunong'],
