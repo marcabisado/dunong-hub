@@ -98,7 +98,7 @@ async function show(id){
     for(const p of ps){
       const file=base+p.id+(p.kind==="reel"?".mp4":".jpg"), poster=base+p.id+"-poster.jpg", key="kit:"+spec.id+":"+p.id;
       const dname=`dunong-${p.date}-${p.id}${p.kind==="reel"?".mp4":".jpg"}`;
-      h+=`<div class="post ${store(key)?"done":""}" id="${p.id}"><div class="head"><span class="time">${esc(p.time)}</span><span class="kind ${p.kind}">${p.kind==="reel"?"Reel":"Image post"}</span><span class="strand">${NAMES[p.strand]||p.strand}</span><p class="title">${esc(p.title)}</p></div>`;
+      h+=`<div class="post ${store(key)?"done":""}" id="${p.id}"><div class="head"><span class="time">${esc(p.time)}</span><span class="kind ${p.kind}">${p.kind==="reel"?"Reel":"Image post"}</span><span class="strand">${NAMES[p.strand]||p.strand}</span>${p.audience?`<span class="strand" style="background:#fff3d6;color:#7a4b00">For: ${esc(p.audience)}</span>`:""}<p class="title">${esc(p.title)}</p></div>`;
       h+=`<div class="media">${p.kind==="reel"?`<video src="${file}" poster="${poster}" controls preload="none" playsinline></video>`:`<img src="${file}" alt="${esc(p.title)}" loading="lazy">`}<div class="btns"><a class="btn dl" href="${file}" download="${dname}">⬇ Download ${p.kind==="reel"?"reel (MP4)":"image (JPG)"}</a><span class="small">${p.kind==="reel"?"For FB Reels, IG Reels, TikTok and YouTube Shorts":"For Facebook and Instagram"}</span></div></div>`;
       for(const [k,name,fields] of CH){const c=p.captions&&p.captions[k];if(!c)continue;
         h+=`<div class="ch ${k}"><div class="ch-h">${name}</div>`+fields.filter(f=>c[f]).map(f=>`<div class="field"><div class="flabel">${LBL[f]}<button class="btn copy" data-t="${esc(c[f])}">Copy</button></div><pre>${esc(c[f])}</pre></div>`).join("")+`</div>`}
