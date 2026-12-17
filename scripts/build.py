@@ -609,3 +609,8 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("built", len(paths), "pages")
+
+# Follow strip (Dunong's social channels) under the header on every page; channels live in assets/follow.js
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dunong_follow
+print("follow strip:", dunong_follow.apply_all(OUT, "dunong"), "pages updated")
