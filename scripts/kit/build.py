@@ -30,14 +30,37 @@ URLS = {"agapay": "agapay.dunong.org", "laro": "laro.dunong.org", "basa": "basa.
 NAMES = {"agapay": "Dunong Agapay", "laro": "Dunong Laro", "basa": "Dunong Basa", "bantay": "Dunong Bantay",
          "presyo": "Dunong Presyo", "dunong": "Dunong"}
 
+# Font themes rotate by season (kit/calendar.json); "classic" is the default.
+THEMES = {
+    "classic":   {"head": "outfit-latin-800-normal.woff", "bold": "outfit-latin-700-normal.woff", "semi": "outfit-latin-600-normal.woff",
+                  "body": "inter-latin-500-normal.woff", "bodyb": "inter-latin-700-normal.woff", "pill": 1.0},
+    "modern":    {"head": "poppins-latin-800-normal.woff", "bold": "poppins-latin-700-normal.woff", "semi": "poppins-latin-600-normal.woff",
+                  "body": "poppins-latin-500-normal.woff", "bodyb": "poppins-latin-700-normal.woff", "pill": 0.5},
+    "editorial": {"head": "dm-serif-display-latin-400-normal.woff", "bold": "plus-jakarta-sans-latin-800-normal.woff",
+                  "semi": "plus-jakarta-sans-latin-700-normal.woff", "body": "plus-jakarta-sans-latin-500-normal.woff",
+                  "bodyb": "plus-jakarta-sans-latin-700-normal.woff", "pill": 0.15},
+    "warm":      {"head": "fraunces-latin-800-normal.woff", "bold": "nunito-latin-800-normal.woff", "semi": "nunito-latin-700-normal.woff",
+                  "body": "nunito-latin-600-normal.woff", "bodyb": "nunito-latin-800-normal.woff", "pill": 1.0},
+}
+THEME = {"name": "classic"}
 _fc = {}
 def font(kind, size):
-    f = {"head": "outfit-latin-800-normal.woff", "bold": "outfit-latin-700-normal.woff",
-         "semi": "outfit-latin-600-normal.woff", "body": "inter-latin-500-normal.woff",
-         "bodyb": "inter-latin-700-normal.woff"}[kind]
+    f = THEMES[THEME["name"]][kind]
     k = (f, size)
     if k not in _fc: _fc[k] = ImageFont.truetype(os.path.join(FONTS, f), size)
     return _fc[k]
+
+def season_for(date):
+    """Merge every kit/calendar.json entry whose from..to covers date (later entries win):
+    fonts (theme), set (background-set suffix such as "-s2"), season (seasonal background key)."""
+    out = {"fonts": "classic", "set": "", "season": None}
+    fp = os.path.join(ROOT, "kit", "calendar.json")
+    if not os.path.exists(fp): return out
+    for e in json.load(open(fp, encoding="utf-8")):
+        if e["from"] <= date <= e["to"]:
+            for k in ("fonts", "set", "season"):
+                if k in e: out[k] = e[k]
+    return out
 
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
@@ -77,8 +100,11 @@ def photo_bg(key, w, h):
     """Themed photo background kit/src/bg/<key>-v.jpg (9:16) or -p.jpg (4:5), cover-cropped (keep top-right),
     darkened a little so white text stays readable. None if the file is missing."""
     if not key: return None
-    tall = h / w > 1.5
-    for n in ([f"{key}-v.jpg", f"{key}-p.jpg"] if tall else [f"{key}-p.jpg", f"{key}-v.jpg"]):
+    tall = h / w > 1.5; sfx = CUR_BG.get("set", "")
+    names = []
+    for k in ([key + sfx] if sfx else []) + [key]:
+        names += [f"{k}-v.jpg", f"{k}-p.jpg"] if tall else [f"{k}-p.jpg", f"{k}-v.jpg"]
+    for n in names:
         fp = os.path.join(BG_DIR, n)
         if os.path.exists(fp):
             im = Image.open(fp).convert("RGB"); sw, sh = im.size; sc = max(w / sw, h / sh)
@@ -109,7 +135,7 @@ def background(p, w=W, h=H):
 def pill(d, xy, text, p, size=40):
     bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
     f = font("bold", size); tw = d.textlength(text, font=f); x, y = xy
-    d.rounded_rectangle((x, y, x + tw + size * 1.2, y + size * 1.7), size, fill=ac)
+    d.rounded_rectangle((x, y, x + tw + size * 1.2, y + size * 1.7), int(size * THEMES[THEME['name']]['pill']), fill=ac)
     d.text((x + size * .6, y + size * .3), text, font=f, fill=bg)
     return int(y + size * 1.7)
 
@@ -224,7 +250,9 @@ def slide_list(s, p):  # numbered points appear one by one
 
 def slide_end(s, p):
     k = CUR_BG["key"]
-    if os.path.exists(os.path.join(BG_DIR, "end-v.jpg")): CUR_BG["key"] = "end"
+    for ek in [CUR_BG.get("season"), "end"]:
+        if ek and (os.path.exists(os.path.join(BG_DIR, ek + "-v.jpg")) or os.path.exists(os.path.join(BG_DIR, ek + CUR_BG.get("set", "") + "-v.jpg"))):
+            CUR_BG["key"] = ek; break
     im = background(p); CUR_BG["key"] = k; d = ImageDraw.Draw(im); bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
     lg, m = logo(260); im.paste(lg, ((W - 260) // 2, 420), m)
     y = 740
@@ -302,7 +330,12 @@ def main():
     outdir = os.path.join(ROOT, "kit", "media", spec["id"]); os.makedirs(outdir, exist_ok=True)
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
-        CUR_BG["key"] = post.get("bg", post["strand"])
+        se = season_for(post["date"])
+        THEME["name"] = post.get("fonts", spec.get("fonts", se["fonts"]))
+        CUR_BG["set"] = se["set"]; CUR_BG["season"] = se["season"]
+        seasonal = post.get("seasonal") and se["season"] and any(
+            os.path.exists(os.path.join(BG_DIR, f"{se['season']}-{t}.jpg")) for t in "vp")
+        CUR_BG["key"] = se["season"] if seasonal else post.get("bg", post["strand"])
         if post["kind"] == "reel":
             render_reel(post, os.path.join(outdir, post["id"] + ".mp4"), music_offset=(i * 17) % 120)
         elif post["kind"] == "image":

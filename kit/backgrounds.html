@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Background prompts · Dunong Kit</title>
+<style>
+body{margin:0;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f4ef;color:#1d2433;line-height:1.45}
+header{background:#13294b;color:#fff;padding:18px 16px}header .in,main{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px;opacity:.85}header a{color:#f2b84b}
+main{padding:12px 12px 60px}
+.how{background:#fff8e1;border:1px solid #f4dd94;border-radius:12px;padding:10px 14px;font-size:14px;margin:8px 0 14px}
+.how ol{margin:6px 0 0 18px;padding:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid #e4e7ec;background:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer}
+.filters button.on{background:#13294b;color:#fff;border-color:#13294b}
+h2{font-size:18px;margin:20px 0 6px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:12px 14px;margin:10px 0}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.key{font-weight:800;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.have{background:#d7f3e1;color:#14663a}.miss{background:#fde8e8;color:#b42318}.part{background:#fff3d6;color:#7a4b00}
+.use{font-size:13px;color:#667085;margin:4px 0}
+pre{white-space:pre-wrap;font:inherit;font-size:13.5px;background:#fafafa;border-radius:8px;padding:8px;margin:6px 0}
+.btn{border:0;border-radius:9px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer;background:#13294b;color:#fff}
+.btn.ok{background:#1f7a4d}.files{font-size:13px;color:#344054}
+</style></head><body>
+<header><div class="in"><h1>Background prompts for Gemini</h1><p>Every background the Kit can use. <a href="./">← Back to the Kit</a></p></div></header>
+<main>
+<div class="how"><b>How to use</b><ol>
+<li>Copy a prompt and paste it into Gemini. Save the picture as <b>&lt;key&gt;-v.jpg</b> (tall, for reels).</li>
+<li>In the same Gemini chat send: <b>Same image, but 4:5 portrait (Instagram post size).</b> Save it as <b>&lt;key&gt;-p.jpg</b>.</li>
+<li>Send both files to Claude in the Dunong chat. They are used automatically on the dates shown; until a file exists, posts keep the current backgrounds.</li></ol></div>
+<div class="filters" id="f"></div>
+<div id="list"></div>
+</main>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"});
+async function has(u){try{const r=await fetch(u,{method:"HEAD",cache:"no-store"});return r.ok}catch(e){return false}}
+let ALL=[],filt="Needed soon";
+function soon(p){if(!p.when||!p.when.length)return p.group.startsWith("Base");return p.when.some(w=>{const [a,b]=w.split(" to ");const d=(new Date(a)-new Date(today))/864e5;return b>=today&&d<=45})}
+function draw(){
+  const f=document.getElementById("f");f.innerHTML="";
+  ["Needed soon","Missing","All"].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.className=n===filt?"on":"";b.onclick=()=>{filt=n;draw()};f.appendChild(b)});
+  let rows=ALL.filter(p=>filt==="All"||(filt==="Missing"?!(p.v&&p.p):soon(p)));
+  let h="",g="";
+  for(const p of rows){if(p.group!==g){g=p.group;h+=`<h2>${esc(g)}</h2>`}
+    const st=p.v&&p.p?'<span class="st have">Have both</span>':p.v||p.p?`<span class="st part">Have ${p.v?"9:16":"4:5"} only</span>`:'<span class="st miss">Missing</span>';
+    h+=`<div class="card"><div class="top"><span class="key">${esc(p.key)}</span>${st}</div><div class="use">${esc(p.use)}${p.when&&p.when.length?" · "+esc(p.when.join("; ")):""}</div><pre>${esc(p.prompt)}</pre><button class="btn" data-t="${esc(p.prompt)}">Copy prompt</button> <span class="files">Save as ${esc(p.key)}-v.jpg and ${esc(p.key)}-p.jpg</span></div>`}
+  document.getElementById("list").innerHTML=h||"<p>Nothing here. 🎉</p>";
+  document.querySelectorAll(".btn").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t)}catch(e){const t=document.createElement("textarea");t.value=b.dataset.t;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy prompt";b.classList.remove("ok")},1500)});
+}
+(async()=>{ALL=await (await fetch("bg-prompts.json",{cache:"no-store"})).json();
+  await Promise.all(ALL.map(async p=>{[p.v,p.p]=await Promise.all([has(`src/bg/${p.key}-v.jpg`),has(`src/bg/${p.key}-p.jpg`)])}));draw()})();
+</script></body></html>

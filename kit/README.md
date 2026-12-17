@@ -19,3 +19,10 @@ Strands: agapay, laro, basa, bantay, presyo, dunong (hub). Dunong Asenso is not 
 Backgrounds: `kit/src/bg/<key>-v.jpg` (9:16, reels) and `<key>-p.jpg` (4:5, images), made in Gemini; a post uses `bg` if set, else its strand; missing files fall back to the gradient.
 
 Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
+
+## Keeping the look fresh
+
+- `kit/calendar.json` sets, by date: the font theme (`classic` Outfit+Inter, `modern` Poppins, `editorial` DM Serif Display + Plus Jakarta Sans, `warm` Fraunces + Nunito for holidays), the quarterly background set (`set` suffix such as `-s2`: the builder uses `<key>-s2-v.jpg` when it exists, else `<key>-v.jpg`), and the holiday `season`.
+- During a season, posts with `"seasonal": true` use the season's background, and every reel's closing slide uses it too (else `end`).
+- A post can override with `"bg"` or `"fonts"`; a week spec can set `"fonts"` for the whole week.
+- `scripts/kit/prompts.py` writes `kit/bg-prompts.json`; `kit/backgrounds.html` lists every Gemini prompt with a copy button and whether its files exist.
