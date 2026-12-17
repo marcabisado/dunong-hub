@@ -16,7 +16,7 @@
     { k: 'ig', url: 'https://www.instagram.com/dunong.org86/',
       tl: ['Sundan ang Dunong sa Instagram para sa bagong tools at guides', 'Sundan kami sa Instagram', 'I-follow'],
       en: ['Follow Dunong on Instagram for new tools and guides', 'Follow us on Instagram', 'Follow'] },
-    { k: 'grp', url: '', only: ['agapay', 'dunong'],
+    { k: 'grp', url: 'https://www.facebook.com/share/g/1FM2r8eKaG/', only: ['agapay', 'dunong'],
       tl: ['Pastor o church worker? Sumali sa Dunong Agapay group sa Facebook', 'Sumali sa group ng pastors', 'Sumali'],
       en: ['Pastor or church worker? Join the Dunong Agapay group on Facebook', 'Join the pastors\u2019 group', 'Join'] }
   ];
