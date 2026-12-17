@@ -55,6 +55,24 @@
  },
  {
   "group": "Base set (in use now)",
+  "key": "asenso",
+  "use": "Money, work and small-business guides (Dunong Asenso)",
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a small Filipino sari-sari store counter in warm morning light, a notebook ledger, a calculator, coins and bills in a tin, jars of candies, a phone showing a simple chart. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep green #0F2A1C. Two or three thin diagonal light streaks in fresh green #7BD389 and gold #F2C14E run from the top-right corner toward the center, with a very faint grid texture over the dark area. No readable screen content. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Base set (in use now)",
+  "key": "damayan",
+  "use": "Wakes and bereavement guides (Dunong Damayan)",
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a calm, dignified Filipino wake setting at evening, white flowers, soft candle glow, rows of monobloc chairs, a small table with a guest book; peaceful and hopeful. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep warm brown-black #1E1A14. Two or three thin diagonal light streaks in soft gold #E3C786 and pale lilac #B9A7E6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No casket close-up, no photos of people, not scary. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Base set (in use now)",
+  "key": "balita",
+  "use": "Good news, benefits and government-service guides (Balitang Panalo)",
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a bright Philippine town plaza in the morning, a municipal hall, people lining up calmly at a help desk under a tent, a jeepney passing, blue sky. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #0E1F3D. Two or three thin diagonal light streaks in bright gold #F2B705 and sky blue #5AA9FF run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Base set (in use now)",
   "key": "dunong",
   "use": "Hub and overview posts",
   "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a Filipino town and rice fields seen from a hill, mist in the valley, a warm glow on the horizon like a lamp being lit. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #13294B. Two or three thin diagonal light streaks in golden amber #F2B84B and soft teal #5FD3C6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
@@ -249,6 +267,33 @@
  },
  {
   "group": "Summer look (Mar to May) refresh",
+  "key": "asenso-s2",
+  "use": "Money, work and small-business guides (Dunong Asenso)",
+  "when": [
+   "2027-03-01 to 2027-05-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a small Filipino sari-sari store counter in warm morning light, a notebook ledger, a calculator, coins and bills in a tin, jars of candies, a phone showing a simple chart; bright summer morning light, clear blue sky, warm sunshine; seen from a new angle, closer and lower than before. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep green #0F2A1C. Two or three thin diagonal light streaks in fresh green #7BD389 and gold #F2C14E run from the top-right corner toward the center, with a very faint grid texture over the dark area. No readable screen content. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Summer look (Mar to May) refresh",
+  "key": "damayan-s2",
+  "use": "Wakes and bereavement guides (Dunong Damayan)",
+  "when": [
+   "2027-03-01 to 2027-05-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a calm, dignified Filipino wake setting at evening, white flowers, soft candle glow, rows of monobloc chairs, a small table with a guest book; peaceful and hopeful; bright summer morning light, clear blue sky, warm sunshine; seen from a new angle, closer and lower than before. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep warm brown-black #1E1A14. Two or three thin diagonal light streaks in soft gold #E3C786 and pale lilac #B9A7E6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No casket close-up, no photos of people, not scary. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Summer look (Mar to May) refresh",
+  "key": "balita-s2",
+  "use": "Good news, benefits and government-service guides (Balitang Panalo)",
+  "when": [
+   "2027-03-01 to 2027-05-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a bright Philippine town plaza in the morning, a municipal hall, people lining up calmly at a help desk under a tent, a jeepney passing, blue sky; bright summer morning light, clear blue sky, warm sunshine; seen from a new angle, closer and lower than before. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #0E1F3D. Two or three thin diagonal light streaks in bright gold #F2B705 and sky blue #5AA9FF run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Summer look (Mar to May) refresh",
   "key": "dunong-s2",
   "use": "Hub and overview posts",
   "when": [
@@ -345,6 +390,33 @@
    "2027-06-01 to 2027-08-31"
   ],
   "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a Metro Manila gas station, fuel pumps under a lit canopy, a jeepney and a motorcycle passing with light trails, the city skyline behind; rainy season, soft overcast light, wet surfaces with gentle reflections, a cozy indoor glow; wide shot from the opposite side of the room or street. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy-blue #0F2747. Two or three thin diagonal light streaks in sky blue #7FB2F0 and amber #F2B84B run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Rainy-season look (Jun to Aug) refresh",
+  "key": "asenso-s3",
+  "use": "Money, work and small-business guides (Dunong Asenso)",
+  "when": [
+   "2027-06-01 to 2027-08-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a small Filipino sari-sari store counter in warm morning light, a notebook ledger, a calculator, coins and bills in a tin, jars of candies, a phone showing a simple chart; rainy season, soft overcast light, wet surfaces with gentle reflections, a cozy indoor glow; wide shot from the opposite side of the room or street. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep green #0F2A1C. Two or three thin diagonal light streaks in fresh green #7BD389 and gold #F2C14E run from the top-right corner toward the center, with a very faint grid texture over the dark area. No readable screen content. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Rainy-season look (Jun to Aug) refresh",
+  "key": "damayan-s3",
+  "use": "Wakes and bereavement guides (Dunong Damayan)",
+  "when": [
+   "2027-06-01 to 2027-08-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a calm, dignified Filipino wake setting at evening, white flowers, soft candle glow, rows of monobloc chairs, a small table with a guest book; peaceful and hopeful; rainy season, soft overcast light, wet surfaces with gentle reflections, a cozy indoor glow; wide shot from the opposite side of the room or street. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep warm brown-black #1E1A14. Two or three thin diagonal light streaks in soft gold #E3C786 and pale lilac #B9A7E6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No casket close-up, no photos of people, not scary. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Rainy-season look (Jun to Aug) refresh",
+  "key": "balita-s3",
+  "use": "Good news, benefits and government-service guides (Balitang Panalo)",
+  "when": [
+   "2027-06-01 to 2027-08-31"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a bright Philippine town plaza in the morning, a municipal hall, people lining up calmly at a help desk under a tent, a jeepney passing, blue sky; rainy season, soft overcast light, wet surfaces with gentle reflections, a cozy indoor glow; wide shot from the opposite side of the room or street. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #0E1F3D. Two or three thin diagonal light streaks in bright gold #F2B705 and sky blue #5AA9FF run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
  },
  {
   "group": "Rainy-season look (Jun to Aug) refresh",
@@ -447,6 +519,33 @@
  },
  {
   "group": "Ber-months look (Sep to Nov) refresh",
+  "key": "asenso-s4",
+  "use": "Money, work and small-business guides (Dunong Asenso)",
+  "when": [
+   "2027-09-01 to 2027-11-30"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a small Filipino sari-sari store counter in warm morning light, a notebook ledger, a calculator, coins and bills in a tin, jars of candies, a phone showing a simple chart; early evening golden hour, the first small Christmas lights and a simple parol appearing in the scene; slightly high angle, looking down. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep green #0F2A1C. Two or three thin diagonal light streaks in fresh green #7BD389 and gold #F2C14E run from the top-right corner toward the center, with a very faint grid texture over the dark area. No readable screen content. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Ber-months look (Sep to Nov) refresh",
+  "key": "damayan-s4",
+  "use": "Wakes and bereavement guides (Dunong Damayan)",
+  "when": [
+   "2027-09-01 to 2027-11-30"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a calm, dignified Filipino wake setting at evening, white flowers, soft candle glow, rows of monobloc chairs, a small table with a guest book; peaceful and hopeful; early evening golden hour, the first small Christmas lights and a simple parol appearing in the scene; slightly high angle, looking down. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep warm brown-black #1E1A14. Two or three thin diagonal light streaks in soft gold #E3C786 and pale lilac #B9A7E6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No casket close-up, no photos of people, not scary. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Ber-months look (Sep to Nov) refresh",
+  "key": "balita-s4",
+  "use": "Good news, benefits and government-service guides (Balitang Panalo)",
+  "when": [
+   "2027-09-01 to 2027-11-30"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a bright Philippine town plaza in the morning, a municipal hall, people lining up calmly at a help desk under a tent, a jeepney passing, blue sky; early evening golden hour, the first small Christmas lights and a simple parol appearing in the scene; slightly high angle, looking down. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #0E1F3D. Two or three thin diagonal light streaks in bright gold #F2B705 and sky blue #5AA9FF run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Ber-months look (Sep to Nov) refresh",
   "key": "dunong-s4",
   "use": "Hub and overview posts",
   "when": [
@@ -543,6 +642,33 @@
    "2027-12-01 to 2028-02-29"
   ],
   "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a Metro Manila gas station, fuel pumps under a lit canopy, a jeepney and a motorcycle passing with light trails, the city skyline behind; night scene with warm Christmas lights and a glowing parol, soft bokeh; medium shot with more depth. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy-blue #0F2747. Two or three thin diagonal light streaks in sky blue #7FB2F0 and amber #F2B84B run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Christmas-season look (Dec to Feb) refresh",
+  "key": "asenso-s5",
+  "use": "Money, work and small-business guides (Dunong Asenso)",
+  "when": [
+   "2027-12-01 to 2028-02-29"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a small Filipino sari-sari store counter in warm morning light, a notebook ledger, a calculator, coins and bills in a tin, jars of candies, a phone showing a simple chart; night scene with warm Christmas lights and a glowing parol, soft bokeh; medium shot with more depth. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep green #0F2A1C. Two or three thin diagonal light streaks in fresh green #7BD389 and gold #F2C14E run from the top-right corner toward the center, with a very faint grid texture over the dark area. No readable screen content. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Christmas-season look (Dec to Feb) refresh",
+  "key": "damayan-s5",
+  "use": "Wakes and bereavement guides (Dunong Damayan)",
+  "when": [
+   "2027-12-01 to 2028-02-29"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a calm, dignified Filipino wake setting at evening, white flowers, soft candle glow, rows of monobloc chairs, a small table with a guest book; peaceful and hopeful; night scene with warm Christmas lights and a glowing parol, soft bokeh; medium shot with more depth. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep warm brown-black #1E1A14. Two or three thin diagonal light streaks in soft gold #E3C786 and pale lilac #B9A7E6 run from the top-right corner toward the center, with a very faint grid texture over the dark area. No casket close-up, no photos of people, not scary. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
+ },
+ {
+  "group": "Christmas-season look (Dec to Feb) refresh",
+  "key": "balita-s5",
+  "use": "Good news, benefits and government-service guides (Balitang Panalo)",
+  "when": [
+   "2027-12-01 to 2028-02-29"
+  ],
+  "prompt": "Premium editorial background for a vertical social media video, 9:16 portrait aspect ratio (tall phone screen), photorealistic, cinematic soft lighting, shallow depth of field. Scene: a bright Philippine town plaza in the morning, a municipal hall, people lining up calmly at a help desk under a tent, a jeepney passing, blue sky; night scene with warm Christmas lights and a glowing parol, soft bokeh; medium shot with more depth. The scene fills the upper-right third and fades in along the bottom edge; the left side and the middle stay deep, dark and calm, empty space for text and a phone screenshot. Base color deep navy #0E1F3D. Two or three thin diagonal light streaks in bright gold #F2B705 and sky blue #5AA9FF run from the top-right corner toward the center, with a very faint grid texture over the dark area. No text, no letters, no logos, no brand names, no watermarks, no faces looking at the camera, no recognizable people."
  },
  {
   "group": "Christmas-season look (Dec to Feb) refresh",

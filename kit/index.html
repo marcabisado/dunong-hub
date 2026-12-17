@@ -35,7 +35,8 @@ details.day>summary .count{margin-left:auto;font-size:13px;font-weight:600;color
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .time{font-weight:800;font-size:16px}
 .kind{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e8eefc;color:#1d4ed8}
-.kind.reel{background:#fde8e8;color:#b42318}
+.kind.reel{background:#fde8e8;color:#b42318}.kind.carousel{background:#efe7ff;color:#5b21b6}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px}.strip a{position:relative;flex:none}.strip img{width:120px;border-radius:8px;border:1px solid var(--line);display:block}.strip span{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px}
 .strand{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#f2f4f7;color:#344054}
 .title{width:100%;margin:4px 0 0;font-size:16px;font-weight:700}
 .media{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
@@ -72,7 +73,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;margi
 <div id="week"></div>
 </main>
 <script>
-const NAMES={agapay:"Agapay",laro:"Laro",basa:"Basa",bantay:"Bantay",presyo:"Presyo",dunong:"Dunong"};
+const NAMES={agapay:"Agapay",laro:"Laro",basa:"Basa",bantay:"Bantay",presyo:"Presyo",dunong:"Dunong",asenso:"Asenso",damayan:"Damayan",balita:"Balitang Panalo"};
 const CH=[["fb","Facebook",["title","text"]],["ig","Instagram",["cover","text"]],["tt","TikTok",["title","text"]],["yt","YouTube Shorts",["title","text"]]];
 const LBL={title:"Title",text:"Caption",cover:"Cover text"};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -91,15 +92,17 @@ async function show(id){
   const base="media/"+spec.id+"/";
   const days={};spec.posts.forEach(p=>(days[p.date]=days[p.date]||[]).push(p));
   let h=spec.note?`<div class="note" style="margin-bottom:12px">${esc(spec.note)}</div>`:"";
-  h+=`<table class="glance"><tr><th>Day</th><th>Posts</th></tr>`+Object.keys(days).map(d=>`<tr><td><b>${fmtDay(d)}</b></td><td>${days[d].map(p=>`${esc(p.time)} · ${p.kind==="reel"?"Reel":"Image"}: ${esc(p.title)}`).join("<br>")}</td></tr>`).join("")+`</table>`;
+  h+=`<table class="glance"><tr><th>Day</th><th>Posts</th></tr>`+Object.keys(days).map(d=>`<tr><td><b>${fmtDay(d)}</b></td><td>${days[d].map(p=>`${esc(p.time)} · ${p.kind==="reel"?"Reel":p.kind==="carousel"?"Carousel":"Image"}: ${esc(p.title)}`).join("<br>")}</td></tr>`).join("")+`</table>`;
   for(const d of Object.keys(days)){
     const ps=days[d];
     h+=`<details class="day" ${d===todayISO||(!Object.keys(days).includes(todayISO)&&d===Object.keys(days)[0])?"open":""}><summary>${fmtDay(d)} ${d===todayISO?'<span class="today">Today</span>':""}<span class="count">${ps.length} posts</span></summary>`;
     for(const p of ps){
       const file=base+p.id+(p.kind==="reel"?".mp4":".jpg"), poster=base+p.id+"-poster.jpg", key="kit:"+spec.id+":"+p.id;
       const dname=`dunong-${p.date}-${p.id}${p.kind==="reel"?".mp4":".jpg"}`;
-      h+=`<div class="post ${store(key)?"done":""}" id="${p.id}"><div class="head"><span class="time">${esc(p.time)}</span><span class="kind ${p.kind}">${p.kind==="reel"?"Reel":"Image post"}</span><span class="strand">${NAMES[p.strand]||p.strand}</span>${p.audience?`<span class="strand" style="background:#fff3d6;color:#7a4b00">For: ${esc(p.audience)}</span>`:""}<p class="title">${esc(p.title)}</p></div>`;
-      h+=`<div class="media">${p.kind==="reel"?`<video src="${file}" poster="${poster}" controls preload="none" playsinline></video>`:`<img src="${file}" alt="${esc(p.title)}" loading="lazy">`}<div class="btns"><a class="btn dl" href="${file}" download="${dname}">⬇ Download ${p.kind==="reel"?"reel (MP4)":"image (JPG)"}</a><span class="small">${p.kind==="reel"?"For FB Reels, IG Reels, TikTok and YouTube Shorts":"For Facebook and Instagram"}</span></div></div>`;
+      h+=`<div class="post ${store(key)?"done":""}" id="${p.id}"><div class="head"><span class="time">${esc(p.time)}</span><span class="kind ${p.kind}">${p.kind==="reel"?"Reel":p.kind==="carousel"?"Carousel":"Image post"}</span>${p.pillar?`<span class="strand" style="background:#e6f4ea;color:#14663a">${esc(p.pillar)}</span>`:""}<span class="strand">${NAMES[p.strand]||p.strand}</span>${p.audience?`<span class="strand" style="background:#fff3d6;color:#7a4b00">For: ${esc(p.audience)}</span>`:""}<p class="title">${esc(p.title)}</p></div>`;
+      if(p.kind==="carousel"){const n=p.cards.length;
+        h+=`<div class="strip">${p.cards.map((c,i)=>`<a href="${base}${p.id}-${i+1}.jpg" download="dunong-${p.date}-${p.id}-${i+1}.jpg"><img src="${base}${p.id}-${i+1}.jpg" loading="lazy" alt="Slide ${i+1}"><span>${i+1}</span></a>`).join("")}</div><div class="btns" style="margin:8px 0 12px"><a class="btn dl" href="${base}${p.id}.zip" download="dunong-${p.date}-${p.id}.zip">⬇ Download all ${n} slides (ZIP)</a><span class="small">Carousel for Facebook (multi-photo post), Instagram (carousel) and TikTok (photo mode). Tap a slide to save just that one.</span></div>`;}
+      else h+=`<div class="media">${p.kind==="reel"?`<video src="${file}" poster="${poster}" controls preload="none" playsinline></video>`:`<img src="${file}" alt="${esc(p.title)}" loading="lazy">`}<div class="btns"><a class="btn dl" href="${file}" download="${dname}">⬇ Download ${p.kind==="reel"?"reel (MP4)":"image (JPG)"}</a><span class="small">${p.kind==="reel"?"For FB Reels, IG Reels, TikTok and YouTube Shorts":"For Facebook and Instagram"}</span></div></div>`;
       for(const [k,name,fields] of CH){const c=p.captions&&p.captions[k];if(!c)continue;
         h+=`<div class="ch ${k}"><div class="ch-h">${name}</div>`+fields.filter(f=>c[f]).map(f=>`<div class="field"><div class="flabel">${LBL[f]}<button class="btn copy" data-t="${esc(c[f])}">Copy</button></div><pre>${esc(c[f])}</pre></div>`).join("")+`</div>`}
       if(p.story)h+=`<div class="note"><b>Story (8:00 AM, FB + IG):</b> ${esc(p.story)}</div>`;

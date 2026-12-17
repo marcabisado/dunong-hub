@@ -24,11 +24,43 @@ PAL = {  # bg, accent, text, second accent
     "bantay": ("#1F1A2E", "#F07A5A", "#FFF4EE", "#F2C14E"),
     "presyo": ("#0F2747", "#7FB2F0", "#F3F8FF", "#F2B84B"),
     "dunong": ("#13294B", "#F2B84B", "#FFF8EA", "#5FD3C6"),
+    "asenso": ("#0F2A1C", "#7BD389", "#F3FBF5", "#F2C14E"),
+    "damayan": ("#1E1A14", "#E3C786", "#FFF8EA", "#B9A7E6"),
+    "balita": ("#0E1F3D", "#F2B705", "#FFF8E6", "#5AA9FF"),
 }
 URLS = {"agapay": "agapay.dunong.org", "laro": "laro.dunong.org", "basa": "basa.dunong.org",
-        "bantay": "bantay.dunong.org", "presyo": "presyo.dunong.org", "dunong": "dunong.org"}
+        "bantay": "bantay.dunong.org", "presyo": "presyo.dunong.org", "dunong": "dunong.org",
+        "asenso": "asenso.dunong.org", "damayan": "damayan.dunong.org", "balita": "balita.dunong.org"}
 NAMES = {"agapay": "Dunong Agapay", "laro": "Dunong Laro", "basa": "Dunong Basa", "bantay": "Dunong Bantay",
-         "presyo": "Dunong Presyo", "dunong": "Dunong"}
+         "presyo": "Dunong Presyo", "dunong": "Dunong",
+         "asenso": "Dunong Asenso", "damayan": "Dunong Damayan", "balita": "Balitang Panalo"}
+
+
+# The peso sign (U+20B1) is not in the latin font files; draw it with Plus Jakarta Sans (latin-ext).
+_otext, _olen = ImageDraw.ImageDraw.text, ImageDraw.ImageDraw.textlength
+def _peso_font(f):
+    w = "800" if any(k in getattr(f, "path", "") for k in ("-800-", "-700-", "dm-serif")) else "500"
+    return ImageFont.truetype(os.path.join(FONTS, f"plus-jakarta-sans-latin-ext-{w}-normal.woff"), f.size)
+def _runs(text):
+    out, cur = [], ""
+    for ch in text:
+        if ch == "\u20b1":
+            if cur: out.append((cur, False)); cur = ""
+            out.append((ch, True))
+        else: cur += ch
+    if cur: out.append((cur, False))
+    return out
+def _text(self, xy, text, fill=None, font=None, *a, **kw):
+    if font is None or "\u20b1" not in str(text): return _otext(self, xy, text, fill, font, *a, **kw)
+    x, y = xy; pf = _peso_font(font)
+    for r, peso in _runs(str(text)):
+        f = pf if peso else font
+        _otext(self, (x, y), r, fill, f, *a, **kw); x += _olen(self, r, font=f)
+def _len(self, text, font=None, *a, **kw):
+    if font is None or "\u20b1" not in str(text): return _olen(self, text, font, *a, **kw)
+    pf = _peso_font(font)
+    return sum(_olen(self, r, font=pf if peso else font) for r, peso in _runs(str(text)))
+ImageDraw.ImageDraw.text, ImageDraw.ImageDraw.textlength = _text, _len
 
 # Font themes rotate by season (kit/calendar.json); "classic" is the default.
 THEMES = {
@@ -324,6 +356,68 @@ def render_image(post, out):
     im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("image", out)
 
+def render_carousel(post, outdir):
+    """A swipeable Gabay carousel: post["cards"] = [{t: cover|point|end, ...}], 1080x1350 each.
+    Writes <id>-1.jpg ... <id>-N.jpg, <id>.zip (all slides) and <id>-poster.jpg."""
+    import zipfile
+    p = post["strand"]; w, h = 1080, 1350; cards = post["cards"]; n = len(cards); files = []
+    bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
+    for i, c in enumerate(cards):
+        im = background(p, w, h); d = ImageDraw.Draw(im); t = c.get("t", "point")
+        if t == "cover":
+            y = 210
+            y = pill(d, (80, y), c.get("pill", "GABAY"), p, 40) + 50
+            f = fit_font(d, c["head"], "head", c.get("fs", 128), 920, 6)
+            y = text_block(d, (80, y), c["head"], f, tx, 920, 1.04) + 44
+            if c.get("sub"): y = text_block(d, (80, y), c["sub"], font("body", 50), ac, 900, 1.3) + 36
+            if c.get("img"):
+                shot = screen_img(c["img"]); sw, sh = shot.size
+                if c.get("crop"): x0, y0, x1, y1 = c["crop"]; shot = shot.crop((int(x0 * sw), int(y0 * sh), int(x1 * sw), int(y1 * sh))); sw, sh = shot.size
+                fw = 920; fh = min(int(fw * sh / sw), h - 190 - y)
+                if fh > 120:
+                    shot = shot.crop((0, 0, sw, int(sw * fh / fw)))
+                    im.paste(shot.resize((fw, fh), Image.LANCZOS), (80, int(y)), rounded_mask(fw, fh, 24))
+        elif t == "end":
+            lg, m = logo(200); im.paste(lg, ((w - 200) // 2, 190), m)
+            y = 440
+            y = text_block(d, (80, y), c.get("head", "Basahin ang buong gabay"), fit_font(d, c.get("head", "Basahin ang buong gabay"), "head", 76, 920, 3), tx, 920, 1.08, "center") + 36
+            url = c.get("url", URLS[p]); sz = 52
+            while d.textlength(url, font=font("bold", sz)) > 880 and sz > 26: sz -= 2
+            fu = font("bold", sz); tw = d.textlength(url, font=fu); bx = (w - tw) / 2 - 36
+            d.rounded_rectangle((bx, y, bx + tw + 72, y + fu.size * 1.7), int(fu.size * .85 * THEMES[THEME['name']]['pill']), fill=ac)
+            d.text((bx + 36, y + fu.size * .3), url, font=fu, fill=bg); y += fu.size * 1.7 + 50
+            y = text_block(d, (80, y), c.get("line", "I-save at i-share sa pamilya at kaibigan."), font("semi", 42), tx, 920, 1.3, "center") + 16
+            text_block(d, (80, y), "Libre, walang sign-up, para sa Pilipino.", font("body", 36), ac, 920, 1.3, "center")
+        else:
+            y = 150
+            if c.get("num"):
+                nf = font("head", 170); d.text((76, y - 30), str(c["num"]), font=nf, fill=ac); y += 190
+            if c.get("label"): y = pill(d, (80, y), c["label"], p, 36) + 40
+            f = fit_font(d, c["head"], "head", c.get("fs", 92), 920, 4)
+            y = text_block(d, (80, y), c["head"], f, tx, 920, 1.06) + 40
+            for para in c.get("body", []):
+                if para.startswith("- "):
+                    bs = c.get("bfs", 48)
+                    d.ellipse((84, y + bs * .45, 104, y + bs * .45 + 20), fill=ac)
+                    y = text_block(d, (128, y), para[2:], font("body", bs), tx, 872, 1.28) + 18
+                else:
+                    y = text_block(d, (80, y), para, font("body", c.get("bfs", 48)), tx, 920, 1.28) + 26
+            if c.get("big"):
+                y += 10; bf = fit_font(d, c["big"], "head", 96, 920, 3)
+                y = text_block(d, (80, y), c["big"], bf, ac, 920, 1.08) + 20
+            if c.get("note"): text_block(d, (80, h - 260), c["note"], font("body", 32), ac, 920, 1.3)
+        # footer: brand, page count, swipe hint
+        lg, m = logo(64); im.paste(lg, (80, h - 110), m)
+        d.text((160, h - 106), NAMES[p], font=font("bold", 30), fill=tx)
+        d.text((160, h - 70), "Gabay · " + post.get("topic", "Para sa Pilipino"), font=font("body", 26), fill=ac)
+        pg = f"{i + 1}/{n}" + ("  Swipe \u00bb" if i < n - 1 else "")
+        fp = font("bold", 30); d.text((w - 80 - d.textlength(pg, font=fp), h - 92), pg, font=fp, fill=tx)
+        fn = os.path.join(outdir, f"{post['id']}-{i + 1}.jpg"); im.save(fn, quality=90); files.append(fn)
+        if i == 0: im.resize((360, 450), Image.LANCZOS).save(os.path.join(outdir, post["id"] + "-poster.jpg"), quality=80)
+    with zipfile.ZipFile(os.path.join(outdir, post["id"] + ".zip"), "w", zipfile.ZIP_STORED) as z:
+        for f in files: z.write(f, f"dunong-{post['date']}-{os.path.basename(f)}")
+    print("carousel", post["id"], n, "slides")
+
 def main():
     spec_path = sys.argv[1]; only = set(sys.argv[2:])
     spec = json.load(open(spec_path, encoding="utf-8"))
@@ -340,6 +434,8 @@ def main():
             render_reel(post, os.path.join(outdir, post["id"] + ".mp4"), music_offset=(i * 17) % 120)
         elif post["kind"] == "image":
             render_image(post, os.path.join(outdir, post["id"] + ".jpg"))
+        elif post["kind"] == "carousel":
+            render_carousel(post, outdir)
 
 if __name__ == "__main__":
     main()

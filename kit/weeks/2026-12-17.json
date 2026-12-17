@@ -439,6 +439,96 @@
    "bg": "agapay-worship"
   },
   {
+   "id": "g01",
+   "kind": "carousel",
+   "date": "2026-12-19",
+   "time": "10:00 AM",
+   "strand": "asenso",
+   "audience": "Every Filipino",
+   "pillar": "Gabay",
+   "topic": "Pera at trabaho",
+   "title": "Gabay: paano kuwentahin ang 13th month pay",
+   "cards": [
+    {
+     "t": "cover",
+     "pill": "GABAY SA PERA",
+     "head": "Empleyado, tama ba ang 13th month pay mo?",
+     "sub": "Formula, prorated, tax at deadline. I-save para may kopya ka."
+    },
+    {
+     "t": "point",
+     "num": 1,
+     "head": "Sino ang may karapatan?",
+     "body": [
+      "Lahat ng rank-and-file sa pribadong sektor: regular, probationary o contractual.",
+      "Basta nagtrabaho nang kahit isang buwan sa taon.",
+      "Nag-resign o natanggal bago mag-Disyembre? May prorated ka pa rin."
+     ]
+    },
+    {
+     "t": "point",
+     "num": 2,
+     "head": "Ang formula",
+     "big": "Kabuuang basic salary sa taon ÷ 12",
+     "body": [
+      "Halimbawa: ₱10,000 kada buwan × 12 = ₱120,000.",
+      "₱120,000 ÷ 12 = ₱10,000 na 13th month pay."
+     ]
+    },
+    {
+     "t": "point",
+     "num": 3,
+     "head": "Ano ang hindi kasama?",
+     "body": [
+      "- Overtime pay",
+      "- Holiday premium",
+      "- Night shift differential",
+      "- COLA at iba pang bonus",
+      "Ibinabawas din ang absent at late na walang bayad."
+     ]
+    },
+    {
+     "t": "point",
+     "num": 4,
+     "head": "May tax ba?",
+     "big": "Walang tax hanggang ₱90,000",
+     "body": [
+      "Kasama sa ₱90,000 ang Christmas bonus at iba pang benepisyo. Ang sobra lang ang may tax."
+     ]
+    },
+    {
+     "t": "point",
+     "num": 5,
+     "head": "Deadline: Disyembre 24, 2026",
+     "body": [
+      "Puwedeng ibigay nang mas maaga o hatiin sa dalawa.",
+      "Walang exemption o pagpapaliban ayon sa DOLE Labor Advisory No. 21, s. 2026.",
+      "Hindi nabayaran? Magreklamo sa pinakamalapit na DOLE regional office."
+     ]
+    },
+    {
+     "t": "end",
+     "head": "Kuwentahin ang sa iyo gamit ang Sahod",
+     "url": "asenso.dunong.org/sahod",
+     "line": "Kumpletong gabay at sanggunian sa asenso.dunong.org"
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Paano kuwentahin ang 13th month pay (2026)",
+     "text": "Empleyado, tama ba ang 13th month pay mo? 💰 I-swipe para sa formula, ano ang hindi kasama, tax at deadline.\n\n✅ Formula: kabuuang basic salary sa taon ÷ 12\n✅ Walang tax hanggang ₱90,000 (kasama ang ibang bonus)\n✅ Deadline: Disyembre 24, 2026 (DOLE Labor Advisory No. 21, s. 2026)\n\nKuwentahin ang sa iyo gamit ang libreng Sahod calculator: https://asenso.dunong.org/sahod/\nBuong gabay at sanggunian: https://asenso.dunong.org/guides/paano-kuwentahin-ang-13th-month-pay/\n\nLibre, walang sign-up, para sa Pilipino. #13thMonthPay #DOLE #Sahod #DunongAsenso"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Tama ba ang 13th month pay mo? 💰 I-swipe ➡️ Formula, ano ang hindi kasama, tax at deadline (Dis. 24). I-save at i-share sa katrabaho! Libreng Sahod calculator: link sa bio → Dunong Asenso. Libre, walang sign-up, para sa Pilipino. #13thmonthpay #sahod #dole #empleyado #pinoyworker #dunong"
+    },
+    "tt": {
+     "title": "Tama ba ang 13th month pay mo? 💰",
+     "text": "I-swipe para sa formula at deadline! Libre ang calculator, link sa bio. Libre, walang sign-up, para sa Pilipino. #13thmonthpay #sahod #pinoyworker #learnontiktok"
+    }
+   }
+  },
+  {
    "id": "r05",
    "kind": "reel",
    "date": "2026-12-19",
@@ -711,6 +801,83 @@
     "ig": {
      "cover": "",
      "text": "Quiz Bee sa projector, handa na ang tanong 📖 May Sword Drill, timer at scoreboard. Libre, link sa bio → Dunong Laro. #biblequiz #quizbee #youthministry #sundayschool #pinoychristian #dunong"
+    }
+   }
+  },
+  {
+   "id": "g02",
+   "kind": "carousel",
+   "date": "2026-12-20",
+   "time": "10:00 AM",
+   "strand": "balita",
+   "audience": "Every Filipino",
+   "pillar": "Gabay",
+   "topic": "Holidays 2027",
+   "title": "Gabay: long weekends 2027",
+   "cards": [
+    {
+     "t": "cover",
+     "pill": "GABAY: I-SAVE NA!",
+     "head": "7 long weekends sa 2027",
+     "sub": "Ayon sa Proclamation No. 1427. Planuhin na ang bakasyon at leave."
+    },
+    {
+     "t": "point",
+     "label": "ENERO AT MARSO",
+     "head": "Simula pa lang, mahaba na",
+     "body": [
+      "- Dis 30 – Ene 3: 5 araw (Rizal Day, Last Day of the Year, New Year)",
+      "- Mar 25–28: 4 araw (Holy Week: Huwebes hanggang Linggo)"
+     ]
+    },
+    {
+     "t": "point",
+     "label": "ABRIL AT AGOSTO",
+     "head": "Dalawang 3-day weekend",
+     "body": [
+      "- Abr 9–11: Araw ng Kagitingan (Biyernes)",
+      "- Ago 28–30: National Heroes Day (Lunes)"
+     ]
+    },
+    {
+     "t": "point",
+     "label": "NOBYEMBRE AT DISYEMBRE",
+     "head": "Pagtatapos ng taon",
+     "body": [
+      "- Okt 30 – Nob 2: 4 araw",
+      "- Dis 24–26: 3 araw (Christmas Eve at Pasko)",
+      "- Dis 30 – Ene 2: 4 araw"
+     ]
+    },
+    {
+     "t": "point",
+     "label": "TANDAAN",
+     "head": "May pasok sa Pebrero 25",
+     "body": [
+      "Special WORKING day ang EDSA People Power anniversary sa 2027.",
+      "Puwede pang madagdagan ang long weekends kapag lumabas ang petsa ng Eid'l Fitr at Eid'l Adha.",
+      "Private workers: sundin pa rin ang schedule ng employer."
+     ]
+    },
+    {
+     "t": "end",
+     "head": "Lahat ng holidays at sahod kapag holiday",
+     "url": "balita.dunong.org/gabay",
+     "line": "I-save at i-share sa pamilya at kaibigan."
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Long weekends 2027 sa Pilipinas",
+     "text": "I-save na! 🗓️ 7 long weekends sa 2027 ayon sa Proclamation No. 1427:\n\n• Dis 30 – Ene 3 (5 araw)\n• Mar 25–28 (Holy Week, 4 araw)\n• Abr 9–11 (3 araw)\n• Ago 28–30 (3 araw)\n• Okt 30 – Nob 2 (4 araw)\n• Dis 24–26 (3 araw)\n• Dis 30 – Ene 2 (4 araw)\n\nTandaan: may pasok sa Pebrero 25 (special working day). Buong listahan, pati ang tamang sahod kapag holiday: https://balita.dunong.org/gabay/holidays-2027.html\n\nLibre, walang sign-up, para sa Pilipino. #LongWeekend2027 #Holidays2027 #BalitangPanalo #Dunong"
+    },
+    "ig": {
+     "cover": "",
+     "text": "I-save na! 🗓️ 7 long weekends sa 2027 (Proclamation No. 1427). I-swipe ➡️ at planuhin ang bakasyon. Buong listahan at sahod kapag holiday: link sa bio. Libre, walang sign-up, para sa Pilipino. #longweekend2027 #holidays2027 #pinoytravel #bakasyon #dunong"
+    },
+    "tt": {
+     "title": "7 long weekends sa 2027 🗓️",
+     "text": "I-save bago mag-file ng leave! Buong listahan sa link sa bio. Libre, walang sign-up, para sa Pilipino. #longweekend2027 #holidays2027 #pinoytravel #learnontiktok"
     }
    }
   },

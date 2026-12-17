@@ -26,3 +26,10 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 - During a season, posts with `"seasonal": true` use the season's background, and every reel's closing slide uses it too (else `end`).
 - A post can override with `"bg"` or `"fonts"`; a week spec can set `"fonts"` for the whole week.
 - `scripts/kit/prompts.py` writes `kit/bg-prompts.json`; `kit/backgrounds.html` lists every Gemini prompt with a copy button and whether its files exist.
+
+## Gabay pillar (guide carousels)
+
+- `kit/gabay-library.json` lists every Tagalog/Taglish guide on all Dunong sites by topic (built by `python3 scripts/kit/gabay.py <folder with the site clones>`), with the dates each was posted. Pick guides not posted in the last 8 weeks, rotating topics.
+- A carousel post: `"kind": "carousel"`, `"pillar": "Gabay"`, `"topic"`, and `"cards"`: `cover` (pill, head, sub, img?), `point` (num or label, head, body list; "- " for bullets; big; note), `end` (head, url, line). 5 to 8 cards. Output: `<id>-1.jpg` … and `<id>.zip`.
+- Captions for carousels: fb, ig and tt (TikTok photo mode); no YouTube.
+- Facts only from the guide page itself (with its sources); never add numbers or dates the page doesn't state.

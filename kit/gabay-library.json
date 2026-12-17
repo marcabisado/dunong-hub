@@ -1,0 +1,1550 @@
+{
+ "about": "Guide pages for the Gabay pillar. 'posted' lists dates a carousel or reel was made from the guide.",
+ "topics": {
+  "Buhay-simbahan": 102,
+  "Kasal": 8,
+  "Pera, trabaho at negosyo": 24,
+  "Utang at pautang": 11,
+  "Benepisyo at serbisyo ng gobyerno": 13,
+  "Ipon at investment": 2,
+  "Presyo at tipid": 16,
+  "Pagbasa at literacy": 10,
+  "Iwas-scam": 8,
+  "Holidays at long weekends": 2,
+  "Laro at Biblia": 13,
+  "Burol at pakikiramay": 6,
+  "Pamilya at tahanan": 3
+ },
+ "guides": [
+  {
+   "url": "https://agapay.dunong.org/guides/tunog-quick-start/",
+   "title": "Tunog Quick Start: ang unang Sunday sa 10 hakbang (para sa bagong sound operator)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/tunog-complete-guide/",
+   "title": "Tunog Part 2: Kumpletong Gabay para sa Sound Operator ng Church (may screenshots)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/mixer-mode-allen-heath-cq/",
+   "title": "Paano i-set up ang Tunog Mixer Mode sa Allen & Heath CQ: level ng bawat channel, faders at rekomendasyon",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-loudness-dba/",
+   "title": "Gaano dapat kalakas ang worship service? Target sa dBA, at bakit hindi sapat ang tenga lang",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/calibrate-phone-sound-meter/",
+   "title": "Paano i-calibrate ang phone bilang sound level meter: SPL meter, isa pang phone, o walang meter",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-mix-vocals-instruments/",
+   "title": "Paano i-mix ang worship band: malinaw na vocals, hiwalay na instrumento, walang mud",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/livestream-loudness-lufs/",
+   "title": "Livestream loudness para sa church: LUFS, −14, at bakit iba ang stream sa hall",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/church-speakers-enough/",
+   "title": "Sapat ba ang speakers ng church namin? Paano malaman kung kulang ang power, kulang ang aim, o kulang ang monitors",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/crasm-solemnizing-officer/",
+   "title": "Paano kumuha ng CRASM para makapagkasal ang pastor (PSA solemnizing officer)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/wedding-philippines-guide/",
+   "title": "Paano magpakasal sa Pilipinas: requirements, proseso at gastos (2026)",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/wedding-timeline/",
+   "title": "Timeline ng paghahanda sa kasal sa Pilipinas: 12 buwan hanggang sa araw ng kasal",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/marriage-license-requirements/",
+   "title": "Requirements sa marriage license sa Pilipinas: kumpletong listahan (2026)",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/wedding-checklist/",
+   "title": "Checklist ng kasal sa Pilipinas: papeles, seminar, license, church at pagkatapos",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/civil-wedding-philippines/",
+   "title": "Civil wedding sa Pilipinas: paano magpakasal sa judge o mayor",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/church-wedding-requirements/",
+   "title": "Church wedding requirements sa Pilipinas: Catholic, evangelical at ang CRASM ng pastor",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/after-the-wedding/",
+   "title": "Pagkatapos ng kasal: registration, PSA marriage certificate, apelyido, SSS, BIR at passport",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/wedding-faq-philippines/",
+   "title": "Mga madalas itanong tungkol sa kasal sa Pilipinas (edad, license, seminar, bayad, foreigner)",
+   "strand": "agapay",
+   "topic": "Kasal",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/outage-notice/",
+   "title": "Kapag Down ang Sync: Ano ang Sasabihin sa Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/mobile-data/",
+   "title": "Gaano Kalaking Data ang Nagagamit ng Awitan, Awitan Presenter at Pangaral",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/how-to/",
+   "title": "How-To Guides para sa Awitan, Awitan Presenter at Pangaral",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/add-song-with-chords/",
+   "title": "Paano Magdagdag ng Song na May Chords sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/import-songs-pdf-word/",
+   "title": "Paano Mag-import ng Songs mula sa PDF, Word, Excel o Google Docs",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/screenshot-to-lyrics-chords/",
+   "title": "Paano Gawing Lyrics at Chords ang Screenshot o Litrato ng Song",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/make-worship-lineup/",
+   "title": "Paano Gumawa ng Worship Lineup para sa Linggo sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/send-lineup-to-group-chat/",
+   "title": "Paano Ipadala ang Lineup ng Songs sa Group Chat (Messenger)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/attach-pdf-chord-chart/",
+   "title": "Paano Mag-attach ng PDF Chord Chart o Sheet Music sa Song",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/free-hymns-with-chords/",
+   "title": "Libreng Hymns na May Chords: Idagdag sa Songbook ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/backup-restore-songs/",
+   "title": "Paano Mag-backup at Mag-restore ng Songs ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/restore-deleted-song/",
+   "title": "Paano I-restore ang Binurang Song o Lineup",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/print-song-sheet-pdf/",
+   "title": "Paano Mag-print ng Song Sheet na May Chords o I-save Bilang PDF",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/add-announcements-church-tv/",
+   "title": "Paano Ipakita ang Announcements ng Church sa TV",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/countdown-timer-church-tv/",
+   "title": "Paano Magpakita ng Countdown Timer Bago ang Service sa TV ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/show-videos-pdf-on-church-tv/",
+   "title": "Paano Ipakita ang Videos, PDF Slides at Pictures sa TV ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/show-bible-verse-on-tv/",
+   "title": "Paano Ipakita ang Bible Verse sa TV ng Church (English o Tagalog)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/stage-screen-for-musicians/",
+   "title": "Paano Mag-set Up ng Stage Screen (Confidence Monitor) para sa Singers at Musicians",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/loop-announcements-before-service/",
+   "title": "Paano I-loop ang Announcements at Slides Bago ang Service",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/send-sermon-slides-to-presenter/",
+   "title": "Paano Ipadala ang Sermon Slides sa Lineup ng TV ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/nkjv-verse-slides/",
+   "title": "Paano Gumawa ng NKJV (o NIV) Bible Verse Slides para sa Sermon",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/sermon-slides-powerpoint/",
+   "title": "Paano Gumawa ng Sermon Slides sa PowerPoint nang Libre (mula sa Sermon File)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/start-worship-singers-musicians/",
+   "title": "Singers at Musicians View sa Awitan: Malaking Lyrics, Chords, Capo at Diagrams",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/fix-lyric-live-church-tv/",
+   "title": "Paano Ayusin ang Maling Salita sa Lyrics Habang Service",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/church-tv-look-and-logo/",
+   "title": "Paano Baguhin ang Itsura ng TV ng Church at Ipakita ang Logo",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/phones-follow-tv-qr-code/",
+   "title": "Paano Ilagay ang Lyrics sa Phone ng Lahat gamit ang QR Code sa TV",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/scrolling-notice-church-tv/",
+   "title": "Paano Magpakita ng Tumatakbong Notice (Ticker) sa TV ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/lecture-bible-class-slides/",
+   "title": "Paano Gumawa ng Slides para sa Bible Class o Lecture na Nasa Itaas ang Header",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/two-bible-versions-slides/",
+   "title": "Paano Magpakita ng Dalawang Bible Version sa Isang Slide (English at Tagalog)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/present-sermon-slides-clicker/",
+   "title": "Paano Ipakita ang Sermon Slides sa TV gamit ang Clicker",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/simple-full-mode-settings/",
+   "title": "Simple at Full Mode, Theme, Font at Wika sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/song-order-sections/",
+   "title": "Paano Itakda ang Ayos ng Song (Verse, Chorus, Bridge) sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/share-song-link/",
+   "title": "Paano I-share ang Isang Song bilang Link mula sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/share-songs-another-church/",
+   "title": "Paano I-share ang Lahat ng Songs sa Ibang Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-song-sheet-google-sheets/",
+   "title": "Paano Kunin ang Awitan Library bilang Google Sheet",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/report-problem-song/",
+   "title": "Paano Mag-report ng Maling Chord o Problema sa Free Song",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/search-filter-sort-songs/",
+   "title": "Paano Maghanap, Mag-filter at Mag-sort ng Songs ayon sa Key, Artist o Tag",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/duplicate-song-copy-lyrics-chordpro/",
+   "title": "Paano Gumawa ng Kopya ng Song, Kopyahin ang Lyrics o I-download ang ChordPro",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/editor-link-card-your-name/",
+   "title": "Paano I-save ang Editor Link Card at Ilagay ang Pangalan Mo sa Changes",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/renew-turn-off-team-link/",
+   "title": "Paano I-renew o I-off ang Team Link sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/empty-library-delete-team/",
+   "title": "Paano Burahin ang Laman ng Library, Burahin ang Team o Alisin Ito sa Phone",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/lead-group-follow-leader/",
+   "title": "Paano I-lead ang Grupo: Sumusunod ang Phones ng Members sa Worship Leader",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/black-hide-text-church-tv/",
+   "title": "Paano Padilimin ang TV ng Church o Itago ang Salita",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/presenter-keyboard-shortcuts-clicker/",
+   "title": "Keyboard Shortcuts at Clicker para sa Awitan Presenter",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/slide-transitions-church-tv/",
+   "title": "Paano Palitan ang Paglipat ng Slides: Fade, Cut o Slide",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/sermon-slides-library-presenter/",
+   "title": "Paano Gamitin ang Library ng Sermon Slides sa Awitan Presenter",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/switch-team-library-presenter/",
+   "title": "Paano Magdagdag o Lumipat ng Team Library sa Awitan Presenter",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/sermon-main-points-bold/",
+   "title": "Paano Gumawa ng Slides para sa Main Points ng Sermon (Bold Text)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/add-verse-main-point-by-hand/",
+   "title": "Paano Magdagdag ng Bible Verse o Main Point nang Mano-mano sa Pangaral",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/sermon-slide-look-title-slide/",
+   "title": "Paano Baguhin ang Itsura ng Sermon Slides at Magdagdag ng Title Slide",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/save-bibles-offline/",
+   "title": "Paano Gamitin ang Pangaral nang Offline at I-save ang Bibles (Walang Internet)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/who-is-serving-lineup/",
+   "title": "Paano Makita Kung Sino ang Maglilingkod sa Bawat Worship Lineup",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/announce-new-lineup/",
+   "title": "Paano I-announce ang Bagong Worship Lineup sa Messenger, Viber o Email",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/my-schedule-this-is-me/",
+   "title": "Paano Makita ang Sarili Mong mga Petsa ng Paglilingkod sa Awitan (Schedule Ko)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/full-schedule-awitan/",
+   "title": "Paano Makita ang Buong Worship Team Schedule sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/add-serving-dates-calendar/",
+   "title": "Paano Idagdag sa Google Calendar o iPhone ang mga Petsa ng Paglilingkod",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/chord-diagrams-numbers-capo/",
+   "title": "Chord Diagrams, Capo, Number Chords (1 4 5) at Key sa Awitan",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/takda-save-schedule-team/",
+   "title": "Paano I-save sa Team ang Takda Schedule at Buksan Ito sa Kahit Anong Device",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/takda-draft-publish/",
+   "title": "Draft at I-publish, Naunang Bersyon at Small Groups sa Takda",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/obs-lyrics-overlay/",
+   "title": "Libreng Lyrics Overlay sa OBS para sa Church Livestream (Awitan Presenter)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/install-apps/",
+   "title": "Paano I-install ang Awitan, Awitan Presenter at Pangaral sa Phone at Laptop",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/which-app/",
+   "title": "Aling App ang Gagamitin? Awitan, Awitan Presenter at Pangaral, Ikinumpara",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-service-suite/",
+   "title": "Worship Service Suite: Paano Gamitin Nang Sabay ang Awitan, Awitan Presenter at Pangaral",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/whats-new/",
+   "title": "Ano ang Bago sa Worship Service Suite (Awitan, Awitan Presenter, Pangaral)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-presenter-faq/",
+   "title": "Awitan Presenter FAQ: Mga Madalas Itanong Tungkol sa Lyrics sa TV ng Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/pangaral-faq/",
+   "title": "Pangaral FAQ: Mga Madalas Itanong Tungkol sa Sermon Verse Slides",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-workflows/",
+   "title": "Worship Service Suite sa Totoong Buhay: 4 na Workflow mula Cell Group hanggang Buong Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-team-schedule/",
+   "title": "Paano Gumawa ng Worship Team Schedule na Walang Doble",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/volunteer-burnout/",
+   "title": "Paano Iiwas sa Burnout ang Church Volunteers: Patas na Schedule",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/church-christmas-raffle/",
+   "title": "Paano Mag-raffle nang Patas sa Church Christmas Party",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/id-maker/",
+   "title": "Libreng ID Maker para sa VBS, Sunday School at Church Events",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/certificate-wording/",
+   "title": "Certificate Wording Examples para sa Church (English at Tagalog)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/online-registration/",
+   "title": "Paano Gumawa ng Online Registration para sa VBS at Church Events (Google Sheets + QR Code)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/sermon-verse-slides/",
+   "title": "Paano Gumawa ng Bible Verse Slides para sa Sunday Service",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/lyrics-and-chords-app/",
+   "title": "Paano Gamitin ang Awitan, Lyrics at Chords App ng Worship Team at Cell Group",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/how-to-transpose-chords/",
+   "title": "Paano Mag-transpose ng Chords at Kailan Gagamit ng Capo",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/worship-without-tv/",
+   "title": "Paano Mag-worship sa Cell Group Kahit Walang TV, Phones Lang",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-team/",
+   "title": "Awitan Team: Iisang Song Library at Lineup para sa Buong Worship Team",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-team-setup/",
+   "title": "Paano Gumawa ng Team sa Awitan at Pasalihin ang Worship Team",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-team-links/",
+   "title": "Editor, Worship Team at Small Group Links sa Awitan: Naka-lock na Songs at Hiwalay na Lineups",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-faq/",
+   "title": "Awitan FAQ: Mga Madalas Itanong Tungkol sa Lyrics at Chords App, Team Links at Lineups",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-lineup-sync/",
+   "title": "Song Leader: Gumawa ng Lineup na Kusang Nagsi-sync sa Worship Team",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-livestream-worship/",
+   "title": "Lyrics para sa Online Bible Study at Livestream Worship",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/church-tv-lyrics/",
+   "title": "Paano Ilabas ang Lyrics sa TV o Projector ng Church (HDMI, Extend, Full Screen)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/awitan-presenter/",
+   "title": "Awitan Presenter: Lyrics sa TV ng Church, Live mula sa Lineup ng Worship Team",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/quelea-openlp-alternative/",
+   "title": "Awitan Presenter, Quelea, OpenLP o ProPresenter: Alin ang Bagay sa Church Ninyo?",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/pagbati-quick-start/",
+   "title": "Paano Gumawa ng Birthday Greeting Card para sa Church Members (Libre)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/birthday-greetings-taglish/",
+   "title": "Birthday Greetings para sa Church Members sa Taglish (Handang Kopyahin)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/anniversary-greetings-bible-verses/",
+   "title": "Wedding Anniversary Greetings at Bible Verses para sa Mag-asawa sa Church",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/congratulations-messages-board-exam-graduation/",
+   "title": "Congratulations Messages para sa Board Exam Passers, Graduates at Promotion (Taglish)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/pakikiramay-sympathy-messages/",
+   "title": "Pakikiramay: Mga Mensahe at Bible Verses mula sa Church (Taglish)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/schedule-birthday-posts-facebook/",
+   "title": "Paano Mag-schedule ng Birthday Posts sa Facebook Page ng Church (Libre, Meta Business Suite)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://agapay.dunong.org/guides/pagbati-faq/",
+   "title": "Pagbati: Mga Madalas Itanong (Libreng Greeting Card Maker para sa Churches)",
+   "strand": "agapay",
+   "topic": "Buhay-simbahan",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-gamitin-ang-dunong-tinda/",
+   "title": "Paano gamitin ang Tinda: libreng POS para sa tindahan",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-maglista-ng-utang/",
+   "title": "Paano maglista ng utang sa tindahan nang hindi nalulugi",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/presyo-at-patong-sa-sari-sari-store/",
+   "title": "Paano magpresyo sa sari-sari store: patong, tubo at tingi",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/gastos-at-tubo-ng-carinderia/",
+   "title": "Paano kuwentahin ang gastos at tubo ng carinderia",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-magsimula-ng-sari-sari-store/",
+   "title": "Paano magsimula ng sari-sari store: puhunan, paninda at permit",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/ihiwalay-ang-pera-ng-negosyo/",
+   "title": "Ihiwalay ang pera ng negosyo sa pera ng bahay",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/simpleng-imbentaryo-sa-tindahan/",
+   "title": "Simpleng imbentaryo sa tindahan: iwas ubos, iwas tambak",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/cashier-pin-at-shift/",
+   "title": "Paano magdagdag ng cashier, PIN at shift sa Tinda",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/bilang-ng-stock-at-supplier/",
+   "title": "Bilang ng stock, adjustment at supplier: iwas-lugi sa paninda",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-malaman-kung-legit-ang-online-lending-app/",
+   "title": "Paano malaman kung legit ang online lending app",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/tunay-na-interes-ng-online-loan/",
+   "title": "Tunay na interes ng online loan: paano kuwentahin at ano ang legal na limit",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/hinaharass-ng-online-lending-app/",
+   "title": "Hinaharass ng online lending app? Ito ang karapatan mo at saan magrereklamo",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-makaalis-sa-utang-sa-online-loan/",
+   "title": "Paano makaalis sa utang sa online lending apps: step-by-step na plano",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/sss-salary-loan/",
+   "title": "SSS Salary Loan: magkano ang mahihiram, magkano ang hulog at paano mag-apply",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/pag-ibig-multi-purpose-loan/",
+   "title": "Pag-IBIG Multi-Purpose Loan: magkano ang mahihiram, hulog at paano mag-apply",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/calamity-loan-sss-at-pag-ibig/",
+   "title": "Calamity Loan ng SSS at Pag-IBIG: sino ang puwede, magkano at paano mag-apply",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-gamitin-ang-puhunan/",
+   "title": "Paano gamitin ang Puhunan: costing app para sa food business",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-mag-costing-ng-produktong-pagkain/",
+   "title": "Paano mag-costing ng produktong pagkain: gabay batay sa DTI",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/markup-vs-margin-presyo-ng-produkto/",
+   "title": "Markup vs margin: paano magpresyo ng produktong pagkain",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/sukat-at-conversion-sa-pagbe-bake/",
+   "title": "Tasa, kutsara at gramo: sukat at conversion sa pagbe-bake",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/gastos-sa-lpg-at-kuryente-sa-pagluluto/",
+   "title": "Magkano ang gas at kuryente sa bawat batch?",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-tipirin-ang-production-ng-maliit-na-food-business/",
+   "title": "Paano tipirin ang production ng maliit na food business",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/break-even-ng-food-business/",
+   "title": "Break-even: ilang piraso ang kailangang maibenta?",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-kuwentahin-ang-13th-month-pay/",
+   "title": "Paano kuwentahin ang 13th month pay (2026): formula, prorated at tax",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": [
+    "2026-12-19"
+   ]
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/kaltas-sa-sahod/",
+   "title": "Kaltas sa sahod: bakit mas maliit ang natatanggap mo kaysa sa sahod mo",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/sss-philhealth-pag-ibig-contribution/",
+   "title": "SSS, PhilHealth at Pag-IBIG contribution 2026: magkano ang kaltas mo",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/pag-ibig-mp2/",
+   "title": "Pag-IBIG MP2: magkano ang kikitain ng ipon mo at paano magsimula",
+   "strand": "asenso",
+   "topic": "Ipon at investment",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/saan-pinakamura-mangutang/",
+   "title": "Saan pinakamura mangutang? SSS, Pag-IBIG, coop, credit card o online loan",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/sss-maternity-benefit/",
+   "title": "SSS Maternity Benefit: magkano, sino ang puwede at paano mag-file",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/sss-retirement-pension/",
+   "title": "SSS Retirement Pension: kailan, magkano at paano mag-apply",
+   "strand": "asenso",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/arawang-sahod-sa-buwanang-sahod/",
+   "title": "Arawang sahod sa buwanang sahod: paano kuwentahin (313, 261 at 365)",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/paano-mag-backup-at-lumipat-sa-bagong-phone/",
+   "title": "Paano mag-backup ng Tinda at Puhunan at lumipat sa bagong phone",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/5-6-tunay-na-interes/",
+   "title": "5-6: magkano talaga ang interes, at saan may mas murang puhunan",
+   "strand": "asenso",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/bir-para-sa-sari-sari-store/",
+   "title": "BIR para sa sari-sari store: rehistro, buwis at invoice",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/online-selling-rehistro-at-ita/",
+   "title": "Online selling: rehistro, Internet Transactions Act at pagtatala ng order",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/costing-ng-leche-flan/",
+   "title": "Costing ng leche flan: puhunan, presyo at tubo",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/minimum-wage-2026/",
+   "title": "Minimum wage 2026 sa bawat rehiyon",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://asenso.dunong.org/guides/budget-ng-sahod-kada-kinsenas/",
+   "title": "Paano mag-budget ng sahod kada kinsenas, kasama ang ikapu at ipon",
+   "strand": "asenso",
+   "topic": "Pera, trabaho at negosyo",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/bakit-magkakaiba-ang-presyo-ng-gas/",
+   "title": "Bakit magkakaiba ang presyo ng gas sa bawat station",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/diesel-vs-diesel-plus/",
+   "title": "Diesel vs Diesel Plus: sulit ba ang premium diesel?",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/fuel-subsidy-para-sa-puv-drivers/",
+   "title": "Fuel subsidy at fuel discount para sa PUV drivers (Disyembre 2026)",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/hatiin-ang-padala/",
+   "title": "Hatiin ba ang padala? Paano makatipid sa fee brackets",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/instapay-pesonet-fees/",
+   "title": "InstaPay at PESONet: ang bagong bayad sa transfer simula Hulyo 2026",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/iwas-fixer/",
+   "title": "Iwas fixer: ang batas laban sa fixing (RA 11032) at paano mag-report",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/kailan-nagbabago-ang-presyo-ng-gas/",
+   "title": "Kailan nagbabago ang presyo ng gas? Lunes anunsiyo, Martes epekto",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/legit-ba-ang-lending-app/",
+   "title": "Lumipat na",
+   "strand": "presyo",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/libreng-papeles-first-time-jobseeker/",
+   "title": "Libreng papeles para sa first-time jobseeker (RA 11261): ano ang sakop at paano",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/limit-ng-interest-sa-maliit-na-utang/",
+   "title": "Lumipat na",
+   "strand": "presyo",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/lingguhang-presyo-ng-gas-sa-metro-manila/",
+   "title": "Lingguhang presyo ng gas sa Metro Manila: trend ng RON 95 at diesel",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/magkano-ang-papeles-sa-gobyerno/",
+   "title": "Magkano ang papeles sa gobyerno (2026): PSA, NBI, police clearance, passport at iba pa",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/paano-basahin-doe-price-monitoring/",
+   "title": "Paano basahin ang DOE price monitoring: common price at overall range",
+   "strand": "presyo",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/paano-kuwentahin-ang-totoong-interest/",
+   "title": "Lumipat na",
+   "strand": "presyo",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/pinakamurang-padala/",
+   "title": "Pinakamurang padala sa Pilipinas: Cebuana, Palawan, LBC, Western Union at GCash",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/ron-91-95-97-alin-ang-para-sa-sasakyan-mo/",
+   "title": "RON 91, 95, 97 o 100: alin ang gasolina para sa sasakyan mo?",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/saan-mabibili-ang-20-na-bigas/",
+   "title": "Saan mabibili ang ₱20 na bigas sa Metro Manila at Parañaque",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/sino-ang-puwede-sa-20-na-bigas/",
+   "title": "Sino ang puwedeng bumili ng ₱20 na bigas at paano mag-register (QR code)",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/tipid-sa-bigas/",
+   "title": "Tipid sa bigas: magkano ang matitipid sa ₱20 na bigas, at kung hindi ka qualified",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://presyo.dunong.org/guides/tipid-sa-gas-para-sa-drivers-at-riders/",
+   "title": "Tipid sa gas: praktikal na tips para sa drivers at riders",
+   "strand": "presyo",
+   "topic": "Presyo at tipid",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/otp-mpin-scam",
+   "title": "OTP at MPIN Scam: Bakit Hindi Mo Dapat Ibigay ang Code",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/task-job-scam",
+   "title": "Task Scam: \"Like and Follow Lang, Kikita Ka Na\"",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/parcel-delivery-scam",
+   "title": "Parcel Scam: \"Your Package Is On Hold\"",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/holiday-13th-month-scam",
+   "title": "Holiday at 13th Month Pay Scams: Ingat ngayong Pasko",
+   "strand": "bantay",
+   "topic": "Holidays at long weekends",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/online-selling-scam",
+   "title": "Online Selling Scam: Bogus Seller at Pekeng Bayad",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/loan-app-scam",
+   "title": "Loan App Scam at Panghaharass: Ano ang Karapatan Mo",
+   "strand": "bantay",
+   "topic": "Utang at pautang",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/investment-scam",
+   "title": "Investment Scam: \"Doble ang Pera Mo, Walang Talo\"",
+   "strand": "bantay",
+   "topic": "Ipon at investment",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/prize-promo-scam",
+   "title": "Pekeng Promo: \"Congratulations, Nanalo Ka!\"",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/love-scam",
+   "title": "Love Scam: Kapag Pera na ang Hinihingi ng \"Mahal\"",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/hacked-account-scam",
+   "title": "Na-hack na Account: \"Pahiram Muna\" at \"Ikaw Ba 'To sa Video?\"",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://bantay.dunong.org/gabay/fake-ayuda-scam",
+   "title": "Pekeng Ayuda: Mga Link na Nagpapanggap na DSWD at Iba Pa",
+   "strand": "bantay",
+   "topic": "Iwas-scam",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/payo-sa-pagbasa-para-sa-magulang.html",
+   "title": "Payo sa pagbasa para sa magulang",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/paano-patakbuhin-ang-grupo-sa-pagbasa.html",
+   "title": "Paano patakbuhin ang grupo sa pagbasa",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/paano-turuan-magbasa.html",
+   "title": "Paano Turuan ang Anak na Magbasa nang Mabilis at Tama",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/bilis-ng-pagbasa-ayon-sa-grade.html",
+   "title": "Gaano Kabilis Dapat Magbasa ang Anak Ko?",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/repeated-reading.html",
+   "title": "Repeated Reading: Ang Simpleng Paraan na May Napatunayang Resulta",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/bumilis-magbasa.html",
+   "title": "Paano Bumilis Magbasa nang Hindi Nawawala ang Pag-intindi",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/pagbasa-para-sa-adults.html",
+   "title": "Hindi Pa Huli: Paano Gumaling sa Pagbasa Kahit Adult Na",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://basa.dunong.org/gabay/reading-program-sa-simbahan.html",
+   "title": "Reading Program sa Simbahan: Paano Magsimula",
+   "strand": "basa",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-laruin-ang-shepherd-squad/",
+   "title": "Paano Laruin ang Shepherd Squad: Road to Zion",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-laruin-ang-shepherd-squad-tactics/",
+   "title": "Paano Laruin ang Shepherd Squad: Tactics",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/bible-game-sa-vbs-at-sunday-school/",
+   "title": "Paano Gamitin ang Bible Game sa VBS at Sunday School",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-maglaro-ng-bible-family-feud/",
+   "title": "Paano Maglaro ng Bible Family Feud sa Church (Bible Bakbakan)",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-gumawa-ng-bible-quiz-bee/",
+   "title": "Paano Magpatakbo ng Bible Quiz Bee sa Church",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/sword-drill-sa-church/",
+   "title": "Sword Drill sa Church: Rules, Commands at Tips",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-laruin-ang-bible-climb/",
+   "title": "Paano Laruin ang Bible Climb, Millionaire-Style na Bible Quiz",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-laruin-ang-bible-henyo/",
+   "title": "Paano Laruin ang Bible Henyo, Pinoy Henyo-Style na Bible Game",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-laruin-ang-bible-sino-ako/",
+   "title": "Paano Laruin ang Bible Sino Ako?, Clue-by-Clue na Bible Guessing Game",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-maglaro-ng-bible-games-solo-mode/",
+   "title": "Paano Maglaro ng Bible Games nang Mag-isa: Gabay sa Solo Mode",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/paano-gamitin-ang-phone-remote-sa-bible-games/",
+   "title": "Paano Gamitin ang Phone Remote sa Bible Games: Ang Phone Mo ang Host",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/bible-quiz-sa-phone-para-sa-sarili/",
+   "title": "Libreng Bible Quiz sa Phone: 5-Minutong Bible Review Araw-araw",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://laro.dunong.org/guides/ligtas-na-online-games-para-sa-bata/",
+   "title": "Ligtas na Online Games para sa Bata: Gabay para sa Magulang at Teacher",
+   "strand": "laro",
+   "topic": "Laro at Biblia",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/free-funeral-services-act/",
+   "title": "Ano ang sakop ng Free Funeral Services Act (RA 12309)",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/dswd-burial-assistance/",
+   "title": "Paano mag-apply ng DSWD burial assistance (AICS)",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/sss-gsis-pagibig-death-benefits/",
+   "title": "SSS, GSIS at Pag-IBIG: funeral at death benefits ng pumanaw",
+   "strand": "damayan",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/death-certificate-burial-permit/",
+   "title": "Death certificate at burial permit: paano kunin",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/gastos-sa-burol-at-libing/",
+   "title": "Magkano ang gastos sa burol at libing sa Pilipinas",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/pakikiramay-message/",
+   "title": "Halimbawa ng pakikiramay message (Tagalog at English)",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://damayan.dunong.org/guides/programa-sa-lamay/",
+   "title": "Programa sa lamay: prayer service, awit at eulogy",
+   "strand": "damayan",
+   "topic": "Burol at pakikiramay",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/holidays-2027.html",
+   "title": "Holidays at long weekends 2027 sa Pilipinas",
+   "strand": "balita",
+   "topic": "Holidays at long weekends",
+   "posted": [
+    "2026-12-20"
+   ]
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/sss-gsis-pension.html",
+   "title": "SSS at GSIS pension: kailan ang release, 13th month at paano hindi ma-suspend",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/4ps.html",
+   "title": "4Ps o Pantawid Pamilya: magkano ang grants, sino ang qualified at paano magreklamo",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/aics.html",
+   "title": "AICS ng DSWD: tulong pinansyal sa ospital, gamot, burol, pamasahe at pag-aaral",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/tupad.html",
+   "title": "TUPAD ng DOLE: sino ang qualified, magkano ang sahod at paano makasali",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/philhealth.html",
+   "title": "PhilHealth gabay: libreng YAKAP konsulta, lab at gamot, contributions at paano mag-check",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://balita.dunong.org/gabay/scholarships.html",
+   "title": "CHED at DOST scholarships: sino ang qualified, magkano at kailan mag-apply",
+   "strand": "balita",
+   "topic": "Benepisyo at serbisyo ng gobyerno",
+   "posted": []
+  },
+  {
+   "url": "https://dunong.org/gabay/libreng-tools-para-sa-maliit-na-church/",
+   "title": "Libreng Digital Tools para sa Maliit na Church: Gabay sa Pastor",
+   "strand": "dunong",
+   "topic": "Pamilya at tahanan",
+   "posted": []
+  },
+  {
+   "url": "https://dunong.org/gabay/paano-turuan-magbasa-ang-bata-sa-bahay/",
+   "title": "Paano Turuan Magbasa ang Bata sa Bahay: 15 Minuto Araw-araw",
+   "strand": "dunong",
+   "topic": "Pagbasa at literacy",
+   "posted": []
+  },
+  {
+   "url": "https://dunong.org/gabay/paano-malaman-kung-totoo-ang-balita/",
+   "title": "Paano Malaman Kung Totoo ang Balita: 7 Tanong Bago Mag-share",
+   "strand": "dunong",
+   "topic": "Pamilya at tahanan",
+   "posted": []
+  },
+  {
+   "url": "https://dunong.org/gabay/paano-turuan-ang-bata-ng-biblia-sa-bahay/",
+   "title": "Paano Turuan ang Bata ng Biblia sa Bahay: Family Bible Time",
+   "strand": "dunong",
+   "topic": "Pamilya at tahanan",
+   "posted": []
+  }
+ ]
+}
