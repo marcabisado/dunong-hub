@@ -7,7 +7,7 @@
     { k: 'fb', url: 'https://www.facebook.com/profile.php?id=61597358663423',
       tl: ['Sundan ang Dunong sa Facebook: bagong libreng tools at tips araw-araw', 'Sundan kami sa Facebook', 'I-follow'],
       en: ['Follow Dunong on Facebook for new free tools and tips every day', 'Follow us on Facebook', 'Follow'] },
-    { k: 'yt', url: '',
+    { k: 'yt', url: 'https://www.youtube.com/@dunong-ph',
       tl: ['Panoorin sa YouTube kung paano gamitin ang bawat libreng Dunong tool', 'Panoorin kami sa YouTube', 'Subscribe'],
       en: ['Watch short how-to videos for every free Dunong tool on YouTube', 'Watch us on YouTube', 'Subscribe'] },
     { k: 'tt', url: '',
