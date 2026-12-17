@@ -223,7 +223,9 @@ def slide_list(s, p):  # numbered points appear one by one
     return fr
 
 def slide_end(s, p):
-    im = background(p); d = ImageDraw.Draw(im); bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
+    k = CUR_BG["key"]
+    if os.path.exists(os.path.join(BG_DIR, "end-v.jpg")): CUR_BG["key"] = "end"
+    im = background(p); CUR_BG["key"] = k; d = ImageDraw.Draw(im); bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
     lg, m = logo(260); im.paste(lg, ((W - 260) // 2, 420), m)
     y = 740
     y = text_block(d, (80, y), s.get("head", NAMES[p]), fit_font(d, s.get("head", NAMES[p]), "head", 92, 920, 3), tx, 920, 1.08, "center") + 40
