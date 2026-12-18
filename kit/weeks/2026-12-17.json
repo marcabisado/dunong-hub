@@ -220,28 +220,34 @@
    "date": "2026-12-18",
    "time": "3:00 PM",
    "strand": "presyo",
-   "title": "Krudo: DOE price range ngayong linggo",
+   "title": "Bago sa Dunong Presyo: ₱20 na Bigas, Padala Check at Presyo ng Papeles",
    "layout": {
     "pill": "BAGO: DUNONG PRESYO",
-    "head": "Magkano ang diesel sa station niyo ngayong linggo?",
-    "sub": "Krudo: presyo sa bawat station sa Parañaque at lingguhang DOE price range sa Metro Manila.",
-    "img": "krudo-doe.webp",
+    "head": "Alamin ang presyo bago bumili, magpadala o kumuha ng papeles",
+    "items": [
+     "₱20 na Bigas: qualified ka ba, ano ang dadalhin, magkano ang matitipid",
+     "Padala Check: ikumpara ang bayad sa Cebuana, Palawan, LBC, Western Union at GCash",
+     "Presyo ng Papeles: tamang bayad sa PSA, NBI, police clearance at passport",
+     "Krudo: presyo ng gas sa bawat station sa Parañaque"
+    ],
+    "ifs": 36,
+    "img": "padala.webp",
     "crop": [
      0,
-     0,
+     0.06,
      1,
-     0.62
+     0.36
     ],
-    "url": "presyo.dunong.org/krudo"
+    "url": "presyo.dunong.org"
    },
    "captions": {
     "fb": {
-     "title": "Krudo: saan pinakamura ang gas ngayon?",
-     "text": "Bago mag-full tank para sa biyahe ngayong Pasko, i-check muna ang presyo! ⛽\n\nKrudo ng Dunong Presyo: presyo ng diesel at gasolina sa bawat station sa Parañaque (mula sa report ng drivers) at ang lingguhang DOE price range sa Metro Manila. May mapa at listahan. Libre at walang sign-up.\n\nhttps://presyo.dunong.org/krudo/ #PresyoNgGas #Diesel #Gasolina #Paranaque #DunongPresyo"
+     "title": "Bagong libreng tools sa Dunong Presyo",
+     "text": "Bago mag-Pasko, alamin muna ang tamang presyo! 🧾\n\n🍚 ₱20 na Bigas: qualified ka ba sa ₱20 kada kilong bigas ng DA? Ano ang dadalhin, paano kumuha ng QR, at magkano ang matitipid\n💸 Padala Check: saan pinakamura magpadala? Ikumpara ang Cebuana, Palawan, LBC, Western Union at GCash, at kung makakatipid kapag hinati\n📄 Presyo ng Papeles: magkano dapat ang PSA birth certificate, NBI at police clearance, passport, at alin ang libre para sa first-time jobseeker\n⛽ Krudo: presyo ng gas sa bawat station sa Parañaque at DOE range sa Metro Manila\n\nLibre, walang sign-up, para sa Pilipino: https://presyo.dunong.org/ #DunongPresyo #Padala #BentengBigas #Tipid"
     },
     "ig": {
      "cover": "",
-     "text": "Saan pinakamura ang gas ngayon? ⛽ Presyo sa bawat station sa Parañaque at DOE range sa Metro Manila. Libre, link sa bio → Dunong Presyo. #presyongas #diesel #gasolina #paranaque #metromanila #pinoydriver #dunong"
+     "text": "Alamin ang presyo bago bumili, magpadala o kumuha ng papeles 🧾 ₱20 na Bigas, Padala Check, Presyo ng Papeles at Krudo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Presyo. #tipid #padala #bentengbigas #nbiclearance #pinoytips #dunong"
     }
    }
   },
@@ -1142,14 +1148,15 @@
     },
     {
      "t": "screen",
-     "img": "hub.webp",
-     "head": "Good news, reading practice, church tools, Bible games, presyo ng gas at gabay laban sa scam",
+     "img": "hub-d.webp",
+     "head": "Good news, church tools, Bible games, reading, presyo, pera at tulong sa pamilyang namatayan",
      "fs": 60,
-     "scroll": [
-      0,
-      0.45
+     "dur": 6,
+     "focus": [
+      0.5,
+      0.55
      ],
-     "dur": 6
+     "zoom": 1.25
     },
     {
      "t": "list",
@@ -1157,8 +1164,8 @@
      "items": [
       "Raffle, certificates at greeting cards para sa church",
       "Bible Henyo, Sino Ako? at Quiz Bee sa party",
-      "Gabay laban sa 13th month pay scam",
-      "Presyo ng gas bago bumiyahe"
+      "Kuwentahin ang 13th month pay sa Sahod",
+      "₱20 na Bigas, Padala Check at Presyo ng Papeles"
      ],
      "ifs": 46,
      "dur": 6.5
@@ -1174,7 +1181,7 @@
    "captions": {
     "fb": {
      "title": "Dunong: libreng tools para sa bawat Pilipino",
-     "text": "Ang \"dunong\" ay karunungan. 💡 Sa dunong.org, iisang pamilya ang libreng good news, reading practice para sa bata, church tools, Bible games, presyo ng gas at gabay laban sa scam. Lahat gumagana sa phone, tablet at computer, at walang kailangang sign-up.\n\nNgayong Pasko: raffle, certificates at greeting cards para sa church; Bible Henyo, Sino Ako? at Quiz Bee para sa party; gabay laban sa 13th month pay scam; at presyo ng gas bago bumiyahe.\n\nhttps://dunong.org/ #Dunong #LibrengTools #Pasko2026"
+     "text": "Ang \"dunong\" ay karunungan. 💡 Sa dunong.org, iisang pamilya ang libreng good news, reading practice para sa bata, church tools, Bible games, presyo ng gas at bilihin, gabay laban sa scam, tools para sa pera at negosyo, at tulong para sa pamilyang namatayan. Lahat gumagana sa phone, tablet at computer, at walang kailangang sign-up.\n\nNgayong Pasko: raffle, certificates at greeting cards para sa church; Bible Henyo, Sino Ako? at Quiz Bee para sa party; Sahod calculator para sa 13th month pay; at ₱20 na Bigas, Padala Check at Presyo ng Papeles bago mamili.\n\nhttps://dunong.org/ #Dunong #LibrengTools #Pasko2026"
     },
     "ig": {
      "cover": "LIBRE LAHAT, WALANG SIGN-UP",
