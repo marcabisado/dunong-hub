@@ -34,12 +34,13 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 - Captions for carousels: fb, ig and tt (TikTok photo mode); no YouTube.
 - Facts only from the guide page itself (with its sources); never add numbers or dates the page doesn't state.
 
-## Balitang Panalo pillar (good news that teaches)
+## Balitang Panalo pillar
 
-- Source: `stories.json` in marcabisado/balitang-panalo. Pick stories that are educational, eye-opening or impactful: Benefits, Jobs & Economy, Education, Health, Infrastructure, Technology, Achievers, Inspiring, with a `howto` or `when` section when possible. Skip sales/promos, sports scores and anything political.
-- Use only the story's `summary`, `howto`, `when` and `note` (and its source URL if you need detail). Name the source in the caption. No private persons' full names.
-- Backgrounds: Balitang Panalo's own category backgrounds are in `kit/src/bg/bp-<category key>-v.jpg / -p.jpg` (bg key = the story's `bg`); set `"bg": "bp-<key>"`.
-- `"strand": "balita"`, `"pillar": "Balitang Panalo"`, audience "Every Filipino".
+Three posts a week at 9:00 PM promote the Balitang Panalo WEBSITE itself (balita.dunong.org): its features and how each helps people. Never a single news story (owner's decision, Dec 18). Wed: feature carousel (a tour, one feature per slide, each with its real screen); Fri: feature reel (one feature in use, start to finish, e.g. finding a name in board exam results or adding the Kalendaryo to the phone); Sun: feature image (one feature and its benefit, timed to the season).
+
+- Features to rotate: daily good news with "Paano i-claim"; weekly Top 10; Kalendaryo (holidays, long weekends, payouts, deadlines; add to phone calendar, .ics); Gabay benefit guides (gabay/: SSS and GSIS pension, 4Ps, AICS, PhilHealth, scholarships, TUPAD, holidays); board exam results and list of passers (board-exam-results/); topic and place pages (kategorya/, lugar/); search and Saved.
+- Screenshots: serve a clone of marcabisado/balitang-panalo locally (`python3 -m http.server`) and capture with Playwright at 430x932, scale 2, routing fonts.googleapis.com to the woff files in scripts/kit/fonts and https://dunong.org/ assets to the dunong-hub clone (the shell can't reach those hosts). Save as kit/src/bp-<page>.webp. Point cards in a carousel take `"img"` and `"crop"` (crop a band about 0.4 of the page tall so it fills the card).
+- `"strand": "balita"`, `"bg": "bp-<key>"`, audience Every Filipino, every caption ends with https://balita.dunong.org and "Libre, walang sign-up, para sa Pilipino."
 
 ## Fun style (Gen Z look)
 

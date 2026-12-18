@@ -686,9 +686,17 @@ def render_carousel(post, outdir):
             k = 1.0
             while k > 0.6:  # shrink until the card clears the footer
                 scratch = ImageDraw.Draw(Image.new("RGB", (w, h)))
-                if draw_point(scratch, k) <= h - (300 if c.get("note") else 170): break
+                if draw_point(scratch, k) <= h - (300 if c.get("note") else 170) - (c.get("imgh", 0)): break
                 k -= 0.06
-            draw_point(d, k)
+            yend = draw_point(d, k)
+            if c.get("img"):   # a real screenshot under the words, cropped to the space left
+                shot = screen_img(c["img"]); sw, sh = shot.size
+                if c.get("crop"): x0, y0, x1, y1 = c["crop"]; shot = shot.crop((int(x0 * sw), int(y0 * sh), int(x1 * sw), int(y1 * sh))); sw, sh = shot.size
+                room = h - 150 - int(yend)
+                fw = min(920, int(sw * room / sh)) if sh * 920 / sw > room else 920; fh = min(room, int(fw * sh / sw))
+                if fh > 160:
+                    shot = shot.crop((0, 0, sw, int(sw * fh / fw)))
+                    im.paste(shot.resize((fw, fh), Image.LANCZOS), ((w - fw) // 2, int(yend)), rounded_mask(fw, fh, 24))
             if c.get("note"): text_block(d, (80, h - 260), c["note"], font("body", 32), ac, 920, 1.3)
         # footer: brand, page count, swipe hint
         lg, m = logo(64); im.paste(lg, (80, h - 110), m)
