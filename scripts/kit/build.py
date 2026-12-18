@@ -435,7 +435,7 @@ def fun_list(s, p):
         return frames[k]
     return fr
 
-FUN_KINDS = {"hook": fun_hook, "art": fun_art, "screen": fun_screen, "end": fun_end, "list": fun_list}
+FUN_KINDS = {"quiz": None, "hook": fun_hook, "art": fun_art, "screen": fun_screen, "end": fun_end, "list": fun_list}
 
 def fun_image(post, out):
     p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; ink, mk, inkh = _fp()
@@ -460,21 +460,23 @@ def fun_image(post, out):
     im.save(out, quality=90); im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("image (fun)", out)
 
-def fun_quiz(post, out):
-    """Bible challenge image: question with A-D choices; with layout["reveal"] the right answer is marked.
-    layout["big"] shows a big answer name instead of choices (for Sino Ako? answers). Fun style."""
-    p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; ink, mk, inkh = _fp()
-    im = fun_bg(w, h, seed=7 if s.get("reveal") else 8); d = ImageDraw.Draw(im); y = 80
-    st = F.sticker(s.get("pill", "BIBLE CHALLENGE"), font("bold", 36), inkh); im.paste(st, (60, y), st); y += st.height + 20
-    cta = F.sticker(s.get("cta", "I-comment ang sagot mo!"), font("bold", 38), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=-3)
-    bottom = h - 140 - cta.height - (56 if s.get("reveal") and s.get("ref") else 0)
+def quiz_canvas(s, p, w=1080, h=1350, reel=False, seed=None, y0=None, measure=None):
+    """Bible challenge card: question with A-D choices; with s["reveal"] the right answer is marked.
+    s["big"] shows a big answer name instead of choices (for Sino Ako? answers). Fun style.
+    reel=True lays it out bigger for a 1080x1920 reel slide (brand row at the bottom)."""
+    ink, mk, inkh = _fp(); R = 1.35 if reel else 1.0
+    im = fun_bg(w, h, seed=seed if seed is not None else (7 if s.get("reveal") else 8)); d = ImageDraw.Draw(im); y = (y0 if y0 is not None else 230) if reel else 80
+    foot = 250 if reel else 140
+    st = F.sticker(s.get("pill", "BIBLE CHALLENGE"), font("bold", int(36 * R)), inkh); im.paste(st, (60, y), st); y += st.height + 20
+    cta = F.sticker(s.get("cta", "I-comment ang sagot mo!"), font("bold", int(38 * R)), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=-3)
+    bottom = h - foot - cta.height - (int(56 * R) if s.get("reveal") and s.get("ref") else 0)
     choices = s.get("choices", []) if not s.get("big") else []
-    step = 118 if len(choices) > 2 else 140
-    f = F.fit(d, s["head"], font, "head", s.get("fs", 84), 950, 4)
+    step = int((118 if len(choices) > 2 else 140) * R)
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 84) if not reel else s.get("rfs", 100), 950, 4)
     while f.size > 56 and y + F.head_height(d, s["head"], f, 950) + 24 + step * len(choices) > bottom:
         f = font("head", f.size - 4)
     y = F.draw_head(d, (65, y), s["head"], f, 950, ink, mk) + 24
-    fc = font("bold", 42); green = (52, 199, 120)
+    fc = font("bold", int(42 * R)); green = (52, 199, 120)
     if s.get("survey"):
         rows = s["survey"]; rh = min(104, int((bottom - y - 10) / len(rows)))
         for i, (ans, pts) in enumerate(rows):
@@ -501,20 +503,20 @@ def fun_quiz(post, out):
         if len(choices) > 2:
             L = "ABCD"[i]; d.ellipse((88, cy - 30, 148, cy + 30), fill=ink)
             lw = d.textlength(L, font=font("head", 38)); d.text((118 - lw / 2, cy - 25), L, font=font("head", 38), fill=(255, 255, 255)); tx = 170
-        d.text((tx, cy - 26), ch, font=fc, fill=ink if not dim else (130, 130, 150))
+        d.text((tx, cy - fc.size * .62), ch, font=fc, fill=ink if not dim else (130, 130, 150))
         y += step
     if s.get("clues"):
-        fcl = font("bodyb", 30)
+        fcl = font("bodyb", int(30 * R))
         for i, cl in enumerate(s["clues"]):
             num = F.sticker(str(i + 1), font("head", 28), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=0)
             im.paste(num, (62, int(y)), num); yy = y + 6
             for ln in wrap(d, cl, fcl, 860):
-                d.text((142, yy + 2), ln, font=fcl, fill=ink); d.text((140, yy), ln, font=fcl, fill=(255, 255, 255)); yy += 38
+                d.text((142, yy + 2), ln, font=fcl, fill=ink); d.text((140, yy), ln, font=fcl, fill=(255, 255, 255)); yy += int(38 * R)
             y = max(yy, y + num.height) + 12
     if s.get("big"):
-        bsz = 110 if not s.get("clues") else 84
+        bsz = int((110 if not s.get("clues") else 84) * R)
         big = F.sticker(s["big"], font("head", bsz), inkh, fill=(255, 255, 255), angle=-4)
-        lim = h - 140 - cta.height - (70 if s.get("ref") else 10)
+        lim = h - foot - cta.height - (70 if s.get("ref") else 10)
         while s.get("clues") and y + 16 + big.height > lim and bsz > 50:
             bsz -= 8; big = F.sticker(s["big"], font("head", bsz), inkh, fill=(255, 255, 255), angle=-4)
         y = max(y + 20, (bottom - big.height) // 2 + 80) if not s.get("clues") else y + 10; im.paste(big, ((w - big.width) // 2, int(y)), big); y += big.height + 20
@@ -522,21 +524,62 @@ def fun_quiz(post, out):
             fr = font("bodyb", 34)
             for ln in wrap(d, s["recap"], fr, 900):
                 tw = d.textlength(ln, font=fr); d.text(((w - tw) / 2 + 2, y + 2), ln, font=fr, fill=ink); d.text(((w - tw) / 2, y), ln, font=fr, fill=(255, 255, 255)); y += 44
-    yb = h - 140 - cta.height
+    yb = h - foot - cta.height
+    if reel:  # in a reel the call-to-action sits right under the content; the block is centred by the caller
+        yb = int(y + 30 + (int(56 * R) + 16 if s.get("reveal") and s.get("ref") else 0))
+        if measure is not None: measure.append(yb + cta.height)
     if s.get("reveal") and s.get("ref"):
-        fr = font("bodyb", 38); ref = "Basahin: " + s["ref"]; tw = d.textlength(ref, font=fr)
+        fr = font("bodyb", int(38 * R)); ref = "Basahin: " + s["ref"]; tw = d.textlength(ref, font=fr)
         d.text(((w - tw) / 2 + 3, yb - 52 + 3), ref, font=fr, fill=ink); d.text(((w - tw) / 2, yb - 52), ref, font=fr, fill=(255, 255, 255))
     im.paste(cta, ((w - cta.width) // 2, yb), cta)
-    lg, m = logo(72); im.paste(lg, (60, h - 112), m)
-    d.text((152, h - 106), NAMES[p], font=font("bold", 32), fill=(255, 255, 255)); d.text((152, h - 66), s.get("url", URLS[p]), font=font("bodyb", 28), fill=(255, 255, 255))
+    if reel:
+        fun_brand(im, p)
+    else:
+        lg, m = logo(72); im.paste(lg, (60, h - 112), m)
+        d.text((152, h - 106), NAMES[p], font=font("bold", 32), fill=(255, 255, 255)); d.text((152, h - 66), s.get("url", URLS[p]), font=font("bodyb", 28), fill=(255, 255, 255))
+    return im
+
+def fun_quiz(post, out):
+    im = quiz_canvas(post["layout"], post["strand"])
     im.save(out, quality=90); im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("quiz image", out)
+
+def quiz_reel(s, p, seed):
+    m = []; quiz_canvas(s, p, W, H, reel=True, seed=seed, y0=0, measure=m)
+    top = max(140, int((H - 190 - m[0]) / 2))
+    return quiz_canvas(s, p, W, H, reel=True, seed=seed, y0=top), top
+
+def fun_quizslide(s, p):
+    """Reel slide with the quiz card. "reveal": true -> shows the question first, then flips the right answer
+    green at reveal_at seconds with a pop. "timer": true -> a shrinking countdown bar under the pill."""
+    ink, mk, inkh = _fp()
+    if s.get("reveal"):
+        q = dict(s); q["reveal"] = False; q["pill"] = s.get("qpill", "ANG TANONG"); q["cta"] = s.get("qcta", "Ano ang sagot mo?")
+        if s.get("big"): q.pop("big", None); q["clues"] = s.get("clues")
+        m = []; quiz_canvas(s, p, W, H, reel=True, seed=7, y0=0, measure=m); top = max(140, int((H - 190 - m[0]) / 2))
+        A = np.asarray(quiz_canvas(q, p, W, H, reel=True, seed=7, y0=top)); B = np.asarray(quiz_canvas(s, p, W, H, reel=True, seed=7, y0=top))
+        at = float(s.get("reveal_at", 2.2))
+        def fr(t, dur):
+            if t < at: return A
+            u = min(1, (t - at) / .25)
+            return cv2.addWeighted(A, 1 - u, B, u, 0) if u < 1 else B
+        return fr
+    im, top = quiz_reel(s, p, 8); base = np.asarray(im)
+    if not s.get("timer"): return lambda t, dur: base
+    col = np.array(rgb(F.FUN[FUNC["name"]][4]), np.uint8); y0, bh = max(60, top - 60), 26
+    def fr(t, dur):
+        out = base.copy(); u = max(0, 1 - t / max(.1, dur - .4)); x1 = 60 + int((W - 120) * u)
+        out[y0:y0 + bh, 60:W - 60] = (out[y0:y0 + bh, 60:W - 60] * .55).astype(np.uint8)
+        out[y0:y0 + bh, 60:x1] = col
+        return out
+    return fr
 
 def render_reel(post, out, music_offset=0):
     p = post["strand"]; slides = post["slides"]
     style = post.get("style")
     if style == "fun": FUNC["name"] = post.get("palette", "pink")
-    kinds = {k: (FUN_KINDS.get(k) or v) for k, v in KINDS.items()} if style == "fun" else KINDS
+    FUN_KINDS["quiz"] = fun_quizslide; FUNC["name"] = post.get("palette", FUNC["name"])
+    kinds = dict(KINDS, **FUN_KINDS) if style == "fun" else KINDS
     fns = [(kinds[s["t"]](s, p), float(s.get("dur", 3.2))) for s in slides]
     starts, t = [], 0
     for _, dur in fns: starts.append(t); t += dur

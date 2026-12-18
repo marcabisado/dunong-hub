@@ -264,7 +264,7 @@
   },
   {
    "id": "q01",
-   "kind": "image",
+   "kind": "reel",
    "date": "2026-12-18",
    "time": "4:00 PM",
    "strand": "laro",
@@ -273,31 +273,57 @@
    "style": "fun",
    "palette": "grape",
    "title": "Bible Challenge: sino ang umakyat sa puno para makita si Jesus?",
-   "layout": {
-    "type": "quiz",
-    "pill": "BIBLE CHALLENGE · BIBLE CLIMB",
-    "head": "Aling maniningil ng buwis ang *umakyat sa puno* para makita si Jesus?",
-    "choices": [
-     "Mateo",
-     "Nicodemo",
-     "Bartimeo",
-     "Zaqueo"
-    ],
-    "answer": 3,
-    "cta": "Comment: A, B, C o D? Sagot mamayang 8:30 PM",
-    "url": "laro.dunong.org/climb"
-   },
    "captions": {
     "fb": {
      "title": "Bible Challenge: sino siya?",
-     "text": "🤔 BIBLE CHALLENGE!\nAling maniningil ng buwis ang umakyat sa puno para makita si Jesus?\n\nA. Mateo\nB. Nicodemo\nC. Bartimeo\nD. Zaqueo\n\nI-comment ang sagot mo (A, B, C o D) at i-tag ang barkada o youth group mo! Ilalabas namin ang sagot mamayang 8:30 PM. 👀\n\nMas marami pang tanong sa Bible Climb: https://laro.dunong.org/climb/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #BibleQuiz #DunongLaro"
+     "text": "🤔 BIBLE CHALLENGE!\nAling maniningil ng buwis ang umakyat sa puno para makita si Jesus?\n\nA. Mateo\nB. Nicodemo\nC. Bartimeo\nD. Zaqueo\n\nI-comment ang sagot mo (A, B, C o D) at i-tag ang barkada o youth group mo! Ilalabas namin ang sagot mamayang 8:30 PM. 👀\n\nHabang naghihintay, laruin ang Bible group games kasama ang youth o pamilya: https://laro.dunong.org/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #BibleQuiz #DunongLaro"
     },
     "ig": {
-     "cover": "",
+     "cover": "Bible Challenge: kaya mo ba 'to?",
      "text": "🤔 Bible Challenge! Sino ang maniningil ng buwis na umakyat sa puno para makita si Jesus? A, B, C o D? I-comment! Sagot mamayang 8:30 PM 👀 Laruin ang Bible Climb: link sa bio. Libre, walang sign-up, para sa Pilipino. #biblechallenge #biblequiz #youthministry #pinoychristian #dunong"
+    },
+    "tt": {
+     "title": "Bible Challenge: sino siya? 🤔",
+     "text": "Sino ang maniningil ng buwis na umakyat sa puno para makita si Jesus? A, B, C o D? I-comment! Sagot mamayang 8:30 PM 👀 Laruin ang Bible games: laro.dunong.org #BibleChallenge #BibleQuiz #PinoyChristian #fyp"
+    },
+    "yt": {
+     "title": "Bible Challenge: sino ang umakyat sa puno para makita si Jesus? #shorts",
+     "text": "A. Mateo  B. Nicodemo  C. Bartimeo  D. Zaqueo\nI-comment ang sagot mo! Ilalabas ang sagot mamayang 8:30 PM.\nLaruin ang Bible group games: https://laro.dunong.org/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #BibleQuiz"
     }
    },
-   "v": 1797569955
+   "v": 1797572280,
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "BIBLE CHALLENGE",
+     "head": "Bible Challenge: *kaya mo ba?*",
+     "fs": 128,
+     "dur": 2.2
+    },
+    {
+     "t": "quiz",
+     "pill": "BIBLE CHALLENGE · BIBLE CLIMB",
+     "head": "Aling maniningil ng buwis ang *umakyat sa puno* para makita si Jesus?",
+     "choices": [
+      "Mateo",
+      "Nicodemo",
+      "Bartimeo",
+      "Zaqueo"
+     ],
+     "answer": 3,
+     "cta": "Comment: A, B, C o D?",
+     "url": "laro.dunong.org/climb",
+     "timer": true,
+     "dur": 7.5
+    },
+    {
+     "t": "end",
+     "head": "Sagot mamayang *8:30 PM!*",
+     "url": "laro.dunong.org",
+     "line": "Habang naghihintay, laruin ang Bible group games kasama ang youth, cell group o pamilya. Libre, walang sign-up.",
+     "dur": 4.8
+    }
+   ]
   },
   {
    "id": "r03",
@@ -466,7 +492,7 @@
   },
   {
    "id": "q02",
-   "kind": "image",
+   "kind": "reel",
    "date": "2026-12-18",
    "time": "8:30 PM",
    "strand": "laro",
@@ -475,33 +501,54 @@
    "style": "fun",
    "palette": "mint",
    "title": "Sagot sa Bible Challenge: Zaqueo",
-   "layout": {
-    "type": "quiz",
-    "reveal": true,
-    "pill": "SAGOT!",
-    "head": "Aling maniningil ng buwis ang *umakyat sa puno* para makita si Jesus?",
-    "choices": [
-     "Mateo",
-     "Nicodemo",
-     "Bartimeo",
-     "Zaqueo"
-    ],
-    "answer": 3,
-    "ref": "Lucas 19:2–4",
-    "cta": "Tama ka ba? Laruin pa ang Bible Climb!",
-    "url": "laro.dunong.org/climb"
-   },
    "captions": {
     "fb": {
      "title": "Sagot: D. Zaqueo",
      "text": "✅ SAGOT: D. Zaqueo (Lucas 19:2–4)\n\nMaliit siyang tao, kaya umakyat siya sa puno ng sikomoro para makita si Jesus. Ilan ang nakatama sa inyo? 🙌\n\nMay bagong Bible Challenge bukas ng 4:00 PM. Gusto ng 15 tanong na sunod-sunod? Laruin ang Bible Climb: https://laro.dunong.org/climb/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #BibleQuiz #DunongLaro"
     },
     "ig": {
-     "cover": "",
+     "cover": "Sagot sa Bible Challenge",
      "text": "✅ Sagot: D. Zaqueo (Lucas 19:2–4). Tama ka ba? 🙌 Bagong challenge bukas, 4 PM! Laruin ang Bible Climb: link sa bio. Libre, walang sign-up, para sa Pilipino. #biblechallenge #biblequiz #pinoychristian #dunong"
+    },
+    "tt": {
+     "title": "Sagot: sino ang umakyat sa puno? ✅",
+     "text": "Tama ka ba? ✅ Sagot: D. Zaqueo (Lucas 19:2–4). Bagong Bible Challenge bukas, 4 PM! Laruin ang Bible Climb: laro.dunong.org/climb #BibleChallenge #BibleQuiz #PinoyChristian #fyp"
+    },
+    "yt": {
+     "title": "Sagot sa Bible Challenge: sino ang umakyat sa puno para makita si Jesus? #shorts",
+     "text": "Sagot: D. Zaqueo (Lucas 19:2–4).\nLaruin ang Bible Climb, 15 tanong na sunod-sunod: https://laro.dunong.org/climb/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #BibleQuiz"
     }
    },
-   "v": 1797569955
+   "v": 1797572301,
+   "slides": [
+    {
+     "t": "quiz",
+     "reveal": true,
+     "reveal_at": 3.6,
+     "qpill": "TANONG KANINA, 4 PM",
+     "qcta": "Ano ang sagot mo?",
+     "pill": "ANG SAGOT!",
+     "head": "Aling maniningil ng buwis ang *umakyat sa puno* para makita si Jesus?",
+     "choices": [
+      "Mateo",
+      "Nicodemo",
+      "Bartimeo",
+      "Zaqueo"
+     ],
+     "answer": 3,
+     "ref": "Lucas 19:2–4",
+     "cta": "Tama ka ba? I-comment!",
+     "url": "laro.dunong.org/climb",
+     "dur": 7.6
+    },
+    {
+     "t": "end",
+     "head": "Laruin ang *Bible Climb!*",
+     "url": "laro.dunong.org/climb",
+     "line": "15 tanong, sunod-sunod. Pang-youth, cell group at pamilya. Libre, walang sign-up, para sa Pilipino.",
+     "dur": 4.6
+    }
+   ]
   },
   {
    "id": "i04",
