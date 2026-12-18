@@ -44,7 +44,10 @@ def tokens(text):
     out, hl = [], False
     for part in text.replace("**", "*").split("*"):
         for w in part.split():
-            out.append((w, hl))
+            if out and all(ch in ".,!?;:)" for ch in w):  # keep punctuation with the word before it
+                out[-1] = (out[-1][0] + w, out[-1][1])
+            else:
+                out.append((w, hl))
         hl = not hl
     return out
 

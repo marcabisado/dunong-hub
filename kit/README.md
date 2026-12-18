@@ -46,3 +46,10 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 - Playful posts (Pagbati, games, raffle, youth, kids, parties) use `"style": "fun"` with `"palette"`: pink, grape, sunset or mint. Bright gradient, big Bricolage Grotesque headlines (DM Sans body), tilted sticker labels, polaroid cards that pop in.
 - Mark 1 to 3 key words per headline with asterisks to put them on a yellow marker: `"Pinoy Henyo, pero *Bible edition!*"`. Keep punctuation inside the asterisks.
 - Keep the photo-background style for serious or practical posts (scams, money, church admin, weddings, wakes, guides). Fonts there: Bricolage Grotesque + DM Sans (warm), Outfit + Inter (classic), DM Serif Display + Plus Jakarta Sans (editorial, for solemn topics). Never mix a serif headline with a rounded body font.
+
+## Bible Challenge (daily question and answer)
+
+- Every day: a question post at 4:00 PM and its answer at 8:30 PM ("pillar": "Bible Challenge", Laro, audience Church, fun style).
+- Take questions word for word from the game banks in marcabisado/dunong-laro: climb/play/bank.js (4 choices), quizbee/play/bank.js, sinoako/play/bank.js (5 clues: make it a reel, one clue per slide), henyo/play/bank.js. Use the Tagalog text and the reference; book names in Tagalog (Lucas, Mateo, Hukom...). Never repeat a question used in the last 12 weeks (search older week files).
+- Image layout: `"type": "quiz"`, pill, head (question, with *marker* words), choices, answer (index), cta. Answer post: same plus `"reveal": true` and `"ref"`; for Sino Ako? answers use `"big": "<name>"` and a short `"recap"`.
+- Captions ask people to comment their answer and tag friends, and say when the answer comes out; the answer caption says when the next challenge is.

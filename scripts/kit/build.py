@@ -460,6 +460,49 @@ def fun_image(post, out):
     im.save(out, quality=90); im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("image (fun)", out)
 
+def fun_quiz(post, out):
+    """Bible challenge image: question with A-D choices; with layout["reveal"] the right answer is marked.
+    layout["big"] shows a big answer name instead of choices (for Sino Ako? answers). Fun style."""
+    p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; ink, mk, inkh = _fp()
+    im = fun_bg(w, h, seed=7 if s.get("reveal") else 8); d = ImageDraw.Draw(im); y = 80
+    st = F.sticker(s.get("pill", "BIBLE CHALLENGE"), font("bold", 36), inkh); im.paste(st, (60, y), st); y += st.height + 20
+    cta = F.sticker(s.get("cta", "I-comment ang sagot mo!"), font("bold", 38), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=-3)
+    bottom = h - 140 - cta.height - (56 if s.get("reveal") and s.get("ref") else 0)
+    choices = s.get("choices", []) if not s.get("big") else []
+    step = 118 if len(choices) > 2 else 140
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 84), 950, 4)
+    while f.size > 56 and y + F.head_height(d, s["head"], f, 950) + 24 + step * len(choices) > bottom:
+        f = font("head", f.size - 4)
+    y = F.draw_head(d, (65, y), s["head"], f, 950, ink, mk) + 24
+    fc = font("bold", 42); green = (52, 199, 120)
+    for i, ch in enumerate(choices):
+        right = s.get("reveal") and i == s.get("answer"); dim = s.get("reveal") and not right
+        box = (65, y, w - 65, y + step - 22)
+        d.rounded_rectangle((box[0] + 7, box[1] + 7, box[2] + 7, box[3] + 7), 28, fill=ink)
+        d.rounded_rectangle(box, 28, fill=green if right else ((232, 232, 242) if dim else (255, 255, 255)), outline=ink, width=4)
+        cy = (box[1] + box[3]) / 2; tx = 95
+        if len(choices) > 2:
+            L = "ABCD"[i]; d.ellipse((88, cy - 30, 148, cy + 30), fill=ink)
+            lw = d.textlength(L, font=font("head", 38)); d.text((118 - lw / 2, cy - 25), L, font=font("head", 38), fill=(255, 255, 255)); tx = 170
+        d.text((tx, cy - 26), ch, font=fc, fill=ink if not dim else (130, 130, 150))
+        y += step
+    if s.get("big"):
+        big = F.sticker(s["big"], font("head", 110), inkh, fill=(255, 255, 255), angle=-4)
+        y = max(y + 20, (bottom - big.height) // 2 + 80); im.paste(big, ((w - big.width) // 2, int(y)), big); y += big.height + 20
+        if s.get("recap"):
+            fr = font("bodyb", 34)
+            for ln in wrap(d, s["recap"], fr, 900):
+                tw = d.textlength(ln, font=fr); d.text(((w - tw) / 2 + 2, y + 2), ln, font=fr, fill=ink); d.text(((w - tw) / 2, y), ln, font=fr, fill=(255, 255, 255)); y += 44
+    yb = h - 140 - cta.height
+    if s.get("reveal") and s.get("ref"):
+        fr = font("bodyb", 38); ref = "Basahin: " + s["ref"]; tw = d.textlength(ref, font=fr)
+        d.text(((w - tw) / 2 + 3, yb - 52 + 3), ref, font=fr, fill=ink); d.text(((w - tw) / 2, yb - 52), ref, font=fr, fill=(255, 255, 255))
+    im.paste(cta, ((w - cta.width) // 2, yb), cta)
+    lg, m = logo(72); im.paste(lg, (60, h - 112), m)
+    d.text((152, h - 106), NAMES[p], font=font("bold", 32), fill=(255, 255, 255)); d.text((152, h - 66), s.get("url", URLS[p]), font=font("bodyb", 28), fill=(255, 255, 255))
+    im.save(out, quality=90); im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
+    print("quiz image", out)
+
 def render_reel(post, out, music_offset=0):
     p = post["strand"]; slides = post["slides"]
     style = post.get("style")
@@ -604,7 +647,9 @@ def main():
         if post["kind"] == "reel":
             render_reel(post, os.path.join(outdir, post["id"] + ".mp4"), music_offset=(i * 17) % 120)
         elif post["kind"] == "image":
-            if post.get("style") == "fun":
+            if post.get("layout", {}).get("type") == "quiz":
+                FUNC["name"] = post.get("palette", "grape"); fun_quiz(post, os.path.join(outdir, post["id"] + ".jpg"))
+            elif post.get("style") == "fun":
                 FUNC["name"] = post.get("palette", "pink"); fun_image(post, os.path.join(outdir, post["id"] + ".jpg"))
             else:
                 render_image(post, os.path.join(outdir, post["id"] + ".jpg"))
