@@ -108,6 +108,7 @@ async function show(id){
       else h+=`<div class="media">${p.kind==="reel"?`<video src="${file}" poster="${poster}" controls preload="none" playsinline></video>`:`<img src="${file}" alt="${esc(p.title)}" loading="lazy">`}<div class="btns"><a class="btn dl" href="${file}" download="${dname}">⬇ Download ${p.kind==="reel"?"reel (MP4)":"image (JPG)"}</a><span class="small">${p.kind==="reel"?"For FB Reels, IG Reels, TikTok and YouTube Shorts":"For Facebook and Instagram"}</span></div></div>`;
       for(const [k,name,fields] of CH){const c=p.captions&&p.captions[k];if(!c)continue;
         h+=`<div class="ch ${k}"><div class="ch-h">${name}</div>`+fields.filter(f=>c[f]).map(f=>`<div class="field"><div class="flabel">${LBL[f]}<button class="btn copy" data-t="${esc(c[f])}">Copy</button></div><pre>${esc(c[f])}</pre></div>`).join("")+`</div>`}
+      if(p.platforms){const L={fb:"Facebook (auto)",ig:"Instagram",tt:"TikTok",yt:"YouTube"};h+=`<div class="note"><b>Post on:</b> ${p.platforms.map(x=>L[x]||x).join(" · ")}</div>`;}
       if(p.story)h+=`<div class="note"><b>Story (8:00 AM, FB + IG):</b> ${esc(p.story)}</div>`;
       if(p.voice)h+=`<div class="note voice"><b>🎙 ${esc(p.voice)}</b></div>`;
       const ap=(APLOG.posts||{})[spec.id+"|"+p.id];

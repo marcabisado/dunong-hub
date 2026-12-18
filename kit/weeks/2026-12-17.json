@@ -76,7 +76,13 @@
     }
    },
    "story": "Poll: \"May natanggap ka na bang text tungkol sa 13th month pay?\" Oo / Wala pa + link sticker sa gabay",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "i01",
@@ -117,7 +123,10 @@
      "text": "I-save bago mag-Christmas shopping! 🎄🚫 12 Scams of Christmas ayon sa CICC. Buong gabay: link sa bio → Dunong Bantay. #scamalert #scamph #christmasshopping #pasko #onlineshopping #pinoy #dunong"
     }
    },
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "r02",
@@ -191,7 +200,13 @@
    "story": "Quiz sticker: \"Anong salita ito? Oo / Hindi / Pwede\" + link sa Bible Henyo",
    "style": "fun",
    "palette": "sunset",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "i02",
@@ -222,7 +237,10 @@
    "style": "fun",
    "palette": "grape",
    "note": "Inilipat mula 9:00 AM (bagong itsura ng Pagbati).",
-   "v": 1797565163
+   "v": 1797565163,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "i03",
@@ -260,7 +278,10 @@
      "text": "Alamin ang presyo bago bumili, magpadala o kumuha ng papeles 🧾 ₱20 na Bigas, Padala Check, Presyo ng Papeles at Krudo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Presyo. #tipid #padala #bentengbigas #nbiclearance #pinoytips #dunong"
     }
    },
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "q01",
@@ -323,6 +344,12 @@
      "line": "Habang naghihintay, laruin ang Bible group games kasama ang youth, cell group o pamilya. Libre, walang sign-up.",
      "dur": 4.8
     }
+   ],
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
    ]
   },
   {
@@ -412,7 +439,12 @@
    "bg": "agapay-office",
    "style": "fun",
    "palette": "pink",
-   "v": 1797565163
+   "v": 1797565163,
+   "platforms": [
+    "fb",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "r04",
@@ -488,7 +520,13 @@
     }
    },
    "bg": "agapay-office",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "q02",
@@ -548,6 +586,11 @@
      "line": "15 tanong, sunod-sunod. Pang-youth, cell group at pamilya. Libre, walang sign-up, para sa Pilipino.",
      "dur": 4.6
     }
+   ],
+   "platforms": [
+    "fb",
+    "tt",
+    "yt"
    ]
   },
   {
@@ -581,7 +624,10 @@
     }
    },
    "bg": "agapay-worship",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "g01",
@@ -672,7 +718,11 @@
      "text": "I-swipe para sa formula at deadline! Libre ang calculator, link sa bio. Libre, walang sign-up, para sa Pilipino. #13thmonthpay #sahod #pinoyworker #learnontiktok"
     }
    },
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb",
+    "ig"
+   ]
   },
   {
    "id": "i05",
@@ -705,7 +755,10 @@
     }
    },
    "bg": "agapay-office",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "q03",
@@ -786,7 +839,13 @@
      "text": "Hulaan ang tao sa Biblia mula sa 5 clues. I-comment ang sagot mo! Laruin: https://laro.dunong.org/sinoako/ #shorts #biblequiz"
     }
    },
-   "v": 1797569955
+   "v": 1797569955,
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "q04",
@@ -827,7 +886,10 @@
      "text": "✅ Sagot: Si Gideon! (Hukom 6–7) Pang-ilang clue mo nahulaan? 👇 Bagong challenge bukas, 4 PM. Libre, walang sign-up, para sa Pilipino. #sinoako #biblechallenge #pinoychristian #dunong"
     }
    },
-   "v": 1797570252
+   "v": 1797570252,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "b01",
@@ -966,7 +1028,11 @@
      "text": "Kilala mo na ba ang Balitang Panalo? Araw-araw na good news na may \"Paano i-claim\", Top 10, Kalendaryo, Gabay at board exam results: https://balita.dunong.org (attach all 7 slides)"
     }
    },
-   "v": 1797575091
+   "v": 1797575091,
+   "platforms": [
+    "fb",
+    "ig"
+   ]
   },
   {
    "id": "i06",
@@ -994,7 +1060,10 @@
    },
    "style": "fun",
    "palette": "mint",
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "g02",
@@ -1072,7 +1141,11 @@
      "text": "I-save bago mag-file ng leave! Buong listahan sa link sa bio. Libre, walang sign-up, para sa Pilipino. #longweekend2027 #holidays2027 #pinoytravel #learnontiktok"
     }
    },
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb",
+    "ig"
+   ]
   },
   {
    "id": "i07",
@@ -1104,7 +1177,10 @@
      "text": "Bakasyon na, tuloy ang pagbasa 📚 Bible-based reading practice para sa Grades 1–6, offline pa. Libre, link sa bio → Dunong Basa. #readingpractice #batangpinoy #homeschoolph #teacherph #parenting #dunong"
     }
    },
-   "v": 1797565182
+   "v": 1797565182,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "q05",
@@ -1165,7 +1241,11 @@
      "text": "🎄 Pasko Bible Bakbakan! Magbigay ng tauhan sa kuwento ng Pasko. 7 sagot sa board, ilan ang mahuhulaan mo? I-comment! Board mamayang 8:30 PM 👀 Libre, walang sign-up, para sa Pilipino. #biblebakbakan #pasko #christmasparty #pinoychristian #dunong"
     }
    },
-   "v": 1797570344
+   "v": 1797570344,
+   "platforms": [
+    "fb",
+    "ig"
+   ]
   },
   {
    "id": "q06",
@@ -1228,7 +1308,10 @@
      "text": "✅ Ang board! Maria, Jose, Sanggol na si Jesus, mga pastol, mga pantas, Anghel Gabriel, Herodes. Ilan ang nakuha mo? 🎁 Bagong challenge bukas, 4 PM! Libre, walang sign-up, para sa Pilipino. #biblebakbakan #pasko #pinoychristian #dunong"
     }
    },
-   "v": 1797570237
+   "v": 1797570237,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "b02",
@@ -1271,7 +1354,10 @@
      "text": "Holidays, long weekends, payouts at deadlines sa isang calendar, i-add pa sa phone mo: https://balita.dunong.org/kalendaryo/"
     }
    },
-   "v": 1797575073
+   "v": 1797575073,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "d07",
@@ -1304,7 +1390,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "di4",
@@ -1336,7 +1428,10 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "d08",
@@ -1368,7 +1463,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "d09",
@@ -1402,7 +1503,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "di5",
@@ -1433,7 +1540,10 @@
    "source": "duet",
    "prebuilt": true,
    "pillar": "Claude Duet week",
-   "v": 1797573589
+   "v": 1797573589,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "d10",
@@ -1465,7 +1575,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   }
  ]
 }

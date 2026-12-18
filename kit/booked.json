@@ -32,7 +32,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "di6",
@@ -63,7 +69,10 @@
    "source": "duet",
    "prebuilt": true,
    "pillar": "Claude Duet week",
-   "v": 1797573589
+   "v": 1797573589,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "d12",
@@ -96,7 +105,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "d13",
@@ -129,7 +144,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   },
   {
    "id": "di7",
@@ -160,7 +181,10 @@
    "source": "duet",
    "prebuilt": true,
    "pillar": "Claude Duet week",
-   "v": 1797573589
+   "v": 1797573589,
+   "platforms": [
+    "fb"
+   ]
   },
   {
    "id": "d14",
@@ -192,7 +216,13 @@
    },
    "source": "duet",
    "prebuilt": true,
-   "pillar": "Claude Duet week"
+   "pillar": "Claude Duet week",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ]
   }
  ],
  "carry": [

@@ -65,3 +65,7 @@ The first week (Dec 16–22) was made in Claude Duet: 14 animated films (Motion)
 - When the owner sends an exported MP4 or image in the Dunong chat: save it as `kit/media/<week>/<id>.mp4` (or `.jpg`, 1080 wide) plus a `<id>-poster.jpg`, set the post's `"v"` to the current time, commit and push. It then shows in the Kit and auto-posts at its time.
 - `kit/booked.json` holds posts for a future week that must run as they are (`posts`, media in `kit/media/booked/`) and finished Kit posts moved out of a busy week (`carry`). The Sunday build puts every booked post into its week unchanged (copying its media), builds around those slots, gives the carry posts new dates, then empties what it used.
 - Video standard: the 12 NN and 8 PM videos and the Bible Challenge pairs are made as animations (Motion, like the Duet films) when the owner can export them; the automatic reels from build.py are the fallback, so a day never goes empty.
+
+## Which platforms get which post
+
+Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only. Instagram gets the 3 to 4 best a day: the 12 NN, 4 PM and 8 PM videos, the 10 AM Gabay carousel and a 9 PM Balitang Panalo carousel. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook and Instagram.

@@ -710,6 +710,15 @@ def render_carousel(post, outdir):
         for f in files: z.write(f, f"dunong-{post['date']}-{os.path.basename(f)}")
     print("carousel", post["id"], n, "slides")
 
+def platforms_for(post):
+    """Where a post goes (owner's split, Dec 18): Facebook gets everything (auto-posted); TikTok and YouTube Shorts get the videos;
+    Instagram gets the 3 to 4 best a day (12 NN, 4 PM and 8 PM videos, the 10 AM Gabay carousel, 9 PM Balitang Panalo carousels)."""
+    t, k = post.get("time", ""), post.get("kind")
+    p = ["fb"]
+    if t in ("12:00 NN", "4:00 PM", "8:00 PM") or (k == "carousel" and t in ("10:00 AM", "9:00 PM")): p.append("ig")
+    if k == "reel": p += ["tt", "yt"]
+    return p
+
 def main():
     spec_path = sys.argv[1]; only = set(sys.argv[2:])
     spec = json.load(open(spec_path, encoding="utf-8"))
@@ -717,6 +726,7 @@ def main():
     import time
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
+        post.setdefault("platforms", platforms_for(post))
         if post.get("prebuilt"): continue   # made elsewhere (Claude Duet films, ready images): never re-rendered
         post["v"] = int(time.time())  # cache-buster for the Kit page
         se = season_for(post["date"])
