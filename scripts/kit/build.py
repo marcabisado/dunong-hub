@@ -591,8 +591,10 @@ def main():
     spec_path = sys.argv[1]; only = set(sys.argv[2:])
     spec = json.load(open(spec_path, encoding="utf-8"))
     outdir = os.path.join(ROOT, "kit", "media", spec["id"]); os.makedirs(outdir, exist_ok=True)
+    import time
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
+        post["v"] = int(time.time())  # cache-buster for the Kit page
         se = season_for(post["date"])
         THEME["name"] = post.get("fonts") or ("fun" if post.get("style") == "fun" else spec.get("fonts", se["fonts"]))
         CUR_BG["set"] = se["set"]; CUR_BG["season"] = se["season"]
@@ -608,6 +610,7 @@ def main():
                 render_image(post, os.path.join(outdir, post["id"] + ".jpg"))
         elif post["kind"] == "carousel":
             render_carousel(post, outdir)
+    json.dump(spec, open(spec_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 if __name__ == "__main__":
     main()

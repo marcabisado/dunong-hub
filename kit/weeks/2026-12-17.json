@@ -75,7 +75,8 @@
      "text": "Ang 13th month pay ay galing mismo sa employer, on or before December 24 ayon sa DOLE. Walang link, fee o OTP. Buong gabay: https://bantay.dunong.org/gabay/holiday-13th-month-scam #shorts #13thmonthpay #scamalert"
     }
    },
-   "story": "Poll: \"May natanggap ka na bang text tungkol sa 13th month pay?\" Oo / Wala pa + link sticker sa gabay"
+   "story": "Poll: \"May natanggap ka na bang text tungkol sa 13th month pay?\" Oo / Wala pa + link sticker sa gabay",
+   "v": 1797565182
   },
   {
    "id": "i01",
@@ -115,36 +116,8 @@
      "cover": "",
      "text": "I-save bago mag-Christmas shopping! 🎄🚫 12 Scams of Christmas ayon sa CICC. Buong gabay: link sa bio → Dunong Bantay. #scamalert #scamph #christmasshopping #pasko #onlineshopping #pinoy #dunong"
     }
-   }
-  },
-  {
-   "id": "i02",
-   "kind": "image",
-   "date": "2026-12-18",
-   "time": "9:00 AM",
-   "strand": "agapay",
-   "title": "Bagong Pagbati: greeting card na may 13 itsura",
-   "layout": {
-    "pill": "BAGO SA PAGBATI",
-    "head": "Church admin, *level up* ang birthday posts!",
-    "sub": "13 itsura sa isang tap, o i-design mo sa Creative mode.",
-    "img": "pagbati-y2k-glow.webp",
-    "tilt": -4,
-    "url": "agapay.dunong.org/pagbati"
    },
-   "captions": {
-    "fb": {
-     "title": "Bagong Pagbati: libreng greeting cards na may 13 itsura",
-     "text": "Church admin, pastor o social media volunteer: bagong-bago ang Pagbati! 🎂💍🎓\n\nPumili sa 13 itsura (Retro 70s, Magazine Cover, Y2K Glow, Gold Classic at iba pa) o gumawa ng sarili sa Creative mode. Birthday, anniversary, board exam, graduation, welcome at sympathy cards, may photo, Bible verse at logo ng church. Square, Story o TV size.\n\nLibre, walang sign-up, para sa Pilipino: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
-    },
-    "ig": {
-     "cover": "",
-     "text": "Bagong itsura ng birthday posts ng church 🎂 13 templates sa isang tap, o Creative mode. Photo, Bible verse at church logo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
-    }
-   },
-   "bg": "agapay-office",
-   "style": "fun",
-   "palette": "grape"
+   "v": 1797565182
   },
   {
    "id": "r02",
@@ -217,7 +190,39 @@
    },
    "story": "Quiz sticker: \"Anong salita ito? Oo / Hindi / Pwede\" + link sa Bible Henyo",
    "style": "fun",
-   "palette": "sunset"
+   "palette": "sunset",
+   "v": 1797565182
+  },
+  {
+   "id": "i02",
+   "kind": "image",
+   "date": "2026-12-18",
+   "time": "1:00 PM",
+   "strand": "agapay",
+   "title": "Bagong Pagbati: greeting card na may 13 itsura",
+   "layout": {
+    "pill": "BAGO SA PAGBATI",
+    "head": "Church admin, *level up* ang birthday posts!",
+    "sub": "13 itsura sa isang tap, o i-design mo sa Creative mode.",
+    "img": "pagbati-y2k-glow.webp",
+    "tilt": -4,
+    "url": "agapay.dunong.org/pagbati"
+   },
+   "captions": {
+    "fb": {
+     "title": "Bagong Pagbati: libreng greeting cards na may 13 itsura",
+     "text": "Church admin, pastor o social media volunteer: bagong-bago ang Pagbati! 🎂💍🎓\n\nPumili sa 13 itsura (Retro 70s, Magazine Cover, Y2K Glow, Gold Classic at iba pa) o gumawa ng sarili sa Creative mode. Birthday, anniversary, board exam, graduation, welcome at sympathy cards, may photo, Bible verse at logo ng church. Square, Story o TV size.\n\nLibre, walang sign-up, para sa Pilipino: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
+    },
+    "ig": {
+     "cover": "",
+     "text": "Bagong itsura ng birthday posts ng church 🎂 13 templates sa isang tap, o Creative mode. Photo, Bible verse at church logo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
+    }
+   },
+   "bg": "agapay-office",
+   "style": "fun",
+   "palette": "grape",
+   "note": "Inilipat mula 9:00 AM (bagong itsura ng Pagbati).",
+   "v": 1797565163
   },
   {
    "id": "i03",
@@ -254,7 +259,8 @@
      "cover": "",
      "text": "Alamin ang presyo bago bumili, magpadala o kumuha ng papeles 🧾 ₱20 na Bigas, Padala Check, Presyo ng Papeles at Krudo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Presyo. #tipid #padala #bentengbigas #nbiclearance #pinoytips #dunong"
     }
-   }
+   },
+   "v": 1797565182
   },
   {
    "id": "r03",
@@ -342,7 +348,8 @@
    },
    "bg": "agapay-office",
    "style": "fun",
-   "palette": "pink"
+   "palette": "pink",
+   "v": 1797565163
   },
   {
    "id": "r04",
@@ -417,7 +424,8 @@
      "text": "Isang certificate bawat pangalan, may logo at hanggang 4 na pirma. Print o PDF. https://agapay.dunong.org/certificate/ #shorts #certificate"
     }
    },
-   "bg": "agapay-office"
+   "bg": "agapay-office",
+   "v": 1797565182
   },
   {
    "id": "i04",
@@ -449,7 +457,8 @@
      "text": "Soundcheck gamit ang isang phone 🎚️ Para pareho ang tunog bawat Sunday. Libre, link sa bio → Dunong Agapay. #churchsound #soundteam #worshipteam #audioengineer #pinoychristian #dunong"
     }
    },
-   "bg": "agapay-worship"
+   "bg": "agapay-worship",
+   "v": 1797565182
   },
   {
    "id": "g01",
@@ -539,7 +548,8 @@
      "title": "Tama ba ang 13th month pay mo? 💰",
      "text": "I-swipe para sa formula at deadline! Libre ang calculator, link sa bio. Libre, walang sign-up, para sa Pilipino. #13thmonthpay #sahod #pinoyworker #learnontiktok"
     }
-   }
+   },
+   "v": 1797565182
   },
   {
    "id": "r05",
@@ -610,7 +620,8 @@
     }
    },
    "story": "\"Pastor, tapos na ba ang slides para bukas?\" + link sticker sa Pangaral",
-   "bg": "agapay-worship"
+   "bg": "agapay-worship",
+   "v": 1797565182
   },
   {
    "id": "i05",
@@ -642,7 +653,8 @@
      "text": "Christmas services schedule, isang click 📅 May babala kapag doble ang pangalan. Libre, link sa bio → Dunong Agapay. #worshipteam #churchschedule #worshipleader #pinoychristian #churchph #dunong"
     }
    },
-   "bg": "agapay-office"
+   "bg": "agapay-office",
+   "v": 1797565182
   },
   {
    "id": "r06",
@@ -717,7 +729,8 @@
     }
    },
    "style": "fun",
-   "palette": "grape"
+   "palette": "grape",
+   "v": 1797565182
   },
   {
    "id": "r07",
@@ -794,7 +807,8 @@
    },
    "story": "Countdown sticker: \"Christmas party!\" + link sticker sa Raffle Draw",
    "style": "fun",
-   "palette": "pink"
+   "palette": "pink",
+   "v": 1797565182
   },
   {
    "id": "b01",
@@ -872,7 +886,8 @@
      "title": "Gov't worker ka? May year-end incentives ka 🎁",
      "text": "PEI, SRI at gratuity, i-swipe! Walang babayaran, ahensya ang magre-release. Libre, walang sign-up, para sa Pilipino. #governmentemployee #yearendbonus #learnontiktok"
     }
-   }
+   },
+   "v": 1797565182
   },
   {
    "id": "i06",
@@ -899,7 +914,8 @@
     }
    },
    "style": "fun",
-   "palette": "mint"
+   "palette": "mint",
+   "v": 1797565182
   },
   {
    "id": "g02",
@@ -976,7 +992,8 @@
      "title": "7 long weekends sa 2027 🗓️",
      "text": "I-save bago mag-file ng leave! Buong listahan sa link sa bio. Libre, walang sign-up, para sa Pilipino. #longweekend2027 #holidays2027 #pinoytravel #learnontiktok"
     }
-   }
+   },
+   "v": 1797565182
   },
   {
    "id": "r08",
@@ -1044,7 +1061,8 @@
     }
    },
    "story": "Poll: \"Church wedding o garden wedding?\" + link sticker sa wedding guide",
-   "bg": "agapay-wedding"
+   "bg": "agapay-wedding",
+   "v": 1797565182
   },
   {
    "id": "i07",
@@ -1075,7 +1093,8 @@
      "cover": "",
      "text": "Bakasyon na, tuloy ang pagbasa 📚 Bible-based reading practice para sa Grades 1–6, offline pa. Libre, link sa bio → Dunong Basa. #readingpractice #batangpinoy #homeschoolph #teacherph #parenting #dunong"
     }
-   }
+   },
+   "v": 1797565182
   },
   {
    "id": "r09",
@@ -1152,7 +1171,8 @@
    },
    "bg": "laro-kids",
    "style": "fun",
-   "palette": "mint"
+   "palette": "mint",
+   "v": 1797565182
   },
   {
    "id": "r10",
@@ -1219,7 +1239,8 @@
      "text": "Good news, reading practice, church tools, Bible games, presyo ng gas at gabay laban sa scam, lahat libre at walang sign-up. https://dunong.org/ #shorts"
     }
    },
-   "voice": "Optional voice-over (ikaw, walang mukha): \"Alam mo ba na may libreng tools para sa church, para sa mga bata, at para hindi ka ma-scam? Walang bayad, walang sign-up. Puntahan lang ang dunong.org.\" I-record sa CapCut o sa editor ng TikTok/Reels at hinaan ang music."
+   "voice": "Optional voice-over (ikaw, walang mukha): \"Alam mo ba na may libreng tools para sa church, para sa mga bata, at para hindi ka ma-scam? Walang bayad, walang sign-up. Puntahan lang ang dunong.org.\" I-record sa CapCut o sa editor ng TikTok/Reels at hinaan ang music.",
+   "v": 1797565182
   },
   {
    "id": "b02",
@@ -1251,7 +1272,8 @@
      "cover": "",
      "text": "Kuwentong panalo 🙌 Working student sa Oriental Mindoro, nabayaran ang utang para sa OJT dahil sa SPES ng DOLE, at kinilala pa bilang SPES Youth Achiever. I-share sa estudyanteng kakilala! Source: PIA MIMAROPA. Libre, walang sign-up, para sa Pilipino. #spes #dole #workingstudent #goodnewsph #balitangpanalo #dunong"
     }
-   }
+   },
+   "v": 1797565182
   }
  ]
 }
