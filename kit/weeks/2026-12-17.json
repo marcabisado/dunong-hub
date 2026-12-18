@@ -981,13 +981,20 @@
    "layout": {
     "type": "quiz",
     "reveal": true,
-    "pill": "SAGOT!",
-    "head": "Sino Ako? *Ako si...*",
+    "pill": "SAGOT! · SINO AKO?",
+    "head": "Sino ako? *Ang 5 clues:*",
+    "clues": [
+     "Natagpuan ako ng anghel na gumigiik ng trigo sa pisaan ng ubas.",
+     "Humingi ako ng tanda sa Diyos gamit ang balahibo ng tupa.",
+     "Sinadya ng Diyos na paliitin ang hukbo ko.",
+     "Gumamit ang mga tauhan ko ng trumpeta, banga at sulo.",
+     "Sa 300 lalaki lang, natalo ko ang mga Midianita."
+    ],
     "big": "GIDEON",
-    "recap": "Pisaan ng ubas, balahibo ng tupa, 300 lalaki, trumpeta, banga at sulo.",
     "ref": "Hukom 6–7",
     "cta": "Pang-ilang clue mo nahulaan?",
-    "url": "laro.dunong.org/sinoako"
+    "url": "laro.dunong.org/sinoako",
+    "fs": 60
    },
    "captions": {
     "fb": {
@@ -999,7 +1006,7 @@
      "text": "✅ Sagot: Si Gideon! (Hukom 6–7) Pang-ilang clue mo nahulaan? 👇 Bagong challenge bukas, 4 PM. Libre, walang sign-up, para sa Pilipino. #sinoako #biblechallenge #pinoychristian #dunong"
     }
    },
-   "v": 1797569962
+   "v": 1797570252
   },
   {
    "id": "b01",
@@ -1298,32 +1305,55 @@
    "style": "fun",
    "palette": "pink",
    "seasonal": true,
-   "title": "Bible Challenge: regalo ng mga pantas",
+   "title": "Pasko Bible Bakbakan: tauhan sa kuwento ng Pasko",
    "layout": {
     "type": "quiz",
-    "pill": "PASKO CHALLENGE",
-    "head": "Anong mga regalo ang dinala ng *mga pantas* kay Jesus?",
-    "choices": [
-     "Balabal, sandalyas at alahas",
-     "Ginto, kamangyan at mira",
-     "Pilak, tinapay at alak",
-     "Tupa, kalapati at langis"
+    "pill": "PASKO CHALLENGE · BIBLE BAKBAKAN",
+    "head": "Magbigay ng *tauhan* sa kuwento ng Pasko!",
+    "survey": [
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ],
+     [
+      "",
+      0
+     ]
     ],
-    "answer": 1,
-    "cta": "Comment: A, B, C o D? Sagot mamayang 8:30 PM",
-    "url": "laro.dunong.org/climb"
+    "cta": "7 sagot sa board. Ilan ang mahuhulaan mo?",
+    "url": "laro.dunong.org/bakbakan"
    },
    "captions": {
     "fb": {
-     "title": "Pasko Bible Challenge 🎄",
-     "text": "🎄 PASKO BIBLE CHALLENGE!\nAnong mga regalo ang dinala ng mga pantas kay Jesus?\n\nA. Balabal, sandalyas at alahas\nB. Ginto, kamangyan at mira\nC. Pilak, tinapay at alak\nD. Tupa, kalapati at langis\n\nI-comment ang sagot mo at i-tag ang kasama mo sa Christmas party! Sagot mamayang 8:30 PM. 👀\n\nGamitin sa party: https://laro.dunong.org/climb/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #Pasko #DunongLaro"
+     "title": "Pasko Bible Bakbakan 🎄",
+     "text": "🎄 PASKO BIBLE BAKBAKAN!\nMagbigay ng tauhan sa kuwento ng Pasko. May 7 sagot sa board, at may points ang bawat isa.\n\nI-comment ang mga sagot mo at i-tag ang kasama mo sa Christmas party! Ilalabas namin ang board mamayang 8:30 PM. 👀\n\nLaruin ang Bible Bakbakan sa projector: https://laro.dunong.org/bakbakan/\nLibre, walang sign-up, para sa Pilipino. #BibleBakbakan #Pasko #DunongLaro"
     },
     "ig": {
      "cover": "",
-     "text": "🎄 Pasko Bible Challenge! Anong regalo ang dinala ng mga pantas kay Jesus? A, B, C o D? I-comment! Sagot mamayang 8:30 PM 👀 Libre, walang sign-up, para sa Pilipino. #biblechallenge #pasko #christmas #pinoychristian #dunong"
+     "text": "🎄 Pasko Bible Bakbakan! Magbigay ng tauhan sa kuwento ng Pasko. 7 sagot sa board, ilan ang mahuhulaan mo? I-comment! Board mamayang 8:30 PM 👀 Libre, walang sign-up, para sa Pilipino. #biblebakbakan #pasko #christmasparty #pinoychristian #dunong"
     }
    },
-   "v": 1797569962
+   "v": 1797570236
   },
   {
    "id": "r09",
@@ -1480,36 +1510,59 @@
    "audience": "Church",
    "pillar": "Bible Challenge",
    "style": "fun",
-   "palette": "mint",
+   "palette": "grape",
    "seasonal": true,
-   "title": "Sagot: ginto, kamangyan at mira",
+   "title": "Board ng Pasko Bible Bakbakan",
    "layout": {
     "type": "quiz",
     "reveal": true,
-    "pill": "SAGOT!",
-    "head": "Anong mga regalo ang dinala ng *mga pantas* kay Jesus?",
-    "choices": [
-     "Balabal, sandalyas at alahas",
-     "Ginto, kamangyan at mira",
-     "Pilak, tinapay at alak",
-     "Tupa, kalapati at langis"
+    "pill": "ANG BOARD!",
+    "head": "Magbigay ng *tauhan* sa kuwento ng Pasko",
+    "survey": [
+     [
+      "Maria",
+      30
+     ],
+     [
+      "Jose",
+      22
+     ],
+     [
+      "Sanggol na si Jesus",
+      20
+     ],
+     [
+      "Mga pastol",
+      10
+     ],
+     [
+      "Mga pantas",
+      9
+     ],
+     [
+      "Anghel Gabriel",
+      6
+     ],
+     [
+      "Herodes",
+      3
+     ]
     ],
-    "answer": 1,
-    "ref": "Mateo 2:11",
-    "cta": "Tama ka ba? Maligayang Pasko!",
-    "url": "laro.dunong.org/climb"
+    "ref": "Lucas 1–2 at Mateo 1–2",
+    "cta": "Ilan ang nakuha mo?",
+    "url": "laro.dunong.org/bakbakan"
    },
    "captions": {
     "fb": {
-     "title": "Sagot: B. Ginto, kamangyan at mira",
-     "text": "✅ SAGOT: B. Ginto, kamangyan at mira (Mateo 2:11)\n\nIlan ang nakatama? 🎁 Bagong Bible Challenge bukas ng 4:00 PM. Gusto ng Bible games para sa Christmas party? https://laro.dunong.org/\nLibre, walang sign-up, para sa Pilipino. #BibleChallenge #Pasko #DunongLaro"
+     "title": "Ang board: tauhan sa kuwento ng Pasko",
+     "text": "✅ ANG BOARD! Magbigay ng tauhan sa kuwento ng Pasko:\n\n1. Maria (30)\n2. Jose (22)\n3. Sanggol na si Jesus (20)\n4. Mga pastol (10)\n5. Mga pantas (9)\n6. Anghel Gabriel (6)\n7. Herodes (3)\n\nIlan ang nakuha mo? 🎁 Basahin: Lucas 1–2 at Mateo 1–2. Ang points ay sample answers ng Bible Bakbakan. Bagong Bible Challenge bukas ng 4:00 PM!\n\nLaruin sa Christmas party: https://laro.dunong.org/bakbakan/\nLibre, walang sign-up, para sa Pilipino. #BibleBakbakan #Pasko #DunongLaro"
     },
     "ig": {
      "cover": "",
-     "text": "✅ Sagot: B. Ginto, kamangyan at mira (Mateo 2:11) 🎁 Tama ka ba? Bagong challenge bukas, 4 PM! Libre, walang sign-up, para sa Pilipino. #biblechallenge #pasko #pinoychristian #dunong"
+     "text": "✅ Ang board! Maria, Jose, Sanggol na si Jesus, mga pastol, mga pantas, Anghel Gabriel, Herodes. Ilan ang nakuha mo? 🎁 Bagong challenge bukas, 4 PM! Libre, walang sign-up, para sa Pilipino. #biblebakbakan #pasko #pinoychristian #dunong"
     }
    },
-   "v": 1797569962
+   "v": 1797570237
   },
   {
    "id": "b02",

@@ -475,6 +475,23 @@ def fun_quiz(post, out):
         f = font("head", f.size - 4)
     y = F.draw_head(d, (65, y), s["head"], f, 950, ink, mk) + 24
     fc = font("bold", 42); green = (52, 199, 120)
+    if s.get("survey"):
+        rows = s["survey"]; rh = min(104, int((bottom - y - 10) / len(rows)))
+        for i, (ans, pts) in enumerate(rows):
+            box = (65, y, w - 65, y + rh - 14)
+            d.rounded_rectangle((box[0] + 6, box[1] + 6, box[2] + 6, box[3] + 6), 22, fill=ink)
+            d.rounded_rectangle(box, 22, fill=(24, 20, 64), outline=ink, width=4)
+            cy = (box[1] + box[3]) / 2; fr = font("bold", min(40, int(rh * .42)))
+            d.ellipse((84, cy - 26, 136, cy + 26), fill=rgb(F.FUN[FUNC["name"]][4])); n = str(i + 1)
+            d.text((110 - d.textlength(n, font=font("head", 32)) / 2, cy - 21), n, font=font("head", 32), fill=ink)
+            if s.get("reveal"):
+                d.text((160, cy - fr.size * .62), ans, font=fr, fill=(255, 255, 255))
+                pt = str(pts); pw = d.textlength(pt, font=font("head", 40))
+                d.rounded_rectangle((w - 85 - pw - 40, cy - 30, w - 85, cy + 30), 16, fill=rgb(F.FUN[FUNC["name"]][4]))
+                d.text((w - 85 - pw - 20, cy - 24), pt, font=font("head", 40), fill=ink)
+            else:
+                d.text((160, cy - fr.size * .62), "? ? ?", font=fr, fill=(150, 150, 200))
+            y += rh
     for i, ch in enumerate(choices):
         right = s.get("reveal") and i == s.get("answer"); dim = s.get("reveal") and not right
         box = (65, y, w - 65, y + step - 22)
@@ -486,9 +503,21 @@ def fun_quiz(post, out):
             lw = d.textlength(L, font=font("head", 38)); d.text((118 - lw / 2, cy - 25), L, font=font("head", 38), fill=(255, 255, 255)); tx = 170
         d.text((tx, cy - 26), ch, font=fc, fill=ink if not dim else (130, 130, 150))
         y += step
+    if s.get("clues"):
+        fcl = font("bodyb", 30)
+        for i, cl in enumerate(s["clues"]):
+            num = F.sticker(str(i + 1), font("head", 28), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=0)
+            im.paste(num, (62, int(y)), num); yy = y + 6
+            for ln in wrap(d, cl, fcl, 860):
+                d.text((142, yy + 2), ln, font=fcl, fill=ink); d.text((140, yy), ln, font=fcl, fill=(255, 255, 255)); yy += 38
+            y = max(yy, y + num.height) + 12
     if s.get("big"):
-        big = F.sticker(s["big"], font("head", 110), inkh, fill=(255, 255, 255), angle=-4)
-        y = max(y + 20, (bottom - big.height) // 2 + 80); im.paste(big, ((w - big.width) // 2, int(y)), big); y += big.height + 20
+        bsz = 110 if not s.get("clues") else 84
+        big = F.sticker(s["big"], font("head", bsz), inkh, fill=(255, 255, 255), angle=-4)
+        lim = h - 140 - cta.height - (70 if s.get("ref") else 10)
+        while s.get("clues") and y + 16 + big.height > lim and bsz > 50:
+            bsz -= 8; big = F.sticker(s["big"], font("head", bsz), inkh, fill=(255, 255, 255), angle=-4)
+        y = max(y + 20, (bottom - big.height) // 2 + 80) if not s.get("clues") else y + 10; im.paste(big, ((w - big.width) // 2, int(y)), big); y += big.height + 20
         if s.get("recap"):
             fr = font("bodyb", 34)
             for ln in wrap(d, s["recap"], fr, 900):
