@@ -38,7 +38,6 @@ jobs:
 
       - name: Media list (file checks only)
         run: |
-          git fetch --depth 1 origin main
           for f in $(git ls-tree -r --name-only HEAD kit/media | head -2000); do mkdir -p "$(dirname "$f")"; touch "$f"; done
 
       - name: Post what's due
@@ -55,7 +54,7 @@ jobs:
       - name: Save the posting log
         if: always()
         run: |
-          if [ ! -f kit/autopost-log.json ] || git diff --quiet -- kit/autopost-log.json 2>/dev/null && git ls-files --error-unmatch kit/autopost-log.json >/dev/null 2>&1; then exit 0; fi
+          if git diff --quiet -- kit/autopost-log.json; then exit 0; fi
           git config user.name "marcabisado"
           git config user.email "marcabisado@users.noreply.github.com"
           git add kit/autopost-log.json
