@@ -40,3 +40,9 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 - Use only the story's `summary`, `howto`, `when` and `note` (and its source URL if you need detail). Name the source in the caption. No private persons' full names.
 - Backgrounds: Balitang Panalo's own category backgrounds are in `kit/src/bg/bp-<category key>-v.jpg / -p.jpg` (bg key = the story's `bg`); set `"bg": "bp-<key>"`.
 - `"strand": "balita"`, `"pillar": "Balitang Panalo"`, audience "Every Filipino".
+
+## Fun style (Gen Z look)
+
+- Playful posts (Pagbati, games, raffle, youth, kids, parties) use `"style": "fun"` with `"palette"`: pink, grape, sunset or mint. Bright gradient, big Bricolage Grotesque headlines (DM Sans body), tilted sticker labels, polaroid cards that pop in.
+- Mark 1 to 3 key words per headline with asterisks to put them on a yellow marker: `"Pinoy Henyo, pero *Bible edition!*"`. Keep punctuation inside the asterisks.
+- Keep the photo-background style for serious or practical posts (scams, money, church admin, weddings, wakes, guides). Fonts there: Bricolage Grotesque + DM Sans (warm), Outfit + Inter (classic), DM Serif Display + Plus Jakarta Sans (editorial, for solemn topics). Never mix a serif headline with a rounded body font.

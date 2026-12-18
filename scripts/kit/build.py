@@ -71,8 +71,15 @@ THEMES = {
     "editorial": {"head": "dm-serif-display-latin-400-normal.woff", "bold": "plus-jakarta-sans-latin-800-normal.woff",
                   "semi": "plus-jakarta-sans-latin-700-normal.woff", "body": "plus-jakarta-sans-latin-500-normal.woff",
                   "bodyb": "plus-jakarta-sans-latin-700-normal.woff", "pill": 0.15},
-    "warm":      {"head": "fraunces-latin-800-normal.woff", "bold": "nunito-latin-800-normal.woff", "semi": "nunito-latin-700-normal.woff",
-                  "body": "nunito-latin-600-normal.woff", "bodyb": "nunito-latin-800-normal.woff", "pill": 1.0},
+    "fun":       {"head": "bricolage-grotesque-latin-800-normal.woff", "bold": "bricolage-grotesque-latin-700-normal.woff",
+                  "semi": "dm-sans-latin-600-normal.woff", "body": "dm-sans-latin-500-normal.woff",
+                  "bodyb": "dm-sans-latin-700-normal.woff", "pill": 1.0},
+    "pop":       {"head": "unbounded-latin-700-normal.woff", "bold": "unbounded-latin-600-normal.woff",
+                  "semi": "dm-sans-latin-600-normal.woff", "body": "dm-sans-latin-500-normal.woff",
+                  "bodyb": "dm-sans-latin-700-normal.woff", "pill": 1.0},
+    "warm":      {"head": "bricolage-grotesque-latin-800-normal.woff", "bold": "bricolage-grotesque-latin-700-normal.woff",
+                  "semi": "dm-sans-latin-600-normal.woff", "body": "dm-sans-latin-500-normal.woff",
+                  "bodyb": "dm-sans-latin-700-normal.woff", "pill": 1.0},
 }
 THEME = {"name": "classic"}
 _fc = {}
@@ -303,9 +310,162 @@ def slide_end(s, p):
 
 KINDS = {"hook": slide_hook, "screen": slide_screen, "art": slide_art, "list": slide_list, "end": slide_end}
 
+# ---------- "fun" style (post["style"] == "fun"): bright, bold, stickers, pop-in cards ----------
+import fun as F
+FUNC = {"name": "pink"}
+
+def _fp():
+    a, b, blob, ink, mk = F.FUN[FUNC["name"]]; return rgb(ink), rgb(mk), ink
+
+def fun_brand(im, p, y=H - 150):
+    d = ImageDraw.Draw(im); ink, mk, inkh = _fp()
+    lg, m = logo(84); im.paste(lg, (70, y), m)
+    d.text((178, y + 6), NAMES[p], font=font("bold", 38), fill=ink); d.text((176, y + 4), NAMES[p], font=font("bold", 38), fill=(255, 255, 255))
+    d.text((176, y + 50), URLS[p], font=font("bodyb", 30), fill=(255, 255, 255))
+
+def fun_bg(w=W, h=H, seed=0):
+    return F.background(FUNC["name"], w, h, seed)
+
+def fun_hook(s, p):
+    ink, mk, inkh = _fp(); im = fun_bg(seed=1); d = ImageDraw.Draw(im)
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 132), 930, 6)
+    lines_h = len(F.layout(d, s["head"], f, 930)) * f.size * 1.08
+    y0 = int(max(380, (H - lines_h) / 2 - 120))
+    st = F.sticker(s["pill"], font("bold", 40), inkh) if s.get("pill") else None
+    base = im.copy(); dd = ImageDraw.Draw(base)
+    y = F.draw_head(dd, (75, y0), s["head"], f, 930, ink, mk) + 30
+    if s.get("sub"):
+        fs = font("bodyb", 50); dd.text((78, y + 3), s["sub"], font=fs, fill=ink); dd.text((75, y), s["sub"], font=fs, fill=(255, 255, 255))
+    fun_brand(base, p)
+    arr = np.asarray(base)
+    def fr(t, dur):
+        out = arr
+        if st is not None:
+            u = min(1, t / .45); sc = .6 + .4 * F.ease_back(u) if u < 1 else 1
+            out = F.overlay(out, st, 75 + st.width / 2, y0 - 70, sc)
+        return out
+    return fr
+
+def fun_art(s, p):
+    ink, mk, inkh = _fp(); im = fun_bg(seed=2); d = ImageDraw.Draw(im)
+    art = screen_img(s["img"]); card = F.polaroid(art, s.get("aw", 940 if art.size[0] > art.size[1] * 1.2 else 780), s.get("tilt", -4), inkh)
+    if card.height > 980: card = card.resize((int(card.width * 980 / card.height), 980), Image.LANCZOS)
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 104), 930, 4)
+    tot = card.height + 30 + F.head_height(d, s["head"], f, 930) + (len(wrap(d, s["sub"], font("bodyb", 42), 930)) * 53 + 16 if s.get("sub") else 0)
+    top = max(110, int((H - 190 - tot) / 2))
+    cy = top + card.height / 2
+    y = int(top + card.height + 30)
+    y = F.draw_head(d, (75, y), s["head"], f, 930, ink, mk) + 16
+    if s.get("sub"):
+        fs = font("bodyb", 42)
+        for ln in wrap(d, s["sub"], fs, 930):
+            d.text((78, y + 3), ln, font=fs, fill=ink); d.text((75, y), ln, font=fs, fill=(255, 255, 255)); y += int(fs.size * 1.25)
+    fun_brand(im, p)
+    st = F.sticker(s["pill"], font("bold", 38), inkh, angle=6) if s.get("pill") else None
+    arr = np.asarray(im)
+    def fr(t, dur):
+        u = min(1, t / .5); sc = (.7 + .3 * F.ease_back(u)) * (1 + .02 * t / dur)
+        out = F.overlay(arr, card, W / 2, cy, sc)
+        if st is not None:
+            v = min(1, max(0, (t - .25) / .4)); out = F.overlay(out, st, W - 90 - st.width / 2, 150, (.6 + .4 * F.ease_back(v)) if v > 0 else 0.01)
+        return out
+    return fr
+
+def fun_screen(s, p):
+    ink, mk, inkh = _fp(); im = fun_bg(seed=3); d = ImageDraw.Draw(im)
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 92), 930, 3)
+    shot0 = screen_img(s["img"]); est_h = (int(940 * shot0.size[1] / shot0.size[0] / s.get("zoom", 1.3) * s.get("zoom", 1.3)) if shot0.size[0] > shot0.size[1] else 1150)
+    tot = (80 if s.get("pill") else 0) + F.head_height(d, s["head"], f, 930) + 76 + min(est_h, 1150)
+    y = max(130, int((H - 190 - tot) / 2))
+    if s.get("pill"):
+        st = F.sticker(s["pill"], font("bold", 36), inkh); im.paste(st, (70, y), st); y += st.height + 20
+    y = F.draw_head(d, (75, y), s["head"], f, 930, ink, mk) + 36
+    shot = screen_img(s["img"]); sw, sh = shot.size
+    desk = sw > sh
+    if desk:
+        fz = s.get("focus", [.5, .5]); zz = s.get("zoom", 1.3)
+        cw, ch = sw / zz, sh / zz; cx0 = min(max(0, fz[0] * sw - cw / 2), sw - cw); cy0 = min(max(0, fz[1] * sh - ch / 2), sh - ch)
+        shot = shot.crop((int(cx0), int(cy0), int(cx0 + cw), int(cy0 + ch))); sw, sh = shot.size
+    fw = 940 if desk else 820; fh = min(H - 230 - y, 1300, int(fw * sh / sw) if desk else 1300); fx = (W - fw) // 2; fy = y + (40 if desk else 0)
+    d.rounded_rectangle((fx - 8 + 12, fy - 8 + 12, fx + fw + 8 + 12, fy + fh + 8 + 12), 40, fill=ink)
+    d.rounded_rectangle((fx - 8, fy - 8, fx + fw + 8, fy + fh + 8), 40, fill=(255, 255, 255), outline=ink, width=5)
+    fun_brand(im, p)
+    sc = np.asarray(shot.resize((fw, int(fw * sh / sw)), Image.LANCZOS)); scroll = max(0, sc.shape[0] - fh)
+    s0, s1 = s.get("scroll", [0, .3]); mask = (np.asarray(rounded_mask(fw, fh, 30)) > 127)[..., None]
+    base = np.asarray(im)
+    def fr(t, dur):
+        u = min(1, t / dur); e = u * u * (3 - 2 * u); off = int(scroll * (s0 + (s1 - s0) * e))
+        win = sc[off:off + fh]
+        if win.shape[0] < fh: win = np.vstack([win, np.full((fh - win.shape[0], fw, 3), 255, np.uint8)])
+        out = base.copy(); out[fy:fy + fh, fx:fx + fw] = np.where(mask, win, out[fy:fy + fh, fx:fx + fw]); return out
+    return fr
+
+def fun_end(s, p):
+    ink, mk, inkh = _fp(); im = fun_bg(seed=4); d = ImageDraw.Draw(im)
+    lg, m = logo(240); d.rounded_rectangle(((W - 240) // 2 + 12, 412, (W + 240) // 2 + 12, 652), 60, fill=ink); im.paste(lg, ((W - 240) // 2, 400), m)
+    y = 720
+    f = F.fit(d, s.get("head", NAMES[p]), font, "head", 110, 930, 2)
+    y = F.draw_head(d, (75, y), s.get("head", NAMES[p]), f, 930, ink, mk, align="center") + 30
+    st = F.sticker(s.get("url", URLS[p]), font("bold", 52), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=-3)
+    im.paste(st, ((W - st.width) // 2, y), st); y += st.height + 40
+    fl = font("bodyb", 44)
+    for ln in wrap(d, s.get("line", "Libre, walang sign-up, para sa Pilipino."), fl, 930):
+        tw = d.textlength(ln, font=fl); d.text(((W - tw) / 2 + 3, y + 3), ln, font=fl, fill=ink); d.text(((W - tw) / 2, y), ln, font=fl, fill=(255, 255, 255)); y += 56
+    base = np.asarray(im); return lambda t, dur: base
+
+def fun_list(s, p):
+    ink, mk, inkh = _fp(); im = fun_bg(seed=6); d = ImageDraw.Draw(im)
+    f0 = F.fit(d, s["head"], font, "head", s.get("fs", 100), 930, 3); fi0 = font("bodyb", s.get("ifs", 50))
+    tot = (80 if s.get("pill") else 0) + F.head_height(d, s["head"], f0, 930) + 40 + sum(max(len(wrap(d, it, fi0, 800)) * int(fi0.size * 1.22), 80) + 30 for it in s["items"])
+    y = max(150, int((H - 190 - tot) / 2))
+    if s.get("pill"):
+        st = F.sticker(s["pill"], font("bold", 38), inkh); im.paste(st, (70, y), st); y += st.height + 20
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 100), 930, 3)
+    y = F.draw_head(d, (75, y), s["head"], f, 930, ink, mk) + 40
+    fun_brand(im, p); frames = [np.asarray(im).copy()]
+    fi = font("bodyb", s.get("ifs", 50))
+    for i, it in enumerate(s["items"]):
+        num = F.sticker(str(i + 1), font("head", 44), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=(-6 if i % 2 else 5))
+        im.paste(num, (66, int(y - 6)), num); yy = y
+        for ln in wrap(d, it, fi, 800):
+            d.text((193, yy + 3), ln, font=fi, fill=ink); d.text((190, yy), ln, font=fi, fill=(255, 255, 255)); yy += int(fi.size * 1.22)
+        y = max(yy, y + num.height) + 30; frames.append(np.asarray(im).copy())
+    def fr(t, dur):
+        k = min(len(frames) - 1, int(t / (dur * .85 / (len(frames) - 1)) + 1)) if len(frames) > 1 else 0
+        return frames[k]
+    return fr
+
+FUN_KINDS = {"hook": fun_hook, "art": fun_art, "screen": fun_screen, "end": fun_end, "list": fun_list}
+
+def fun_image(post, out):
+    p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; ink, mk, inkh = _fp()
+    im = fun_bg(w, h, seed=5); d = ImageDraw.Draw(im); y = 80
+    if s.get("pill"):
+        st = F.sticker(s["pill"], font("bold", 34), inkh); im.paste(st, (60, y), st); y += st.height + 10
+    f = F.fit(d, s["head"], font, "head", s.get("fs", 92), 950, 3)
+    y = F.draw_head(d, (65, y), s["head"], f, 950, ink, mk) + 10
+    if s.get("sub"):
+        fs = font("bodyb", 34)
+        for ln in wrap(d, s["sub"], fs, 950):
+            d.text((67, y + 2), ln, font=fs, fill=ink); d.text((65, y), ln, font=fs, fill=(255, 255, 255)); y += 44
+    if s.get("img"):
+        shot = screen_img(s["img"]); sw, sh = shot.size
+        if s.get("crop"): x0, y0, x1, y1 = s["crop"]; shot = shot.crop((int(x0 * sw), int(y0 * sh), int(x1 * sw), int(y1 * sh)))
+        avail = h - 150 - y - 30
+        card = F.polaroid(shot, 640, s.get("tilt", -4), inkh)
+        if card.height > avail: card = card.resize((int(card.width * avail / card.height), avail), Image.LANCZOS)
+        im.paste(card, ((w - card.width) // 2, y + 10), card)
+    lg, m = logo(72); im.paste(lg, (60, h - 112), m)
+    d.text((152, h - 106), NAMES[p], font=font("bold", 32), fill=(255, 255, 255)); d.text((152, h - 66), s.get("url", URLS[p]), font=font("bodyb", 28), fill=(255, 255, 255))
+    im.save(out, quality=90); im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
+    print("image (fun)", out)
+
 def render_reel(post, out, music_offset=0):
     p = post["strand"]; slides = post["slides"]
-    fns = [(KINDS[s["t"]](s, p), float(s.get("dur", 3.2))) for s in slides]
+    style = post.get("style")
+    if style == "fun": FUNC["name"] = post.get("palette", "pink")
+    kinds = {k: (FUN_KINDS.get(k) or v) for k, v in KINDS.items()} if style == "fun" else KINDS
+    fns = [(kinds[s["t"]](s, p), float(s.get("dur", 3.2))) for s in slides]
     starts, t = [], 0
     for _, dur in fns: starts.append(t); t += dur
     total = t; n = int(round(total * FPS))
@@ -434,7 +594,7 @@ def main():
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
         se = season_for(post["date"])
-        THEME["name"] = post.get("fonts", spec.get("fonts", se["fonts"]))
+        THEME["name"] = post.get("fonts") or ("fun" if post.get("style") == "fun" else spec.get("fonts", se["fonts"]))
         CUR_BG["set"] = se["set"]; CUR_BG["season"] = se["season"]
         seasonal = post.get("seasonal") and se["season"] and any(
             os.path.exists(os.path.join(BG_DIR, f"{se['season']}-{t}.jpg")) for t in "vp")
@@ -442,7 +602,10 @@ def main():
         if post["kind"] == "reel":
             render_reel(post, os.path.join(outdir, post["id"] + ".mp4"), music_offset=(i * 17) % 120)
         elif post["kind"] == "image":
-            render_image(post, os.path.join(outdir, post["id"] + ".jpg"))
+            if post.get("style") == "fun":
+                FUNC["name"] = post.get("palette", "pink"); fun_image(post, os.path.join(outdir, post["id"] + ".jpg"))
+            else:
+                render_image(post, os.path.join(outdir, post["id"] + ".jpg"))
         elif post["kind"] == "carousel":
             render_carousel(post, outdir)
 

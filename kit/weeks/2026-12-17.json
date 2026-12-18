@@ -126,9 +126,10 @@
    "title": "Bagong Pagbati: greeting card na may 13 itsura",
    "layout": {
     "pill": "BAGO SA PAGBATI",
-    "head": "Church admin, may bagong itsura ang birthday posts niyo",
-    "sub": "13 itsura sa isang tap, o i-design mo sa Creative mode. May photo, Bible verse at logo ng church.",
+    "head": "Church admin, *level up* ang birthday posts!",
+    "sub": "13 itsura sa isang tap, o i-design mo sa Creative mode.",
     "img": "pagbati-y2k-glow.webp",
+    "tilt": -4,
     "url": "agapay.dunong.org/pagbati"
    },
    "captions": {
@@ -141,7 +142,9 @@
      "text": "Bagong itsura ng birthday posts ng church 🎂 13 templates sa isang tap, o Creative mode. Photo, Bible verse at church logo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
     }
    },
-   "bg": "agapay-office"
+   "bg": "agapay-office",
+   "style": "fun",
+   "palette": "grape"
   },
   {
    "id": "r02",
@@ -155,13 +158,13 @@
      "t": "art",
      "img": "henyo-title.webp",
      "pill": "BAGONG LARO",
-     "head": "Pinoy Henyo, pero Bible edition!",
+     "head": "Pinoy Henyo, pero *Bible edition!*",
      "sub": "Para sa Christmas party ng church, youth at pamilya.",
      "dur": 3.6
     },
     {
      "t": "list",
-     "head": "Paano laruin",
+     "head": "Paano *laruin*",
      "items": [
       "Hula ang isang player sa nakatagong salita mula sa Biblia",
       "Partner: Oo, Hindi o Pwede lang ang sagot",
@@ -212,7 +215,9 @@
      "text": "Libreng Bible guessing game para sa church groups at pamilya: Oo, Hindi o Pwede lang ang sagot ng partner. Teams, timer at scores. https://laro.dunong.org/henyo/ #shorts #biblegames #christmasparty"
     }
    },
-   "story": "Quiz sticker: \"Anong salita ito? Oo / Hindi / Pwede\" + link sa Bible Henyo"
+   "story": "Quiz sticker: \"Anong salita ito? Oo / Hindi / Pwede\" + link sa Bible Henyo",
+   "style": "fun",
+   "palette": "sunset"
   },
   {
    "id": "i03",
@@ -262,7 +267,7 @@
     {
      "t": "hook",
      "pill": "BAGO SA PAGBATI",
-     "head": "Church admin, pare-pareho na ba ang itsura ng birthday posts niyo?",
+     "head": "Church admin, *pare-pareho* na ba ang birthday posts niyo?",
      "sub": "Bagong-bago ang Pagbati.",
      "dur": 3.2
     },
@@ -270,42 +275,50 @@
      "t": "art",
      "img": "pagbati-retro-70s.webp",
      "pill": "SIMPLE MODE",
-     "head": "13 itsura, isang tap lang",
+     "head": "*13 itsura,* isang tap lang",
      "sub": "Retro 70s, Magazine Cover, Y2K Glow, Gold Classic at iba pa.",
-     "dur": 3.6
+     "tilt": -4,
+     "dur": 3.4
     },
     {
      "t": "art",
      "img": "pagbati-magazine-cover.webp",
-     "head": "Pumili ng okasyon, i-type ang pangalan, lagyan ng photo.",
+     "head": "I-type ang pangalan, *tapos na*",
      "sub": "Kusang lalabas ang pagbati at Bible verse.",
-     "fs": 76,
-     "dur": 3.6
+     "tilt": 4,
+     "dur": 3.2
+    },
+    {
+     "t": "art",
+     "img": "pagbati-y2k-glow.webp",
+     "head": "Gusto mo ng *Y2K?* Meron.",
+     "tilt": -3,
+     "dur": 2.8
     },
     {
      "t": "screen",
      "img": "pagbati-creative.webp",
      "pill": "CREATIVE MODE",
-     "head": "Magdagdag ng text, photo, icons, shapes at effects",
-     "dur": 4.2,
+     "head": "Ikaw ang bahala: *text, icons, shapes, effects*",
      "scroll": [
       0,
       0.35
-     ]
+     ],
+     "dur": 4
     },
     {
      "t": "art",
      "img": "pagbati-gold-classic.webp",
-     "head": "Isang buwang birthday cards mula sa Members list",
-     "sub": "I-download bilang isang ZIP at i-schedule sa Facebook Page.",
-     "fs": 76,
-     "dur": 3.6
+     "head": "Birthday cards ng *buong buwan,* isang ZIP",
+     "sub": "Mula sa Members list. I-schedule sa FB Page.",
+     "tilt": 3,
+     "dur": 3.4
     },
     {
      "t": "end",
      "head": "Pagbati",
      "url": "agapay.dunong.org/pagbati",
-     "line": "Square, Story o TV · Libre · Walang sign-up",
+     "line": "Libre, walang sign-up, para sa Pilipino.",
      "dur": 3
     }
    ],
@@ -327,7 +340,9 @@
      "text": "Simple mode na may 13 itsura, Creative mode para sa sariling design, at isang buwang birthday cards sa isang ZIP. https://agapay.dunong.org/pagbati/ #shorts #churchmedia"
     }
    },
-   "bg": "agapay-office"
+   "bg": "agapay-office",
+   "style": "fun",
+   "palette": "pink"
   },
   {
    "id": "r04",
@@ -641,7 +656,7 @@
      "t": "art",
      "img": "sinoako-title.webp",
      "pill": "BAGONG LARO",
-     "head": "Sino Ako? Hulaan mula sa 5 clues.",
+     "head": "*Sino Ako?* Hulaan mula sa 5 clues.",
      "sub": "Mas maagang hula, mas malaking points.",
      "dur": 3.8
     },
@@ -660,7 +675,7 @@
      "t": "art",
      "img": "climb-title.webp",
      "pill": "BAGONG LARO",
-     "head": "Bible Climb: 15 hakbang pataas",
+     "head": "*Bible Climb:* 15 hakbang pataas",
      "sub": "Millionaire-style, may lifelines, safe steps at leaderboard.",
      "dur": 3.8
     },
@@ -700,7 +715,9 @@
      "title": "Bible Sino Ako? at Bible Climb: Bagong Libreng Bible Games",
      "text": "Clue-by-clue na hulaan at Millionaire-style Bible quiz, para sa church groups sa projector o solo sa phone. https://laro.dunong.org/ #shorts #biblegames"
     }
-   }
+   },
+   "style": "fun",
+   "palette": "grape"
   },
   {
    "id": "r07",
@@ -713,7 +730,7 @@
     {
      "t": "hook",
      "pill": "CHRISTMAS PARTY",
-     "head": "Bunutan sa bowl? Sa TV na ang raffle ngayong taon.",
+     "head": "Bunutan sa bowl? *Sa TV na* ang raffle ngayong taon.",
      "dur": 3
     },
     {
@@ -775,7 +792,9 @@
      "text": "Free raffle tool for church TV: 3 draws at once, wheel/slot/name flash. Walang sign-up. https://agapay.dunong.org/raffle/ #shorts #christmasparty"
     }
    },
-   "story": "Countdown sticker: \"Christmas party!\" + link sticker sa Raffle Draw"
+   "story": "Countdown sticker: \"Christmas party!\" + link sticker sa Raffle Draw",
+   "style": "fun",
+   "palette": "pink"
   },
   {
    "id": "b01",
@@ -864,7 +883,7 @@
    "title": "Bible Quiz Bee sa projector",
    "layout": {
     "pill": "PARA SA CHURCH PROGRAM",
-    "head": "Quiz Bee sa Christmas program? Handa na ang tanong.",
+    "head": "Quiz Bee sa Christmas program? *Handa na* ang tanong.",
     "sub": "Easy, Average at Difficult rounds, Sword Drill, timer, scoreboard at tie-breaker.",
     "img": "qb-q.webp",
     "url": "laro.dunong.org/quizbee"
@@ -878,7 +897,9 @@
      "cover": "",
      "text": "Quiz Bee sa projector, handa na ang tanong 📖 May Sword Drill, timer at scoreboard. Libre, link sa bio → Dunong Laro. #biblequiz #quizbee #youthministry #sundayschool #pinoychristian #dunong"
     }
-   }
+   },
+   "style": "fun",
+   "palette": "mint"
   },
   {
    "id": "g02",
@@ -1067,7 +1088,7 @@
     {
      "t": "hook",
      "pill": "PARA SA MGA BATA",
-     "head": "Bakasyon na! Gawin nating Bible adventure ang screen time.",
+     "head": "Bakasyon na! Gawin nating *Bible adventure* ang screen time.",
      "dur": 3.2
     },
     {
@@ -1129,7 +1150,9 @@
      "text": "Run with Moses, Joshua, David and Jesus from Egypt to Spiritual Zion. Leaderboard para sa Sunday School prizes. https://laro.dunong.org/shepherd-squad/ #shorts #biblegames"
     }
    },
-   "bg": "laro-kids"
+   "bg": "laro-kids",
+   "style": "fun",
+   "palette": "mint"
   },
   {
    "id": "r10",
