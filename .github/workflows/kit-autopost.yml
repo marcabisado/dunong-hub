@@ -1,0 +1,67 @@
+# Posts the Dunong posting Kit to the Dunong Facebook Page at each post's time (Facebook only).
+# See scripts/kit/autopost.py and kit/autopost.json. Needs the repository secret META_TOKEN.
+name: Kit auto-post to Facebook
+
+on:
+  schedule:
+    # every 10 minutes, 9:00 AM to 10:59 PM Manila (01:00–14:59 UTC)
+    - cron: "*/10 1-14 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test the Meta token (posts nothing) · dry-run = list what's due · post = post what's due"
+        type: choice
+        options: [check, dry-run, post]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kit-autopost
+  cancel-in-progress: false
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/kit/autopost.py
+            kit/autopost.json
+            kit/autopost-log.json
+            kit/weeks
+          sparse-checkout-cone-mode: false
+
+      - name: Media list (file checks only)
+        run: |
+          git fetch --depth 1 origin main
+          for f in $(git ls-tree -r --name-only HEAD kit/media | head -2000); do mkdir -p "$(dirname "$f")"; touch "$f"; done
+
+      - name: Post what's due
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'post' }}
+        run: |
+          case "$MODE" in
+            check) python3 scripts/kit/autopost.py --check ;;
+            dry-run) python3 scripts/kit/autopost.py --dry-run ;;
+            *) python3 scripts/kit/autopost.py ;;
+          esac
+
+      - name: Save the posting log
+        if: always()
+        run: |
+          if [ ! -f kit/autopost-log.json ] || git diff --quiet -- kit/autopost-log.json 2>/dev/null && git ls-files --error-unmatch kit/autopost-log.json >/dev/null 2>&1; then exit 0; fi
+          git config user.name "marcabisado"
+          git config user.email "marcabisado@users.noreply.github.com"
+          git add kit/autopost-log.json
+          git commit -m "Kit auto-post log $(TZ=Asia/Manila date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

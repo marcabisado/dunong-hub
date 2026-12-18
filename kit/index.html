@@ -87,8 +87,10 @@ async function load(){
   idx.forEach(w=>{const b=document.createElement("button");b.textContent=w.label;b.className=w.id===want?"on":"";b.onclick=()=>{history.replaceState(null,"","?w="+w.id);[...box.children].forEach(x=>x.className="");b.className="on";show(w.id)};box.appendChild(b)});
   show(want);
 }
+let APLOG={posts:{}};
 async function show(id){
   const spec=await (await fetch("weeks/"+id+".json",{cache:"no-store"})).json();
+  try{APLOG=await (await fetch("autopost-log.json",{cache:"no-store"})).json()}catch(e){}
   const base="media/"+spec.id+"/";
   const days={};spec.posts.forEach(p=>(days[p.date]=days[p.date]||[]).push(p));
   let h=spec.note?`<div class="note" style="margin-bottom:12px">${esc(spec.note)}</div>`:"";
@@ -107,6 +109,9 @@ async function show(id){
         h+=`<div class="ch ${k}"><div class="ch-h">${name}</div>`+fields.filter(f=>c[f]).map(f=>`<div class="field"><div class="flabel">${LBL[f]}<button class="btn copy" data-t="${esc(c[f])}">Copy</button></div><pre>${esc(c[f])}</pre></div>`).join("")+`</div>`}
       if(p.story)h+=`<div class="note"><b>Story (8:00 AM, FB + IG):</b> ${esc(p.story)}</div>`;
       if(p.voice)h+=`<div class="note voice"><b>🎙 ${esc(p.voice)}</b></div>`;
+      const ap=(APLOG.posts||{})[spec.id+"|"+p.id];
+      if(ap&&ap.id)h+=`<div class="note" style="background:#e7f3ff"><b>✓ Auto-posted to Facebook</b> ${esc((ap.at||"").slice(11,16))}. Post it yourself on Instagram, TikTok and YouTube.</div>`;
+      else if(ap&&ap.error)h+=`<div class="note" style="background:#fde8e8"><b>Facebook auto-post failed:</b> ${esc(ap.error.slice(0,140))}. Post it on Facebook yourself.</div>`;
       h+=`<label class="donebox"><input type="checkbox" data-k="${key}" ${store(key)?"checked":""}> Posted</label></div>`;
     }
     h+=`</details>`;
