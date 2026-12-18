@@ -709,6 +709,7 @@ def main():
     import time
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
+        if post.get("prebuilt"): continue   # made elsewhere (Claude Duet films, ready images): never re-rendered
         post["v"] = int(time.time())  # cache-buster for the Kit page
         se = season_for(post["date"])
         THEME["name"] = post.get("fonts") or ("fun" if post.get("style") == "fun" else spec.get("fonts", se["fonts"]))

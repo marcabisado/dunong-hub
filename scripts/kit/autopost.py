@@ -189,6 +189,7 @@ def due(cfg, log, now):
         cap = ((p.get("captions") or {}).get("fb") or {}).get("text")
         t = parse_time(p.get("time"))
         if not cap or t is None or t > mins or mins - t > grace or p.get("autopost") is False: continue
+        if p.get("prebuilt") and not files_exist(week, p): continue   # export not sent yet: the reminder asks for a manual post
         key = f"{week}|{p['id']}"; e = log["posts"].get(key, {})
         if e.get("id") or e.get("tries", 0) >= int(cfg["max_tries"]): continue
         out.append((t, week, p, key))
