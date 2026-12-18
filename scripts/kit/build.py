@@ -247,7 +247,8 @@ def slide_screen(s, p):
 def slide_art(s, p):  # full-bleed game/cover art with a headline
     im = background(p); d = ImageDraw.Draw(im); bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
     art = screen_img(s["img"]); aw, ah = art.size; fw = 1000; fh = int(fw * ah / aw)
-    fy = 360; im.paste(art.resize((fw, fh), Image.LANCZOS), (40, fy), rounded_mask(fw, fh, 30))
+    if fh > 820: fh = 820; fw = int(fh * aw / ah)
+    fy = 320; fx = (W - fw) // 2; im.paste(art.resize((fw, fh), Image.LANCZOS), (fx, fy), rounded_mask(fw, fh, 30))
     y = fy + fh + 70
     if s.get("pill"): y = pill(d, (70, y), s["pill"], p, 36) + 30
     f = fit_font(d, s["head"], "head", s.get("fs", 84), 940, 4)
@@ -257,7 +258,7 @@ def slide_art(s, p):  # full-bleed game/cover art with a headline
     base = np.asarray(im)
     def fr(t, dur):
         z = 1 + 0.03 * (t / dur)
-        M = cv2.getRotationMatrix2D((W / 2, fy + fh / 2), 0, z)
+        M = cv2.getRotationMatrix2D((fx + fw / 2, fy + fh / 2), 0, z)
         return cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return fr
 

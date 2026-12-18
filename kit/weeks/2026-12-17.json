@@ -123,28 +123,22 @@
    "date": "2026-12-18",
    "time": "9:00 AM",
    "strand": "agapay",
-   "title": "Pagbati: libreng greeting cards para sa members",
+   "title": "Bagong Pagbati: greeting card na may 13 itsura",
    "layout": {
-    "pill": "BAGO SA AGAPAY",
-    "head": "Greeting card para sa bawat member, in minutes",
-    "sub": "Birthday, anniversary, graduation, new baby, sympathy at iba pa. May photo, Bible verse at logo ng church.",
-    "img": "pagbati2.webp",
-    "crop": [
-     0,
-     0,
-     1,
-     0.36
-    ],
+    "pill": "BAGO SA PAGBATI",
+    "head": "Church admin, may bagong itsura ang birthday posts niyo",
+    "sub": "13 itsura sa isang tap, o i-design mo sa Creative mode. May photo, Bible verse at logo ng church.",
+    "img": "pagbati-y2k-glow.webp",
     "url": "agapay.dunong.org/pagbati"
    },
    "captions": {
     "fb": {
-     "title": "Pagbati: libreng greeting card maker para sa church",
-     "text": "Pastor, admin o social media volunteer ng church: may libreng Greeting Card Maker na! 🎂💍🎓\n\nBirthday, anniversary, board exam, graduation, new baby, welcome, get well, sympathy at thank-you cards, may photo, Bible verse at logo ng church. Square para sa Facebook, Story, o 16:9 para sa church TV. Puwede pang gumawa ng isang buwang cards mula sa Members list at i-download bilang ZIP.\n\nLibre at walang sign-up: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
+     "title": "Bagong Pagbati: libreng greeting cards na may 13 itsura",
+     "text": "Church admin, pastor o social media volunteer: bagong-bago ang Pagbati! 🎂💍🎓\n\nPumili sa 13 itsura (Retro 70s, Magazine Cover, Y2K Glow, Gold Classic at iba pa) o gumawa ng sarili sa Creative mode. Birthday, anniversary, board exam, graduation, welcome at sympathy cards, may photo, Bible verse at logo ng church. Square, Story o TV size.\n\nLibre, walang sign-up, para sa Pilipino: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
     },
     "ig": {
      "cover": "",
-     "text": "Birthday card ng bawat member, isang click lang 🎂 Photo, Bible verse at church logo. Square, Story o TV size. Libre, link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
+     "text": "Bagong itsura ng birthday posts ng church 🎂 13 templates sa isang tap, o Creative mode. Photo, Bible verse at church logo. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #pinoychristian #churchph #birthdaygreetings #dunong"
     }
    },
    "bg": "agapay-office"
@@ -257,76 +251,74 @@
    "date": "2026-12-18",
    "time": "6:00 PM",
    "strand": "agapay",
-   "title": "Pagbati: isang buwang birthday cards sa isang ZIP",
+   "title": "Bagong Pagbati: 13 itsura ng greeting card, Simple at Creative mode",
    "slides": [
     {
      "t": "hook",
-     "pill": "PARA SA CHURCH ADMIN",
-     "head": "Sino ang gumagawa ng birthday greetings sa church niyo?",
-     "sub": "Ito na ang shortcut.",
-     "dur": 3
+     "pill": "BAGO SA PAGBATI",
+     "head": "Church admin, pare-pareho na ba ang itsura ng birthday posts niyo?",
+     "sub": "Bagong-bago ang Pagbati.",
+     "dur": 3.2
+    },
+    {
+     "t": "art",
+     "img": "pagbati-retro-70s.webp",
+     "pill": "SIMPLE MODE",
+     "head": "13 itsura, isang tap lang",
+     "sub": "Retro 70s, Magazine Cover, Y2K Glow, Gold Classic at iba pa.",
+     "dur": 3.6
+    },
+    {
+     "t": "art",
+     "img": "pagbati-magazine-cover.webp",
+     "head": "Pumili ng okasyon, i-type ang pangalan, lagyan ng photo.",
+     "sub": "Kusang lalabas ang pagbati at Bible verse.",
+     "fs": 76,
+     "dur": 3.6
     },
     {
      "t": "screen",
-     "img": "pagbati.webp",
-     "head": "Pagbati: libreng Greeting Card Maker",
+     "img": "pagbati-creative.webp",
+     "pill": "CREATIVE MODE",
+     "head": "Magdagdag ng text, photo, icons, shapes at effects",
+     "dur": 4.2,
      "scroll": [
       0,
-      0.3
-     ],
-     "dur": 4.2
+      0.35
+     ]
     },
     {
-     "t": "screen",
-     "img": "pagbati2.webp",
-     "head": "Pumili ng okasyon: birthday, kasal, graduation, new baby at iba pa",
-     "scroll": [
-      0.15,
-      0.75
-     ],
-     "dur": 4.5
-    },
-    {
-     "t": "screen",
-     "img": "pagbati-d.webp",
-     "head": "Square para sa FB, Story, o 16:9 para sa church TV",
-     "focus": [
-      0.27,
-      0.55
-     ],
-     "zoom": 1.6,
-     "dur": 4
-    },
-    {
-     "t": "hook",
-     "head": "Isang buwang cards mula sa Members list.",
-     "sub": "I-download bilang ZIP at i-schedule sa Facebook Page.",
-     "fs": 96,
-     "dur": 3.4
+     "t": "art",
+     "img": "pagbati-gold-classic.webp",
+     "head": "Isang buwang birthday cards mula sa Members list",
+     "sub": "I-download bilang isang ZIP at i-schedule sa Facebook Page.",
+     "fs": 76,
+     "dur": 3.6
     },
     {
      "t": "end",
      "head": "Pagbati",
      "url": "agapay.dunong.org/pagbati",
+     "line": "Square, Story o TV · Libre · Walang sign-up",
      "dur": 3
     }
    ],
    "captions": {
     "fb": {
-     "title": "Isang buwang birthday cards para sa church members, isang ZIP lang",
-     "text": "Church admin, ito na ang shortcut sa birthday greetings! 🎂\n\nSa Pagbati, i-paste o i-import ang Members list, tapos gawin ang lahat ng birthday at anniversary cards ng buwan. May photo, Bible verse at logo ng church. I-download bilang ZIP at i-schedule sa Facebook Page.\n\nMay birthday, anniversary, board exam, graduation, new baby, welcome, get well, sympathy at thank-you cards. Libre, walang sign-up: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
+     "title": "Bagong Pagbati: 13 itsura ng greeting card para sa church",
+     "text": "Church admin, bagong-bago ang Pagbati! 🎉\n\n🎨 Simple mode: 13 itsura sa isang tap (Retro 70s, Magazine Cover, Y2K Glow, Gold Classic, Polaroid Pop at iba pa)\n✨ Creative mode: magdagdag ng sariling text, photo, icons, shapes, background at effects\n📝 Kusang lalabas ang pagbati (heartfelt, fun o short) at Bible verse (Ang Biblia 1905 o KJV)\n📅 Isang buwang birthday cards mula sa Members list, isang ZIP lang\n📐 Square para sa FB, Story, o TV para sa church screen\n\nNasa device mo lang ang photos. Libre, walang sign-up, para sa Pilipino: https://agapay.dunong.org/pagbati/ #ChurchAdmin #ChurchMedia #DunongAgapay"
     },
     "ig": {
-     "cover": "BIRTHDAY CARDS NG BUONG BUWAN",
-     "text": "Isang buwang birthday cards ng church members, isang ZIP lang 🎂 Photo, Bible verse at logo. Libre at walang sign-up. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #churchph #pinoychristian #canvaalternative #dunong"
+     "cover": "BAGONG PAGBATI",
+     "text": "Bagong-bago ang Pagbati! 🎉 13 itsura sa isang tap, o i-design mo sa Creative mode. Isang buwang birthday cards sa isang ZIP. Libre, walang sign-up, para sa Pilipino. Link sa bio → Dunong Agapay. #churchmedia #churchadmin #birthdaygreetings #pinoychristian #churchph #canvaalternative #dunong"
     },
     "tt": {
-     "title": "Church admin hack: buong buwang birthday cards",
-     "text": "Isang ZIP lang ang birthday cards ng buong buwan 🎂 Libre, link sa bio #churchtok #churchmedia #pinoychristian #churchadmin"
+     "title": "Birthday card ng church, 13 itsura 🎉",
+     "text": "Simple o Creative mode, libre! Link sa bio. Libre, walang sign-up, para sa Pilipino. #churchtok #churchmedia #pinoychristian #churchadmin"
     },
     "yt": {
-     "title": "Libreng Greeting Card Maker para sa Church (Pagbati)",
-     "text": "Birthday, anniversary, graduation at iba pang cards para sa church members, may photo, Bible verse at logo. Isang buwang cards sa isang ZIP. https://agapay.dunong.org/pagbati/ #shorts #churchmedia"
+     "title": "Bagong Pagbati: Libreng Greeting Card Maker para sa Church (13 Itsura)",
+     "text": "Simple mode na may 13 itsura, Creative mode para sa sariling design, at isang buwang birthday cards sa isang ZIP. https://agapay.dunong.org/pagbati/ #shorts #churchmedia"
     }
    },
    "bg": "agapay-office"
