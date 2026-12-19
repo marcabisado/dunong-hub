@@ -25,6 +25,8 @@ KIT = ROOT / "kit"
 
 def norm(name):
     stem, ext = os.path.splitext(name.lower())
+    while os.path.splitext(stem)[1] in (".mp4", ".mov", ".png", ".jpg", ".jpeg", ".webm"):
+        stem = os.path.splitext(stem)[0]          # "name.mp4.mp4"
     stem = re.sub(r"\s*\(\d+\)$", "", stem)          # "name (1)"
     stem = re.sub(r"[\s\-]+", "_", stem)
     return stem, ext
