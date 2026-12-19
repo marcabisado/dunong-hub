@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Add exported Claude Duet files to the Kit.
+
+Usage: python3 scripts/kit/ingest_exports.py <folder with downloaded files>
+
+Each file is matched to a prebuilt post by its export name ("save" in the
+week spec or kit/booked.json). Small differences are forgiven: case, a
+" (1)" copy suffix, spaces/dashes, and a different image extension.
+Videos become kit/media/<week>/<id>.mp4, images <id>.jpg, each with a
+<id>-poster.jpg, and the post gets a new "v" so the Kit and auto-post
+pick it up. Prints one line per file: ADDED, SKIPPED or UNKNOWN.
+"""
+import json, os, re, subprocess, sys, time
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+KIT = ROOT / "kit"
+
+
+def norm(name):
+    stem, ext = os.path.splitext(name.lower())
+    stem = re.sub(r"\s*\(\d+\)$", "", stem)          # "name (1)"
+    stem = re.sub(r"[\s\-]+", "_", stem)
+    return stem, ext
+
+
+def specs():
+    out = []
+    for w in json.load(open(KIT / "weeks/index.json")):
+        f = KIT / "weeks" / f"{w['id']}.json"
+        if f.exists():
+            out.append((f, KIT / "media" / w["id"]))
+    out.append((KIT / "booked.json", KIT / "media/booked"))
+    return out
+
+
+def poster_from_video(src, dst):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(src),
+                    "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(dst)], check=True)
+
+
+def main(folder):
+    files = [p for p in Path(folder).iterdir() if p.is_file()]
+    loaded = {f: json.load(open(f)) for f, _ in specs()}
+    media = dict(specs())
+    index = {}
+    for f, d in loaded.items():
+        for p in d.get("posts", []):
+            if p.get("prebuilt") and p.get("save"):
+                index[norm(p["save"])[0]] = (f, p)
+    changed = set()
+    for src in sorted(files):
+        stem, ext = norm(src.name)
+        hit = index.get(stem)
+        if not hit:
+            print(f"UNKNOWN {src.name}")
+            continue
+        f, p = hit
+        out_dir = media[f]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if p["kind"] == "reel":
+            if ext not in (".mp4", ".mov", ".webm", ".m4v"):
+                print(f"SKIPPED {src.name}: {p['id']} needs a video"); continue
+            dst = out_dir / f"{p['id']}.mp4"
+            if ext == ".mp4":
+                dst.write_bytes(src.read_bytes())
+            else:
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264",
+                                "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                                "-movflags", "+faststart", str(dst)], check=True)
+            poster_from_video(dst, out_dir / f"{p['id']}-poster.jpg")
+        else:
+            try:
+                im = Image.open(src).convert("RGB")
+            except Exception:
+                print(f"SKIPPED {src.name}: {p['id']} needs an image"); continue
+            dst = out_dir / f"{p['id']}.jpg"
+            im.save(dst, quality=92)
+            th = im.copy(); th.thumbnail((540, 960)); th.save(out_dir / f"{p['id']}-poster.jpg", quality=85)
+        p["v"] = int(time.time())
+        changed.add(f)
+        print(f"ADDED {src.name} -> {dst.relative_to(ROOT)} ({p['date']} {p['time']})")
+    for f in changed:
+        json.dump(loaded[f], open(f, "w"), ensure_ascii=False, indent=1)
+        open(f, "a").write("\n")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
