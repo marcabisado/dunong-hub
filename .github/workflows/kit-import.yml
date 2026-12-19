@@ -1,0 +1,77 @@
+# Downloads exported Duet/Motion files from the shared "Dunong Exports" Drive folder
+# (anyone with the link can view) and adds them to the Kit. Any size.
+# The pickup task writes kit/import-queue.json: {"files": [{"id": "<Drive file id>", "name": "<file name>"}]}
+# and pushes it; this workflow runs on that push, imports, and empties the queue.
+name: Kit import exports
+
+on:
+  push:
+    branches: [main]
+    paths: [kit/import-queue.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kit-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+
+      - name: Download from Drive
+        run: |
+          mkdir -p /tmp/exports_in
+          python3 - <<'EOF'
+          import json, subprocess, sys, os
+          q = json.load(open("kit/import-queue.json")).get("files", [])
+          bad = 0
+          for f in q:
+              name = os.path.basename(f["name"]).replace("/", "_")
+              out = os.path.join("/tmp/exports_in", name)
+              url = f"https://drive.usercontent.google.com/download?id={f['id']}&export=download&confirm=t"
+              subprocess.run(["curl", "-sSL", "--fail", "-o", out, url], check=False)
+              head = open(out, "rb").read(512) if os.path.exists(out) else b""
+              if not head or b"<html" in head.lower() or b"<!doctype" in head.lower():
+                  print(f"FAILED {name}: Drive did not send the file (is the folder shared 'anyone with the link'?)")
+                  if os.path.exists(out): os.remove(out)
+                  bad += 1
+              else:
+                  print(f"DOWNLOADED {name} ({os.path.getsize(out)} bytes)")
+          EOF
+          ls -la /tmp/exports_in
+
+      - name: Add to the Kit
+        run: |
+          python3 scripts/kit/ingest_exports.py /tmp/exports_in | tee /tmp/import.log
+          echo '{"files": []}' > kit/import-queue.json
+          python3 - <<'EOF'
+          import json, datetime
+          log = open("/tmp/import.log").read().splitlines()
+          try: hist = json.load(open("kit/import-log.json"))
+          except Exception: hist = []
+          hist.insert(0, {"at": datetime.datetime.utcnow().isoformat() + "Z", "lines": log})
+          json.dump(hist[:50], open("kit/import-log.json", "w"), indent=1)
+          EOF
+
+      - name: Commit
+        run: |
+          git config user.name "marcabisado"
+          git config user.email "marcabisado@users.noreply.github.com"
+          git add -A kit
+          git diff --cached --quiet && exit 0
+          git commit -qm "Kit: import exports from Drive"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done
+          exit 1
