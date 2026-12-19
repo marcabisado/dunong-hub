@@ -727,7 +727,7 @@ def main():
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
         post.setdefault("platforms", platforms_for(post))
-        if post.get("prebuilt"): continue   # made elsewhere (Claude Duet films, ready images): never re-rendered
+        if post.get("prebuilt") or post.get("film_in"): continue   # film_in: an exported Motion film replaced the automatic reel; made elsewhere (Claude Duet films, ready images): never re-rendered
         post["v"] = int(time.time())  # cache-buster for the Kit page
         se = season_for(post["date"])
         THEME["name"] = post.get("fonts") or ("fun" if post.get("style") == "fun" else spec.get("fonts", se["fonts"]))

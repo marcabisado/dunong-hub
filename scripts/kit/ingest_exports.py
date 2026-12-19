@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Add exported Claude Duet files to the Kit.
+"""Add exported Claude Duet / Motion files to the Kit.
+
+Two kinds of posts take exports: prebuilt posts (Duet films; nothing posts
+until the export arrives) and Kit posts with a "film" (a Motion upgrade of an
+automatic reel; the automatic reel posts if the export is late).
 
 Usage: python3 scripts/kit/ingest_exports.py <folder with downloaded files>
 
@@ -48,7 +52,7 @@ def main(folder):
     index = {}
     for f, d in loaded.items():
         for p in d.get("posts", []):
-            if p.get("prebuilt") and p.get("save"):
+            if p.get("save") and (p.get("prebuilt") or p.get("film")):
                 index[norm(p["save"])[0]] = (f, p)
     changed = set()
     for src in sorted(files):
@@ -58,7 +62,8 @@ def main(folder):
             print(f"UNKNOWN {src.name}")
             continue
         f, p = hit
-        if p.get("v") and "--replace" not in sys.argv:
+        done = p.get("film_in") if not p.get("prebuilt") else p.get("v")
+        if done and "--replace" not in sys.argv:
             print(f"ALREADY {src.name}: {p['id']} is already in the Kit (use --replace to swap it)")
             continue
         out_dir = media[f]
@@ -83,6 +88,8 @@ def main(folder):
             im.save(dst, quality=92)
             th = im.copy(); th.thumbnail((540, 960)); th.save(out_dir / f"{p['id']}-poster.jpg", quality=85)
         p["v"] = int(time.time())
+        if not p.get("prebuilt"):
+            p["film_in"] = True   # keeps build.py from overwriting it
         changed.add(f)
         print(f"ADDED {src.name} -> {dst.relative_to(ROOT)} ({p['date']} {p['time']})")
     for f in changed:

@@ -33,7 +33,7 @@ code{background:#f1efe9;border-radius:6px;padding:3px 7px;font-size:14px;word-br
 </style>
 </head>
 <body>
-<header><h1>Exports to do</h1><div>Every Claude Duet video and image still to export, in posting order. <a href="./">Back to the Kit</a></div></header>
+<header><h1>Exports to do</h1><div>Every Claude Duet and Masterplan animation still to export, in posting order. <a href="./">Back to the Kit</a></div></header>
 <main>
 <div class="steps"><b>For each one:</b>
 <ol>
@@ -53,13 +53,14 @@ const day=d=>new Date(d+"T00:00:00+08:00").toLocaleDateString("en-PH",{weekday:"
   const items=[];
   try{
     const idx=await (await fetch("weeks/index.json",{cache:"no-store"})).json();
-    for(const w of idx){try{const s=await (await fetch("weeks/"+w.id+".json",{cache:"no-store"})).json();for(const p of s.posts||[])if(p.prebuilt)items.push({...p,week:w.id})}catch(e){}}
+    for(const w of idx){try{const s=await (await fetch("weeks/"+w.id+".json",{cache:"no-store"})).json();for(const p of s.posts||[])if(p.prebuilt||(p.film&&p.save))items.push({...p,week:w.id})}catch(e){}}
   }catch(e){}
   try{const b=await (await fetch("booked.json",{cache:"no-store"})).json();for(const p of b.posts||[])if(!items.some(x=>x.id===p.id))items.push({...p,week:"booked"})}catch(e){}
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Manila"});
-  const todo=items.filter(p=>!p.v&&p.date>=today).sort((a,b)=>(a.date+mins(a.time)/1e4)>(b.date+mins(b.time)/1e4)?1:-1);
-  const done=items.filter(p=>p.v&&p.date>=today);
-  const card=(p,isDone)=>`<div class="item${isDone?" done":""}"><div class="row"><span class="when">${esc(day(p.date))} · ${esc(p.time)}</span> <span class="tag${isDone?"":" wait"}">${isDone?"In the Kit":"To export"}</span> <span class="tag">${p.kind==="reel"?"Video":"Image"}</span></div>
+  const isIn=p=>p.prebuilt?!!p.v:!!p.film_in;
+  const todo=items.filter(p=>!isIn(p)&&p.date>=today).sort((a,b)=>(a.date+mins(a.time)/1e4)>(b.date+mins(b.time)/1e4)?1:-1);
+  const done=items.filter(p=>isIn(p)&&p.date>=today);
+  const card=(p,isDone)=>`<div class="item${isDone?" done":""}"><div class="row"><span class="when">${esc(day(p.date))} · ${esc(p.time)}</span> <span class="tag${isDone?"":" wait"}">${isDone?"In the Kit":"To export"}</span> <span class="tag">${p.kind==="reel"?"Video":"Image"}</span>${!p.prebuilt&&!isDone?` <span class="tag" style="background:#eef2ff;color:#3538cd">Upgrade: the automatic reel posts if this is late</span>`:""}</div>
     <div class="title">${esc(p.title)}</div>
     ${p.voice&&!isDone?`<div class="voice"><b>Needs your voice:</b> ${esc(p.voice)}</div>`:""}
     ${isDone?"":`<div class="row"><a class="btn open" href="${esc(p.film||"#")}" target="_blank">Open</a><button class="btn copy" data-n="${esc(p.save)}">Copy name</button><code>${esc(p.save)}</code></div>`}</div>`;
