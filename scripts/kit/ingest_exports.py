@@ -8,7 +8,8 @@ week spec or kit/booked.json). Small differences are forgiven: case, a
 " (1)" copy suffix, spaces/dashes, and a different image extension.
 Videos become kit/media/<week>/<id>.mp4, images <id>.jpg, each with a
 <id>-poster.jpg, and the post gets a new "v" so the Kit and auto-post
-pick it up. Prints one line per file: ADDED, SKIPPED or UNKNOWN.
+pick it up. Prints one line per file: ADDED, ALREADY, SKIPPED or UNKNOWN.
+A post that already has its file is left alone unless --replace is given.
 """
 import json, os, re, subprocess, sys, time
 from pathlib import Path
@@ -57,6 +58,9 @@ def main(folder):
             print(f"UNKNOWN {src.name}")
             continue
         f, p = hit
+        if p.get("v") and "--replace" not in sys.argv:
+            print(f"ALREADY {src.name}: {p['id']} is already in the Kit (use --replace to swap it)")
+            continue
         out_dir = media[f]
         out_dir.mkdir(parents=True, exist_ok=True)
         if p["kind"] == "reel":
