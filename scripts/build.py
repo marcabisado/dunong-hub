@@ -21,9 +21,8 @@ STRANDS = [
          host="basa.dunong.org",
          tag="Bible-based reading practice para sa mga bata.",
          desc="Para bumilis at gumaling sa pagbasa ang mga bata gamit ang mga kuwento at verses mula sa Biblia, sa kontekstong Pilipino, at para matutong magbasa ng nota. Para sa tutors, teachers at magulang.",
-         apps=[("Bihasa", "Bumilis at gumaling sa pagbasa gamit ang mga kuwento mula sa Biblia. 48 lessons para sa Grades 1–6, gumagana kahit walang internet.", "https://basa.dunong.org/", "Buksan"),
-               # Kapag naka-publish na ang basa.dunong.org/nota/, ilagay ang URL at "Buksan ang gabay" dito.
-               ("Paano Magbasa ng Nota", "Gabay sa piano at pag-awit mula sa hymn sheet, para sa first-timers.", None, "Malapit na")],
+         apps=[("Bihasa", "Bumilis at gumaling sa pagbasa gamit ang mga kuwento mula sa Biblia. 48 lessons para sa Grades 1–6, gumagana kahit walang internet.", "https://basa.dunong.org/bihasa/", "Buksan ang Bihasa"),
+               ("Paano Magbasa ng Nota", "8-week course para sa first-timers: magbasa ng nota, tumugtog ng piano at umawit mula sa hymn sheet.", "https://basa.dunong.org/nota/", "Buksan ang gabay")],
          items=[],
          go="Simulan ang pagbasa"),
     dict(key="agapay", name="Dunong Agapay", emo='<img class="si" src="/assets/strands/agapay-128.png" alt="" width="128" height="128">', c="#e3c786", url="https://agapay.dunong.org/",
