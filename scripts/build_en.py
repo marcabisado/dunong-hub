@@ -10,9 +10,10 @@ STRANDS_EN = {
                    items=["This week's top 10 good news", "Guide to benefits, aid and free services", "Calendar of holidays and long weekends"],
                    go="Read the good news"),
     "basa": dict(tag="Bible-based reading practice for kids.",
-                 desc="Helps children read faster and better using stories and verses from the Bible, set in a Filipino context. For tutors, teachers and parents.",
-                 items=["48 weekly lessons for Grades 1–2, 3–4 and 5–6", "Each child's progress, with records for a whole church or school",
-                        "Installs on a phone and works without internet"],
+                 desc="Helps children read faster and better using stories and verses from the Bible, set in a Filipino context, and learn to read music notes. For tutors, teachers and parents.",
+                 apps=[("Bihasa", "Read faster and better with stories from the Bible. 48 lessons for Grades 1–6, works without internet.", "https://basa.dunong.org/", "Open"),
+                       ("Paano Magbasa ng Nota", "How to read notes: a guide to piano and singing from a hymn sheet, for first-timers.", None, "Coming soon")],
+                 items=[],
                  go="Start reading"),
     "agapay": dict(tag="Free tools for churches, schools and other organizations.",
                    desc="From songs and sermons to the church TV, certificates and the worship team schedule. No sign-up, no account, no password to remember.",
@@ -61,7 +62,7 @@ STRANDS_EN = {
 def en_strand(s):
     e = STRANDS_EN[s["key"]]
     items = [t if isinstance(t, tuple) else (t, u) for t, (_, u) in zip(e["items"], s["items"])]
-    return dict(s, tag=e["tag"], desc=e["desc"], go=e["go"], url=e.get("url", s["url"]), items=items)
+    return dict(s, tag=e["tag"], desc=e["desc"], go=e["go"], url=e.get("url", s["url"]), items=items, apps=e.get("apps", s.get("apps", [])))
 
 
 SE = [en_strand(s) for s in STRANDS]
@@ -99,14 +100,7 @@ SITE_EN = dict(SITE, url=BASE + "/en/", inLanguage="en")
 
 
 def en_strand_card(s):
-    lis = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' if u else f'<li>{esc(t)}</li>' for t, u in s["items"])
-    return f'''<section class="strand" style="--c:{s["c"]}{(";--fg:"+s["fg"]) if s.get("fg") else ""}" aria-labelledby="h-{s["key"]}">
-<div class="emo" aria-hidden="true">{s["emo"]}</div>
-<h2 id="h-{s["key"]}">{s["name"]}</h2><p class="url">{s["host"]}</p>
-<p>{esc(s["tag"])} {esc(s["desc"])}</p>
-<ul>{lis}</ul>
-<a class="go" href="{s["url"]}">{esc(s["go"])} ›</a>
-</section>'''
+    return strand_card(s)
 
 
 def en_guide_cards():

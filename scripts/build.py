@@ -20,10 +20,11 @@ STRANDS = [
     dict(key="basa", name="Dunong Basa", emo='<img class="si" src="/assets/strands/basa-128.png" alt="" width="128" height="128">', c="#63cccb", url="https://basa.dunong.org/",
          host="basa.dunong.org",
          tag="Bible-based reading practice para sa mga bata.",
-         desc="Para bumilis at gumaling sa pagbasa ang mga bata gamit ang mga kuwento at verses mula sa Biblia, sa kontekstong Pilipino. Para sa tutors, teachers at magulang.",
-         items=[("48 weekly lessons para sa Grades 1–2, 3–4 at 5–6", None),
-                ("Progress ng bawat bata, may records para sa buong church o school", None),
-                ("Puwedeng i-install sa phone, gumagana kahit walang internet", None)],
+         desc="Para bumilis at gumaling sa pagbasa ang mga bata gamit ang mga kuwento at verses mula sa Biblia, sa kontekstong Pilipino, at para matutong magbasa ng nota. Para sa tutors, teachers at magulang.",
+         apps=[("Bihasa", "Bumilis at gumaling sa pagbasa gamit ang mga kuwento mula sa Biblia. 48 lessons para sa Grades 1–6, gumagana kahit walang internet.", "https://basa.dunong.org/", "Buksan"),
+               # Kapag naka-publish na ang basa.dunong.org/nota/, ilagay ang URL at "Buksan ang gabay" dito.
+               ("Paano Magbasa ng Nota", "Gabay sa piano at pag-awit mula sa hymn sheet, para sa first-timers.", None, "Malapit na")],
+         items=[],
          go="Simulan ang pagbasa"),
     dict(key="agapay", name="Dunong Agapay", emo='<img class="si" src="/assets/strands/agapay-128.png" alt="" width="128" height="128">', c="#e3c786", url="https://agapay.dunong.org/",
          host="agapay.dunong.org",
@@ -213,11 +214,14 @@ SITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Dunong", 
 # ---------------- Home ----------------
 def strand_card(s):
     lis = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' if u else f'<li>{esc(t)}</li>' for t, u in s["items"])
+    apps = "".join((f'<a class="app" href="{u}"><b>{esc(n)}</b><span>{esc(d)}</span><em>{esc(g)} ›</em></a>' if u
+                    else f'<div class="app"><b>{esc(n)}</b><span>{esc(d)}</span><em class="soon">{esc(g)}</em></div>')
+                   for n, d, u, g in s.get("apps", []))
     return f'''<section class="strand" style="--c:{s["c"]}{(";--fg:"+s["fg"]) if s.get("fg") else ""}" aria-labelledby="h-{s["key"]}">
 <div class="emo" aria-hidden="true">{s["emo"]}</div>
 <h2 id="h-{s["key"]}">{s["name"]}</h2><p class="url">{s["host"]}</p>
 <p>{esc(s["tag"])} {esc(s["desc"])}</p>
-<ul>{lis}</ul>
+{f'<div class="apps">{apps}</div>' if apps else ''}{f'<ul>{lis}</ul>' if lis else ''}
 <a class="go" href="{s["url"]}">{esc(s["go"])} ›</a>
 </section>'''
 

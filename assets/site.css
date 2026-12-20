@@ -33,6 +33,13 @@ main.lift{margin-top:-44px}
 .strand p{margin:0 0 12px;color:var(--soft);font-size:16px}
 .strand ul{margin:0 0 16px;padding-left:18px;font-size:15.5px}
 .strand li{margin:3px 0}
+.strand .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 16px}
+.strand .app{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none}
+.strand .app b{font-size:17px;line-height:1.2}
+.strand .app span{font-size:14.5px;color:var(--soft)}
+.strand .app em{margin-top:auto;padding-top:4px;font-style:normal;font-weight:700;font-size:14px}
+.strand .app em.soon{align-self:flex-start;font-size:12.5px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.strand a.app:hover,.strand a.app:focus-visible{background:color-mix(in srgb,var(--c) 12%,transparent)}
 .strand ul a{color:inherit}
 .strand .go{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--c);color:var(--fg,#10201e);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:12px}
 .strand .go:hover{filter:brightness(1.06)}
