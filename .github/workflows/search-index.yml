@@ -1,0 +1,44 @@
+# Rebuilds the Dunong search index (hanap/index.json) from every Dunong site's sitemap,
+# so new tools and guides show up in dunong.org/hanap/ without anyone doing anything.
+# Runs every day at about 3:15 AM Manila time, and can be run by hand from the Actions tab.
+name: Search index
+
+on:
+  schedule:
+    - cron: "13 19 * * *"   # 19:13 UTC = 3:13 AM Manila
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build the index from the live sites
+        run: python3 scripts/search_index.py
+
+      - name: Save it if anything changed
+        run: |
+          if git diff --quiet -- hanap/index.json; then
+            echo "Search index unchanged."
+            exit 0
+          fi
+          git config user.name "dunong-bot"
+          git config user.email "dunong.org@gmail.com"
+          git add hanap/index.json
+          git commit -m "Search index: daily refresh"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -95,3 +95,6 @@ footer .brand img{width:30px;height:30px;border-radius:8px}
 /* strand icons (the Dunong icon family) in place of emoji */
 .si{width:1.25em;height:1.25em;border-radius:22%;vertical-align:-.28em;margin-right:.15em}
 .emo{background:none}.emo .si{width:56px;height:56px;border-radius:14px;margin:0;vertical-align:0}
+
+/* search box on the home page */
+.hero-q{display:flex;gap:8px;margin-top:22px;max-width:34em}.hero-q input{flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border-radius:12px;border:0;background:#fff;color:#10302e}.hero-q input:focus{outline:3px solid var(--tq)}.hero-q button{font:inherit;font-weight:700;font-size:16px;padding:0 18px;border-radius:12px;border:0;background:var(--tq);color:#10264b;cursor:pointer}

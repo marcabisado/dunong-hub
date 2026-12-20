@@ -119,6 +119,7 @@ home_en = head("Dunong: Free Tools, Bible Games and Good News for Filipinos",
 <h1>Wisdom and light for every Filipino</h1>
 <p>Free good news, reading practice, church tools, gas prices, Bible games, guides against scams and tools for business and money, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
 <p class="verse">“Those who are wise will shine.”<cite>Inspired by Daniel 12:3</cite></p>
+<form class="hero-q" action="/hanap/" method="get" role="search"><input type="hidden" name="l" value="en"><input name="q" type="search" placeholder="Find a tool or guide: certificate, raffle, scam…" aria-label="Search Dunong" enterkeyhint="search"><button type="submit">Search</button></form>
 </div></div></section>
 <main class="lift"><div class="wrap">
 <div class="grid two" id="sites">

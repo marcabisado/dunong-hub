@@ -153,8 +153,8 @@ def head(title, desc, path, ld=None, og_type="website", lang="fil", alt=None):
     else:
         alts = remember = switch = ""
     home_p = "/en/" if en else "/"
-    nav = (f'<a href="/en/#sites">Sites</a><a href="/en/guides/">Guides</a><a href="/en/about/">About</a>' if en else
-           '<a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a>')
+    nav = (f'<a href="/hanap/?l=en"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</a><a href="/en/#sites">Sites</a><a href="/en/guides/">Guides</a><a href="/en/about/">About</a>' if en else
+           '<a href="/hanap/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Hanap</a><a href="/#sites">Sites</a><a href="/gabay/">Guides</a><a href="/tungkol/">Tungkol</a>')
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -172,7 +172,7 @@ def head(title, desc, path, ld=None, og_type="website", lang="fil", alt=None):
 <meta name="twitter:card" content="summary_large_image">
 {lds}
 {FONT}
-<link rel="stylesheet" href="/assets/site.css?v=as">
+<link rel="stylesheet" href="/assets/site.css?v=hq">
 {remember}
 </head>
 <body>
@@ -237,6 +237,7 @@ home = head("Dunong: Libreng Tools, Bible Games at Good News para sa Pilipino",
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
 <p>Libreng good news, reading practice, church tools, presyo ng gas, Bible games, gabay laban sa scam at tools para sa negosyo at pera, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
 <p class="verse">“Ang marunong ay magliliwanag.”<cite>Hango sa Daniel 12:3</cite></p>
+<form class="hero-q" action="/hanap/" method="get" role="search"><input name="q" type="search" placeholder="Hanapin ang tool o gabay: certificate, raffle, scam…" aria-label="Hanapin sa Dunong" enterkeyhint="search"><button type="submit">Hanapin</button></form>
 </div></div></section>
 <main class="lift"><div class="wrap">
 <div class="grid two" id="sites">
@@ -616,6 +617,9 @@ with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
 
 # English pages (/en/) live in build_en.py and share this script's helpers and data.
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_en.py"), encoding="utf-8").read())
+
+# Search page (/hanap/) for every Dunong site; its index is hanap/index.json (scripts/search_index.py)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hanap.py"), encoding="utf-8").read())
 
 # Feedback page (/feedback/, /en/feedback/) linked from every Dunong site
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "feedback.py"), encoding="utf-8").read())
