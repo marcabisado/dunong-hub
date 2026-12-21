@@ -7,7 +7,8 @@ UPDATED_EN = "December 5, 2026"
 STRANDS_EN = {
     "balita": dict(tag="Good news for every Filipino, every day.",
                    desc="Good news from official government, LGU and news pages, written in simple Taglish. Always sourced, never political.",
-                   items=["This week's top 10 good news", "Guide to benefits, aid and free services", "Calendar of holidays and long weekends"],
+                   items=["This week's top 10 good news", "Guide to benefits, aid and free services", "Calendar of holidays and long weekends",
+                          "Board exam results: lists of passers and schedules"],
                    go="Read the good news"),
     "basa": dict(tag="Bible-based reading practice for kids.",
                  desc="Helps children read faster and better using stories and verses from the Bible, set in a Filipino context, and learn to read music notes. For tutors, teachers and parents.",
@@ -16,9 +17,12 @@ STRANDS_EN = {
                  items=[],
                  go="Start reading"),
     "agapay": dict(tag="Free tools for churches, schools and other organizations.",
-                   desc="From songs and sermons to the church TV, certificates and the worship team schedule. No sign-up, no account, no password to remember.",
+                   desc="From songs, sermons and sound to the church TV, greeting cards, certificates, wedding papers and the worship team schedule. No sign-up, no account, no password to remember.",
                    items=["Awitan: lyrics and chords app for the worship team", "Awitan Presenter: lyrics on the church TV and livestream",
-                          "Pangaral: Bible verse slides from your sermon", "Takda: worship team schedule", "Certificate Maker", "ID Maker",
+                          "Pangaral: Bible verse slides from your sermon", "Tunog: a sound coach for the worship team on your phone",
+                          "Takda: worship team schedule", "Pagbati: birthday and anniversary cards for members", "Certificate Maker", "ID Maker",
+                          "CRASM Document Maker: a pastor's papers to solemnize marriages",
+                          "Affidavit of Change of Venue: weddings outside a church",
                           "Registration Form with QR code", "Raffle Draw for the church TV", "Bible Illustrations for kids"],
                    go="Open the tools"),
     "laro": dict(tag="Free Bible games for children and youth.",
@@ -27,6 +31,7 @@ STRANDS_EN = {
                         "Shepherd Squad: Tactics (Bible strategy game)", "Bible Bakbakan: a Family Feud-style survey game",
                         "Bible Quiz Bee on the projector", "Bible Climb: a Millionaire-style Bible quiz",
                         "Bible Henyo: a Pinoy Henyo-style guessing game", "Bible Sino Ako?: a clue-by-clue guessing game",
+                        "Bible Pa-Quiz: Bible quiz posts for your FB group",
                         "Guides for parents and teachers"],
                  go="Play now"),
     "bantay": dict(tag="Free guides against scams.", url="https://bantay.dunong.org/en/",
@@ -45,8 +50,10 @@ STRANDS_EN = {
                            ("Guides on costs, papers and the wake program", "https://damayan.dunong.org/guides/en/")],
                     go="Open Damayan"),
     "presyo": dict(tag="Free tools to know the price.",
-                   desc="See how much things cost, where it is cheaper, and whether you are being charged right. Gas prices in Parañaque and Metro Manila, ₱20 rice, padala fees and official government document fees. No sign-up.",
-                   items=["Krudo: where gas is cheapest right now", "₱20 Rice: do you qualify and how much will you save?",
+                   desc="See how much things cost, where it is cheaper before you buy or travel, and whether you are being charged right. Gas prices, commute routes and fares, ₱20 rice, padala fees and official government document fees. No sign-up.",
+                   items=["Krudo: where gas is cheapest right now",
+                          ("Commute Mo: routes and fares by jeep, bus, LRT and MRT", "https://presyo.dunong.org/en/commute/"),
+                          "₱20 Rice: do you qualify and how much will you save?",
                           "Padala Check: where is it cheapest to send money?", "Document Fees: what should government papers cost?",
                           ("Guides on gas, rice, padala and documents", "https://presyo.dunong.org/en/guides/")],
                    go="Open Presyo"),
@@ -112,12 +119,12 @@ TAGLISH_NOTE = ('<div class="box"><p><b>A note on language:</b> Most Dunong site
 
 # ---------------- Home ----------------
 home_en = head("Dunong: Free Tools, Bible Games and Good News for Filipinos",
-               "Free good news, Bible-based reading practice, church tools, gas prices, Bible games, scam guides and money tools for every Filipino, all in one place. No sign-up needed.",
+               "Free good news, Bible-based reading practice, church tools, help for grieving families, prices and commute fares, Bible games, scam guides and money tools for every Filipino, all in one place. No sign-up needed.",
                "/en/", [ORG_EN, SITE_EN], lang="en", alt="/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: a turquoise ancient oil lamp with a flame" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Wisdom and light for every Filipino</h1>
-<p>Free good news, reading practice, church tools, gas prices, Bible games, guides against scams and tools for business and money, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
+<p>Free good news, reading practice, church tools, help for grieving families, prices and commute fares, Bible games, guides against scams and tools for business and money, all in one family. Everything works on phone, tablet and computer, with no sign-up needed.</p>
 <p class="verse">“Those who are wise will shine.”<cite>Inspired by Daniel 12:3</cite></p>
 <form class="hero-q" action="/hanap/" method="get" role="search"><input type="hidden" name="l" value="en"><input name="q" type="search" placeholder="Find a tool or guide: certificate, raffle, scam…" aria-label="Search Dunong" enterkeyhint="search"><button type="submit">Search</button></form>
 </div></div></section>

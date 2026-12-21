@@ -15,7 +15,8 @@ STRANDS = [
          desc="Mabubuting balita mula sa official pages ng gobyerno, LGUs at news sites, isinulat sa simpleng Taglish. Laging may source, walang pulitika.",
          items=[("Top 10 good news ngayong linggo", "https://balita.dunong.org/"),
                 ("Gabay sa benefits, ayuda at libreng serbisyo", "https://balita.dunong.org/gabay/"),
-                ("Kalendaryo ng holidays at long weekends", "https://balita.dunong.org/kalendaryo/")],
+                ("Kalendaryo ng holidays at long weekends", "https://balita.dunong.org/kalendaryo/"),
+                ("Board exam results: listahan ng passers at schedule", "https://balita.dunong.org/board-exam-results/")],
          go="Basahin ang good news"),
     dict(key="basa", name="Dunong Basa", emo='<img class="si" src="/assets/strands/basa-128.png" alt="" width="128" height="128">', c="#63cccb", url="https://basa.dunong.org/",
          host="basa.dunong.org",
@@ -28,13 +29,17 @@ STRANDS = [
     dict(key="agapay", name="Dunong Agapay", emo='<img class="si" src="/assets/strands/agapay-128.png" alt="" width="128" height="128">', c="#e3c786", url="https://agapay.dunong.org/",
          host="agapay.dunong.org",
          tag="Libreng tools para sa church, school at iba pang organization.",
-         desc="Mula sa songs at sermon hanggang sa church TV, certificates at schedule ng worship team. Walang sign-up, walang account, walang password na kailangang tandaan.",
+         desc="Mula sa songs, sermon at sound hanggang sa church TV, greeting cards, certificates, papeles ng kasal at schedule ng worship team. Walang sign-up, walang account, walang password na kailangang tandaan.",
          items=[("Awitan: lyrics at chords app ng worship team", "https://agapay.dunong.org/songs/"),
                 ("Awitan Presenter: lyrics sa church TV at livestream", "https://agapay.dunong.org/presenter/"),
                 ("Pangaral: Bible verse slides mula sa sermon", "https://agapay.dunong.org/sermon-slides/"),
+                ("Tunog: sound coach ng worship team sa phone", "https://agapay.dunong.org/sound/"),
                 ("Takda: schedule ng worship team", "https://agapay.dunong.org/scheduler/"),
+                ("Pagbati: birthday at anniversary cards para sa members", "https://agapay.dunong.org/pagbati/"),
                 ("Certificate Maker", "https://agapay.dunong.org/certificate/"),
                 ("ID Maker", "https://agapay.dunong.org/id/"),
+                ("CRASM Document Maker: papeles ng pastor para makapagkasal", "https://agapay.dunong.org/crasm/"),
+                ("Affidavit of Change of Venue: kasal sa labas ng church", "https://agapay.dunong.org/change-of-venue/"),
                 ("Registration Form na may QR code", "https://agapay.dunong.org/register/"),
                 ("Raffle Draw para sa church TV", "https://agapay.dunong.org/raffle/"),
                 ("Bible Illustrations para sa bata", "https://agapay.dunong.org/bible-illustrations/")],
@@ -51,8 +56,9 @@ STRANDS = [
     dict(key="presyo", name="Dunong Presyo", emo='<img class="si" src="/assets/strands/presyo-128.png" alt="" width="128" height="128">', c="#2f7fd0", fg="#ffffff", url="https://presyo.dunong.org/",
          host="presyo.dunong.org",
          tag="Libreng tools para malaman ang presyo.",
-         desc="Para makita kung magkano at saan mas mura bago bumili, at kung tama ang singil sa iyo. Presyo ng gas sa Parañaque at Metro Manila, ₱20 na bigas, bayad sa padala at opisyal na bayad sa papeles sa gobyerno. Walang sign-up.",
+         desc="Para makita kung magkano at saan mas mura bago bumili o bumiyahe, at kung tama ang singil sa iyo. Presyo ng gas, ruta at pamasahe sa commute, ₱20 na bigas, bayad sa padala at opisyal na bayad sa papeles sa gobyerno. Walang sign-up.",
          items=[("Krudo: saan pinakamura ang gas ngayon", "https://presyo.dunong.org/krudo/"),
+                ("Commute Mo: ruta at pamasahe sa jeep, bus, LRT at MRT", "https://presyo.dunong.org/commute/"),
                 ("₱20 na Bigas: qualified ka ba at magkano ang matitipid?", "https://presyo.dunong.org/bigas/"),
                 ("Padala Check: saan pinakamura magpadala?", "https://presyo.dunong.org/padala/"),
                 ("Presyo ng Papeles: magkano dapat ang bayad sa gobyerno?", "https://presyo.dunong.org/papeles/"),
@@ -70,6 +76,7 @@ STRANDS = [
                 ("Bible Climb: Millionaire-style na Bible quiz", "https://laro.dunong.org/climb/"),
                 ("Bible Henyo: Pinoy Henyo-style na hulaan", "https://laro.dunong.org/henyo/"),
                 ("Bible Sino Ako?: clue-by-clue na hulaan", "https://laro.dunong.org/sinoako/"),
+                ("Bible Pa-Quiz: Bible quiz posts para sa FB group", "https://laro.dunong.org/pa-quiz/"),
                 ("Guides para sa magulang at teacher", "https://laro.dunong.org/guides/")],
          go="Maglaro na"),
     dict(key="bantay", name="Dunong Bantay", emo='<img class="si" src="/assets/strands/bantay-128.png" alt="" width="128" height="128">', c="#d9684f", url="https://bantay.dunong.org/",
@@ -230,12 +237,12 @@ def guide_cards():
 
 
 home = head("Dunong: Libreng Tools, Bible Games at Good News para sa Pilipino",
-            "Dunong ang tahanan ng Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Presyo, Dunong Laro, Dunong Bantay at Dunong Asenso: libreng good news, Bible-based reading practice, church tools, presyo ng gas, Bible games, gabay laban sa scam at tools para sa negosyo at pera ng bawat Pilipino. Walang sign-up.",
+            "Dunong ang tahanan ng Balitang Panalo, Dunong Basa, Dunong Agapay, Dunong Damayan, Dunong Presyo, Dunong Laro, Dunong Bantay at Dunong Asenso: libreng good news, Bible-based reading practice, church tools, tulong sa pamilyang namatayan, presyo at pamasahe, Bible games, gabay laban sa scam at tools para sa negosyo at pera. Walang sign-up.",
             "/", [ORG, SITE], alt="/en/") + f'''<section class="hero"><div class="hero-in">
 <img class="hero-logo" src="/assets/logo-480.jpg" alt="Dunong logo: isang turquoise na sinaunang ilawang langis na may apoy" width="240" height="240">
 <div class="hero-txt"><small>DUNONG</small>
 <h1>Karunungan at liwanag para sa bawat Pilipino</h1>
-<p>Libreng good news, reading practice, church tools, presyo ng gas, Bible games, gabay laban sa scam at tools para sa negosyo at pera, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
+<p>Libreng good news, reading practice, church tools, tulong sa pamilyang namatayan, presyo at pamasahe, Bible games, gabay laban sa scam at tools para sa negosyo at pera, iisang pamilya. Lahat ay gumagana sa phone, tablet at computer, at walang kailangang sign-up.</p>
 <p class="verse">“Ang marunong ay magliliwanag.”<cite>Hango sa Daniel 12:3</cite></p>
 <form class="hero-q" action="/hanap/" method="get" role="search"><input name="q" type="search" placeholder="Hanapin ang tool o gabay: certificate, raffle, scam…" aria-label="Hanapin sa Dunong" enterkeyhint="search"><button type="submit">Hanapin</button></form>
 </div></div></section>
