@@ -1114,50 +1114,45 @@
    "v": 1797907348
   },
   {
-   "id": "i16",
+   "id": "c01",
    "kind": "image",
    "date": "2026-12-23",
    "time": "3:00 PM",
-   "strand": "basa",
-   "audience": "Parents & teachers",
-   "title": "Repeated reading: simpleng paraan para bumilis magbasa",
+   "strand": "presyo",
+   "audience": "Commuters",
+   "seasonal": true,
+   "title": "Commute Mo: tren ang pinakatipid ngayong holidays",
    "layout": {
-    "pill": "GABAY SA PAGBASA",
-    "head": "Tutor, ganito ang repeated reading (mga 15 minuto).",
+    "pill": "COMMUTE MO · DUNONG PRESYO",
+    "head": "Commuter, tren ang pinakatipid ngayong holidays.",
+    "sub": "50% off ang LRT-2 at MRT-3 para sa lahat (beep card).",
     "items": [
-     "Cold read: 1 minuto. Isulat ang WCPM.",
-     "Ikaw muna ang babasa, tapos sabay kayo.",
-     "Siya mag-isa, 2 o 3 beses. Isang feedback lang bawat basa.",
-     "Huling basa: i-time ulit at ipakita ang pag-unlad."
+     "Cubao–Makati: MRT-3, ₱10, mga 44 min",
+     "Divisoria–Cubao: LRT-2, ₱11.50, mga 48 min",
+     "Marikina–Cubao: LRT-2, ₱7.50, mga 33 min",
+     "Monumento–Baclaran: LRT-1, ₱38, mga 46 min"
     ],
-    "ifs": 36,
-    "url": "basa.dunong.org/gabay",
-    "img": "g-repeated.webp",
-    "crop": [
-     0,
-     0.73,
-     1,
-     1
-    ]
+    "ifs": 40,
+    "url": "presyo.dunong.org/commute"
    },
    "captions": {
     "fb": {
-     "title": "Repeated reading: paano gawin",
-     "text": "Tutor, teacher o magulang: isa sa mga paraang may pinakamatibay na ebidensya para sa reading fluency ang repeated reading, basta may gabay at feedback. 📖\n\n1️⃣ Pumili ng passage, 100 hanggang 200 salita\n2️⃣ Cold read sa 1 minuto, isulat ang WCPM (words correct per minute)\n3️⃣ Ikaw ang modelo, tapos sabay kayong magbasa\n4️⃣ Siya mag-isa, 2 o 3 beses, isang feedback lang bawat basa\n5️⃣ Huling basa: i-time ulit at ipakita ang pag-unlad\n\nBuong gabay: https://basa.dunong.org/gabay/repeated-reading.html #Pagbasa #ReadingFluency #DunongBasa\nLibre, walang sign-up, para sa Pilipino."
+     "title": "Tren ang pinakatipid ngayong holidays",
+     "text": "Commuter, Christmas shopping o pasyal ngayong holidays? 🚆\n\n50% off para sa lahat ang LRT-2 at MRT-3 (beep card). Ilang halimbawa mula sa Commute Mo, kasama na ang lakad papunta at mula sa station:\n\n🚆 Cubao → Makati (Greenbelt): MRT-3, ₱10, mga 44 minuto\n🚆 Divisoria → Cubao: LRT-2, ₱11.50, mga 48 minuto\n🚆 Marikina (Riverbanks) → Cubao: LRT-2, ₱7.50, mga 33 minuto\n🚆 Monumento → Baclaran: LRT-1, ₱38, mga 46 minuto\n\nI-check ang sarili mong ruta, may pamasahe na ng estudyante, senior at PWD:\nhttps://presyo.dunong.org/commute/\n\nTantiya ito, hindi live traffic. Sundin pa rin ang pamasaheng nakapaskil sa sasakyan.\n#CommuteMo #LRT #MRT #Pamasahe #DunongPresyo\nLibre, walang sign-up, para sa Pilipino."
     },
     "ig": {
      "cover": "",
-     "text": "Repeated reading sa 15 minuto 📖 I-save para sa susunod na tutoring! Link sa bio → Dunong Basa. #pagbasa #teacherph #tutor #readingfluency #dunong\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Tren ang pinakatipid ngayong holidays 🚆 LRT-2 at MRT-3, 50% off para sa lahat. Link sa bio → Dunong Presyo. #commute #lrt #mrt #pamasahe #commuterph #dunong\nLibre, walang sign-up, para sa Pilipino."
     },
     "yt": {
      "title": "Community post",
-     "text": "Repeated reading sa 15 minuto, para sa tutors at magulang: https://basa.dunong.org/gabay/repeated-reading.html\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Tren ang pinakatipid ngayong holidays: pamasahe sa LRT at MRT. https://presyo.dunong.org/commute/\nLibre, walang sign-up, para sa Pilipino."
     }
    },
    "platforms": [
     "fb"
    ],
-   "v": 1797907357
+   "v": 1797908894
   },
   {
    "id": "q05",
@@ -3178,79 +3173,77 @@
    "v": 1797907470
   },
   {
-   "id": "r19",
+   "id": "c02",
    "kind": "reel",
    "date": "2026-12-26",
    "time": "6:00 PM",
-   "strand": "dunong",
-   "audience": "Every Filipino",
-   "title": "Dunong: isang pamilya ng libreng tools para sa Pilipino",
+   "strand": "presyo",
+   "audience": "Commuters",
+   "seasonal": true,
+   "title": "Commute Mo: pasyal sa MOA at BGC, gaano katagal sa traffic?",
    "slides": [
     {
      "t": "hook",
-     "pill": "DUNONG",
-     "head": "Pilipino, ilan sa libreng tools ng Dunong ang nagamit mo na ngayong 2026?",
-     "fs": 96,
+     "pill": "COMMUTE MO",
+     "head": "Pasyal ngayong holidays? Pareho ang ruta, iba ang oras pag traffic.",
      "dur": 3.4
     },
     {
+     "t": "list",
+     "head": "Maluwag vs. traffic (isang sakay)",
+     "items": [
+      "Intramuros–MOA: bus, ₱27 · 40 o 73 min",
+      "Quiapo–MOA: bus, ₱30 · 39 o 76 min",
+      "BGC–Makati: bus, ₱18 · 35 o 51 min",
+      "Pasig–Ortigas: libreng city bus · 31 o 55 min"
+     ],
+     "ifs": 40,
+     "dur": 8
+    },
+    {
      "t": "screen",
-     "img": "hub.webp",
-     "head": "Isang pamilya ng libreng tools",
+     "img": "commute-form.webp",
+     "head": "I-type kung saan ka galing at pupunta",
+     "scroll": [
+      0.2,
+      0.42
+     ],
+     "dur": 4
+    },
+    {
+     "t": "screen",
+     "img": "commute-result.webp",
+     "head": "Ruta, pamasahe at oras ayon sa trapiko",
      "scroll": [
       0,
-      0.45
+      0.32
      ],
-     "dur": 5.5
-    },
-    {
-     "t": "list",
-     "head": "Para sa bawat Pilipino",
-     "items": [
-      "Balitang Panalo: good news araw-araw",
-      "Presyo: gas, ₱20 na bigas, padala, papeles, commute",
-      "Asenso: sahod, utang, tindahan, costing",
-      "Bantay: gabay laban sa scam",
-      "Damayan: Akay burol at abuloy page"
-     ],
-     "ifs": 42,
-     "dur": 7.5
-    },
-    {
-     "t": "list",
-     "head": "Para sa church at pamilya",
-     "items": [
-      "Agapay: tools para sa church at ministry",
-      "Laro: libreng Bible games",
-      "Basa: Bible-based reading practice"
-     ],
-     "ifs": 46,
      "dur": 5
     },
     {
      "t": "end",
-     "head": "Dunong",
-     "url": "dunong.org",
-     "line": "Libre, walang sign-up, para sa Pilipino.",
-     "dur": 3
+     "head": "Commute Mo",
+     "url": "presyo.dunong.org/commute",
+     "line": "Tantiya lang ang pamasahe at oras. Sundin ang nakapaskil sa sasakyan.",
+     "dur": 3.4
     }
    ],
    "captions": {
     "fb": {
-     "title": "Dunong: libreng tools para sa bawat Pilipino",
-     "text": "Ilan na ang nagamit mo? 🇵🇭\n\n☀️ Balitang Panalo: good news araw-araw\n⛽ Presyo: gas, ₱20 na bigas, padala, papeles at Commute Mo\n💰 Asenso: sahod, utang, tindahan at costing\n🛡 Bantay: gabay laban sa scam\n💐 Damayan: Akay burol at abuloy page\n⛪ Agapay: tools para sa church at ministry\n🎮 Laro: libreng Bible games\n📖 Basa: Bible-based reading practice\n\nhttps://dunong.org/ #Dunong #LibrengTools #PinoyTools\nLibre, walang sign-up, para sa Pilipino."
+     "title": "Pasyal ngayong holidays: gaano katagal sa traffic?",
+     "text": "Pasyal sa MOA, Intramuros o BGC ngayong holidays? 🚌 Pareho ang ruta, pero malaki ang pagitan ng oras kapag maluwag at kapag traffic:\n\n🚌 Intramuros → MOA: isang bus, ₱27, mga 40 minuto (maluwag) o 73 minuto (traffic)\n🚌 Quiapo → MOA: isang bus, ₱30, mga 39 o 76 minuto\n🚌 BGC → Makati (Greenbelt): isang bus, ₱18, mga 35 o 51 minuto\n🚌 Pasig City Hall → Ortigas: libreng city bus, mga 31 o 55 minuto\n\nSa Commute Mo, piliin ang trapiko (light, moderate o heavy) at makikita ang oras at pamasahe ng ruta mo:\nhttps://presyo.dunong.org/commute/\n\nTantiya ito, hindi live traffic. Sundin pa rin ang pamasaheng nakapaskil sa sasakyan.\n#CommuteMo #Commute #Pamasahe #MetroManila #DunongPresyo\nLibre, walang sign-up, para sa Pilipino."
     },
     "ig": {
-     "cover": "ILAN NA ANG NAGAMIT MO?",
-     "text": "Isang pamilya ng libreng tools para sa bawat Pilipino 🇵🇭 Link sa bio → dunong.org. #dunong #pinoytools #libre #filipino\nLibre, walang sign-up, para sa Pilipino."
+     "cover": "MALUWAG VS. TRAFFIC 🚌",
+     "text": "Pareho ang ruta, iba ang oras pag traffic. I-check ang ruta mo bago umalis 🚌 Link sa bio → Dunong Presyo. #commute #metromanila #traffic #pamasahe #commuterph #dunong\nLibre, walang sign-up, para sa Pilipino."
     },
     "tt": {
-     "title": "Libreng tools para sa Pilipino 🇵🇭",
-     "text": "Ilan na ang nagamit mo? dunong.org #pinoytools #libre #fyp\nLibre, walang sign-up, para sa Pilipino."
+     "title": "Gaano katagal sa traffic? 🚌",
+     "text": "Pasyal sa MOA, Intramuros o BGC: oras pag maluwag vs. traffic. Link sa bio #commute #metromanila #traffic #fyp\nLibre, walang sign-up, para sa Pilipino."
     },
     "yt": {
-     "title": "Dunong: Libreng Tools para sa Bawat Pilipino",
-     "text": "Good news, presyo, pera, scam guides, church tools, Bible games at reading practice. https://dunong.org/ #shorts\nLibre, walang sign-up, para sa Pilipino."
+     "title": "Gaano Katagal ang Biyahe sa Traffic? MOA, Intramuros, BGC",
+     "text": "Pamasahe at oras ng biyahe kapag maluwag at kapag traffic, mula sa Commute Mo. https://presyo.dunong.org/commute/ #shorts #commute\nLibre, walang sign-up, para sa Pilipino."
     }
    },
    "platforms": [
@@ -3258,7 +3251,7 @@
     "tt",
     "yt"
    ],
-   "v": 1797907475
+   "v": 1797908895
   },
   {
    "id": "r20",
@@ -3634,52 +3627,45 @@
    "v": 1797907496
   },
   {
-   "id": "i24",
+   "id": "c03",
    "kind": "image",
    "date": "2026-12-27",
    "time": "3:00 PM",
-   "strand": "basa",
-   "audience": "Parents & teachers",
+   "strand": "presyo",
+   "audience": "Commuters",
    "seasonal": true,
-   "title": "Reading program sa simbahan: paano magsimula sa 2027",
+   "title": "Commute Mo: pamasahe papuntang Tagaytay, Laguna at Bulacan",
    "layout": {
-    "pill": "BAGONG TAON, BAGONG MINISTRY",
-    "head": "Sunday School teacher, reading program sa simbahan sa 2027?",
+    "pill": "COMMUTE MO · DUNONG PRESYO",
+    "head": "Uuwi o papasyal sa probinsya bago mag-Bagong Taon?",
+    "sub": "Pamasahe at oras ng biyahe kapag maluwag ang daan:",
     "items": [
-     "Manalangin at alamin ang pangangailangan",
-     "Kumuha ng suporta ng leadership",
-     "Maghanda ng maliit na budget",
-     "Mag-recruit at mag-train ng volunteer tutors",
-     "Ipaalam sa komunidad"
+     "Makati–Tagaytay: isang bus, ₱176, mga 1 oras 53 min",
+     "Makati–Calamba: isang bus, ₱127, mga 1 oras 31 min",
+     "Cubao–Malolos: bus + tricycle, ₱145, mga 1 oras 23 min",
+     "MOA–Dasmariñas: 2 bus via PITX, ₱74, mga 1 oras 15 min"
     ],
-    "ifs": 34,
-    "url": "basa.dunong.org/gabay",
-    "img": "g-readingprog.webp",
-    "crop": [
-     0,
-     0.636,
-     1,
-     1
-    ]
+    "ifs": 40,
+    "url": "presyo.dunong.org/commute"
    },
    "captions": {
     "fb": {
-     "title": "Reading program sa simbahan: paano magsimula",
-     "text": "Bagong taon, bagong ministry? 📖 Kayang magsimula ng reading program ang kahit maliit na simbahan: isang kuwarto, ilang cellphone o tablet, ilang volunteer tutors, at isang oras kada linggo.\n\n5 hakbang:\n1️⃣ Manalangin at alamin ang pangangailangan\n2️⃣ Kumuha ng suporta ng leadership\n3️⃣ Maghanda ng maliit na budget\n4️⃣ Mag-recruit at mag-train ng volunteer tutors\n5️⃣ Ipaalam sa komunidad\n\nMay halimbawang 60-minutong schedule sa gabay: https://basa.dunong.org/gabay/reading-program-sa-simbahan.html #ReadingProgram #SundaySchool #DunongBasa\nLibre, walang sign-up, para sa Pilipino."
+     "title": "Pamasahe papuntang Tagaytay, Laguna at Bulacan",
+     "text": "Uuwi o papasyal sa probinsya bago mag-Bagong Taon? 🚌 Ilang halimbawa mula sa Commute Mo:\n\n🚌 Makati (Greenbelt) → Tagaytay: isang bus, ₱176. Mga 1 oras 53 minuto kapag maluwag, hanggang mga 3 oras 20 minuto kapag traffic\n🚌 Makati (Greenbelt) → Calamba: isang bus, ₱127. Mga 1 oras 31 minuto, hanggang mga 2 oras 36 minuto sa traffic\n🚌 Cubao → Malolos: bus + tricycle, ₱145. Mga 1 oras 23 minuto, hanggang mga 2 oras 27 minuto sa traffic\n🚌 MOA → Dasmariñas: 2 bus via PITX, ₱74. Mga 1 oras 15 minuto, hanggang mga 2 oras 6 minuto sa traffic\n\nMas malapit ka sa ibang lugar? I-type ang sarili mong ruta:\nhttps://presyo.dunong.org/commute/\n\nTantiya ito, hindi live traffic. Sundin pa rin ang pamasaheng nakapaskil sa sasakyan.\n#CommuteMo #Biyahe #Pamasahe #BagongTaon #DunongPresyo\nLibre, walang sign-up, para sa Pilipino."
     },
     "ig": {
      "cover": "",
-     "text": "Reading program sa simbahan sa 2027? 📖 5 hakbang para magsimula. Link sa bio → Dunong Basa. #readingprogram #sundayschool #churchministry #pagbasa #dunong\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Uuwi o papasyal sa probinsya? Pamasahe papuntang Tagaytay, Calamba, Malolos at Dasmariñas 🚌 Link sa bio → Dunong Presyo. #commute #biyahe #pamasahe #tagaytay #commuterph #dunong\nLibre, walang sign-up, para sa Pilipino."
     },
     "yt": {
      "title": "Community post",
-     "text": "Reading program sa simbahan: 5 hakbang para magsimula: https://basa.dunong.org/gabay/reading-program-sa-simbahan.html\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Pamasahe papuntang Tagaytay, Calamba, Malolos at Dasmariñas, mula sa Commute Mo. https://presyo.dunong.org/commute/\nLibre, walang sign-up, para sa Pilipino."
     }
    },
    "platforms": [
     "fb"
    ],
-   "v": 1797907504
+   "v": 1797908903
   },
   {
    "id": "q13",

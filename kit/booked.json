@@ -1,5 +1,186 @@
 {
  "note": "Pre-booked posts the Sunday Kit build must keep exactly as they are (date, time, captions, files) and build around. Media: kit/media/booked/<id>.jpg|mp4, copied into the week's media folder. 'carry' are finished Kit posts moved out of a busy week: give them new dates in the next week, re-render if the look changed.",
  "posts": [],
- "carry": []
+ "carry": [
+  {
+   "id": "i16",
+   "kind": "image",
+   "date": "2026-12-23",
+   "time": "3:00 PM",
+   "strand": "basa",
+   "audience": "Parents & teachers",
+   "title": "Repeated reading: simpleng paraan para bumilis magbasa",
+   "layout": {
+    "pill": "GABAY SA PAGBASA",
+    "head": "Tutor, ganito ang repeated reading (mga 15 minuto).",
+    "items": [
+     "Cold read: 1 minuto. Isulat ang WCPM.",
+     "Ikaw muna ang babasa, tapos sabay kayo.",
+     "Siya mag-isa, 2 o 3 beses. Isang feedback lang bawat basa.",
+     "Huling basa: i-time ulit at ipakita ang pag-unlad."
+    ],
+    "ifs": 36,
+    "url": "basa.dunong.org/gabay",
+    "img": "g-repeated.webp",
+    "crop": [
+     0,
+     0.73,
+     1,
+     1
+    ]
+   },
+   "captions": {
+    "fb": {
+     "title": "Repeated reading: paano gawin",
+     "text": "Tutor, teacher o magulang: isa sa mga paraang may pinakamatibay na ebidensya para sa reading fluency ang repeated reading, basta may gabay at feedback. 📖\n\n1️⃣ Pumili ng passage, 100 hanggang 200 salita\n2️⃣ Cold read sa 1 minuto, isulat ang WCPM (words correct per minute)\n3️⃣ Ikaw ang modelo, tapos sabay kayong magbasa\n4️⃣ Siya mag-isa, 2 o 3 beses, isang feedback lang bawat basa\n5️⃣ Huling basa: i-time ulit at ipakita ang pag-unlad\n\nBuong gabay: https://basa.dunong.org/gabay/repeated-reading.html #Pagbasa #ReadingFluency #DunongBasa\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "ig": {
+     "cover": "",
+     "text": "Repeated reading sa 15 minuto 📖 I-save para sa susunod na tutoring! Link sa bio → Dunong Basa. #pagbasa #teacherph #tutor #readingfluency #dunong\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "yt": {
+     "title": "Community post",
+     "text": "Repeated reading sa 15 minuto, para sa tutors at magulang: https://basa.dunong.org/gabay/repeated-reading.html\nLibre, walang sign-up, para sa Pilipino."
+    }
+   },
+   "platforms": [
+    "fb"
+   ],
+   "v": 1797907357,
+   "moved_from": "2026-12-23 3:00 PM (made room for Commute Mo)"
+  },
+  {
+   "id": "r19",
+   "kind": "reel",
+   "date": "2026-12-26",
+   "time": "6:00 PM",
+   "strand": "dunong",
+   "audience": "Every Filipino",
+   "title": "Dunong: isang pamilya ng libreng tools para sa Pilipino",
+   "slides": [
+    {
+     "t": "hook",
+     "pill": "DUNONG",
+     "head": "Pilipino, ilan sa libreng tools ng Dunong ang nagamit mo na ngayong 2026?",
+     "fs": 96,
+     "dur": 3.4
+    },
+    {
+     "t": "screen",
+     "img": "hub.webp",
+     "head": "Isang pamilya ng libreng tools",
+     "scroll": [
+      0,
+      0.45
+     ],
+     "dur": 5.5
+    },
+    {
+     "t": "list",
+     "head": "Para sa bawat Pilipino",
+     "items": [
+      "Balitang Panalo: good news araw-araw",
+      "Presyo: gas, ₱20 na bigas, padala, papeles, commute",
+      "Asenso: sahod, utang, tindahan, costing",
+      "Bantay: gabay laban sa scam",
+      "Damayan: Akay burol at abuloy page"
+     ],
+     "ifs": 42,
+     "dur": 7.5
+    },
+    {
+     "t": "list",
+     "head": "Para sa church at pamilya",
+     "items": [
+      "Agapay: tools para sa church at ministry",
+      "Laro: libreng Bible games",
+      "Basa: Bible-based reading practice"
+     ],
+     "ifs": 46,
+     "dur": 5
+    },
+    {
+     "t": "end",
+     "head": "Dunong",
+     "url": "dunong.org",
+     "line": "Libre, walang sign-up, para sa Pilipino.",
+     "dur": 3
+    }
+   ],
+   "captions": {
+    "fb": {
+     "title": "Dunong: libreng tools para sa bawat Pilipino",
+     "text": "Ilan na ang nagamit mo? 🇵🇭\n\n☀️ Balitang Panalo: good news araw-araw\n⛽ Presyo: gas, ₱20 na bigas, padala, papeles at Commute Mo\n💰 Asenso: sahod, utang, tindahan at costing\n🛡 Bantay: gabay laban sa scam\n💐 Damayan: Akay burol at abuloy page\n⛪ Agapay: tools para sa church at ministry\n🎮 Laro: libreng Bible games\n📖 Basa: Bible-based reading practice\n\nhttps://dunong.org/ #Dunong #LibrengTools #PinoyTools\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "ig": {
+     "cover": "ILAN NA ANG NAGAMIT MO?",
+     "text": "Isang pamilya ng libreng tools para sa bawat Pilipino 🇵🇭 Link sa bio → dunong.org. #dunong #pinoytools #libre #filipino\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "tt": {
+     "title": "Libreng tools para sa Pilipino 🇵🇭",
+     "text": "Ilan na ang nagamit mo? dunong.org #pinoytools #libre #fyp\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "yt": {
+     "title": "Dunong: Libreng Tools para sa Bawat Pilipino",
+     "text": "Good news, presyo, pera, scam guides, church tools, Bible games at reading practice. https://dunong.org/ #shorts\nLibre, walang sign-up, para sa Pilipino."
+    }
+   },
+   "platforms": [
+    "fb",
+    "tt",
+    "yt"
+   ],
+   "v": 1797907475,
+   "moved_from": "2026-12-26 6:00 PM (made room for Commute Mo)"
+  },
+  {
+   "id": "i24",
+   "kind": "image",
+   "date": "2026-12-27",
+   "time": "3:00 PM",
+   "strand": "basa",
+   "audience": "Parents & teachers",
+   "seasonal": true,
+   "title": "Reading program sa simbahan: paano magsimula sa 2027",
+   "layout": {
+    "pill": "BAGONG TAON, BAGONG MINISTRY",
+    "head": "Sunday School teacher, reading program sa simbahan sa 2027?",
+    "items": [
+     "Manalangin at alamin ang pangangailangan",
+     "Kumuha ng suporta ng leadership",
+     "Maghanda ng maliit na budget",
+     "Mag-recruit at mag-train ng volunteer tutors",
+     "Ipaalam sa komunidad"
+    ],
+    "ifs": 34,
+    "url": "basa.dunong.org/gabay",
+    "img": "g-readingprog.webp",
+    "crop": [
+     0,
+     0.636,
+     1,
+     1
+    ]
+   },
+   "captions": {
+    "fb": {
+     "title": "Reading program sa simbahan: paano magsimula",
+     "text": "Bagong taon, bagong ministry? 📖 Kayang magsimula ng reading program ang kahit maliit na simbahan: isang kuwarto, ilang cellphone o tablet, ilang volunteer tutors, at isang oras kada linggo.\n\n5 hakbang:\n1️⃣ Manalangin at alamin ang pangangailangan\n2️⃣ Kumuha ng suporta ng leadership\n3️⃣ Maghanda ng maliit na budget\n4️⃣ Mag-recruit at mag-train ng volunteer tutors\n5️⃣ Ipaalam sa komunidad\n\nMay halimbawang 60-minutong schedule sa gabay: https://basa.dunong.org/gabay/reading-program-sa-simbahan.html #ReadingProgram #SundaySchool #DunongBasa\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "ig": {
+     "cover": "",
+     "text": "Reading program sa simbahan sa 2027? 📖 5 hakbang para magsimula. Link sa bio → Dunong Basa. #readingprogram #sundayschool #churchministry #pagbasa #dunong\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "yt": {
+     "title": "Community post",
+     "text": "Reading program sa simbahan: 5 hakbang para magsimula: https://basa.dunong.org/gabay/reading-program-sa-simbahan.html\nLibre, walang sign-up, para sa Pilipino."
+    }
+   },
+   "platforms": [
+    "fb"
+   ],
+   "v": 1797907504,
+   "moved_from": "2026-12-27 3:00 PM (made room for Commute Mo)"
+  }
+ ]
 }
