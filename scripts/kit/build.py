@@ -762,6 +762,18 @@ def platforms_for(post):
     if k == "reel": p += ["tt", "yt"]
     return p
 
+def brand_captions(post):
+    """Owner's rule (Dec 22, 2026): every caption names Dunong, on every platform. Links don't count.
+    Adds "Mula sa Dunong 🪔 dunong.org" (no link on TikTok) above the hashtags when the name is missing."""
+    import re
+    for k, c in (post.get("captions") or {}).items():
+        if not isinstance(c, dict) or not (c.get("text") or "").strip(): continue
+        seen = re.sub(r"https?://\S+|\S+\.dunong\.org\S*", " ", " ".join(str(c.get(x) or "") for x in ("title", "text")))
+        if re.search(r"(?<![\w.])#?dunong(?!\.org)", seen, re.I): continue
+        line = "Mula sa Dunong 🪔" + ("" if k == "tt" else " dunong.org")
+        t = c["text"].rstrip(); m = re.search(r"\n+(?=#[^\n]*$)", t)
+        c["text"] = t[:m.start()] + "\n" + line + "\n" + t[m.end():] if m else t + "\n" + line
+
 def main():
     spec_path = sys.argv[1]; only = set(sys.argv[2:])
     spec = json.load(open(spec_path, encoding="utf-8"))
@@ -770,6 +782,7 @@ def main():
     for i, post in enumerate(spec["posts"]):
         if only and post["id"] not in only: continue
         post.setdefault("platforms", platforms_for(post))
+        brand_captions(post)
         if post.get("prebuilt") or post.get("film_in"): continue   # film_in: an exported Motion film replaced the automatic reel; made elsewhere (Claude Duet films, ready images): never re-rendered
         post["v"] = int(time.time())  # cache-buster for the Kit page
         se = season_for(post["date"])

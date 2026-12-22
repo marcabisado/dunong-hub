@@ -70,6 +70,18 @@ The first week (Dec 16–22) was made in Claude Duet: 14 animated films (Motion)
 
 Owner's rule (Dec 22, 2026): people must recognize **Dunong** before the product, guide or tool. build.py puts the same white masthead (Dunong logo + "Dunong" wordmark in the fixed brand font + the strand after a divider, e.g. "Dunong | Laro") on top of every reel frame from the first frame (except the end card, which has the big logo), every image and every carousel slide (except the end card). Reel content starts below `CONTENT_TOP` (300 px) so nothing collides with it. Don't remove it or move it per post. Motion films made for the Kit (and any future Duet-style film) must open with the same lockup in the first second and keep the Dunong name visible on top, then name the product; captions and titles start with the Dunong name too where it fits (e.g. "Dunong Laro: …").
 
+Captions carry the name too: `brand_captions()` in build.py adds "Mula sa Dunong 🪔 dunong.org" (without the link on TikTok) to any platform caption that doesn't say Dunong. The Balitang Panalo kit (marcabisado/balitang-panalo) follows the same rule with the same masthead ("Dunong | Balitang Panalo", `wordmark()` in its scripts/style.py) and "Bahagi ng Dunong" in every caption. Keep the two mastheads looking alike: a change to one is made to the other.
+
+## Awitan every day (from Dec 28, 2026)
+
+Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has at least 7 Awitan posts, one a day at 12:00 NN: a mix of reels, images and at most 1 carousel. Follow the "Awitan" section of the Masterplan for the weekly themes and hooks.
+
+- Open on a real moment in a worship team's week ("Anong key ulit?"), not on the app's name, a role name or a number of steps. The Dunong masthead stays on top.
+- Show one screen, large and readable, doing one thing. Claims come only from the Awitan guides on agapay.dunong.org/guides/.
+- Ask for one action: "I-send sa worship leader ninyo." Then the link agapay.dunong.org/songs.
+- Never show copyrighted lyrics on screen: use public domain songs from the Awitan Library.
+- A real church, its people or its words appear only with their permission.
+
 ## Which platforms get which post
 
 Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only. Instagram gets the 3 to 4 best a day: the 12 NN, 4 PM and 8 PM videos, the 10 AM Gabay carousel and a 9 PM Balitang Panalo carousel. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook and Instagram.
