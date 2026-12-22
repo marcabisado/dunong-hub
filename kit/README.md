@@ -36,7 +36,7 @@ Music: `scripts/kit/music.mp3` (the same track the Balitang Panalo reels use).
 
 ## Balitang Panalo pillar
 
-Three posts a week at 9:00 PM promote the Balitang Panalo WEBSITE itself (balita.dunong.org): its features and how each helps people. Never a single news story (owner's decision, Dec 18). Wed: feature carousel (a tour, one feature per slide, each with its real screen); Fri: feature reel (one feature in use, start to finish, e.g. finding a name in board exam results or adding the Kalendaryo to the phone); Sun: feature image (one feature and its benefit, timed to the season).
+From Dec 28, 2026: one post a week, the Thursday 6:00 PM carousel, promotes the Balitang Panalo WEBSITE itself (balita.dunong.org) or one of its benefit guides: its features and how each helps people. Never a single news story (owner's decision, Dec 18). One feature per slide, each with its real screen.
 
 - Features to rotate: daily good news with "Paano i-claim"; weekly Top 10; Kalendaryo (holidays, long weekends, payouts, deadlines; add to phone calendar, .ics); Gabay benefit guides (gabay/: SSS and GSIS pension, 4Ps, AICS, PhilHealth, scholarships, TUPAD, holidays); board exam results and list of passers (board-exam-results/); topic and place pages (kategorya/, lugar/); search and Saved.
 - Screenshots: serve a clone of marcabisado/balitang-panalo locally (`python3 -m http.server`) and capture with Playwright at 430x932, scale 2, routing fonts.googleapis.com to the woff files in scripts/kit/fonts and https://dunong.org/ assets to the dunong-hub clone (the shell can't reach those hosts). Save as kit/src/bp-<page>.webp. Point cards in a carousel take `"img"` and `"crop"` (crop a band about 0.4 of the page tall so it fills the card).
@@ -71,6 +71,20 @@ The first week (Dec 16–22) was made in Claude Duet: 14 animated films (Motion)
 Owner's rule (Dec 22, 2026): people must recognize **Dunong** before the product, guide or tool. build.py puts the same white masthead (Dunong logo + "Dunong" wordmark in the fixed brand font + the strand after a divider, e.g. "Dunong | Laro") on top of every reel frame from the first frame (except the end card, which has the big logo), every image and every carousel slide (except the end card). Reel content starts below `CONTENT_TOP` (300 px) so nothing collides with it. Don't remove it or move it per post. Motion films made for the Kit (and any future Duet-style film) must open with the same lockup in the first second and keep the Dunong name visible on top, then name the product; captions and titles start with the Dunong name too where it fits (e.g. "Dunong Laro: …").
 
 Captions carry the name too: `brand_captions()` in build.py adds "Mula sa Dunong 🪔 dunong.org" (without the link on TikTok) to any platform caption that doesn't say Dunong. The Balitang Panalo kit (marcabisado/balitang-panalo) follows the same rule with the same masthead ("Dunong | Balitang Panalo", `wordmark()` in its scripts/style.py) and "Bahagi ng Dunong" in every caption. Keep the two mastheads looking alike: a change to one is made to the other.
+
+## Weekly schedule (from Dec 28, 2026)
+
+28 posts a week, 4 a day: 12:00 NN Awitan · 4:00 PM Bible Challenge question reel · 6:00 PM "Alam mo ba?" · 8:30 PM Bible Challenge answer reel. 21 reels, 5 images, 2 carousels. This replaces every older slot named in this file (9 AM, 10 AM, 3 PM, 8 PM, 9 PM).
+
+| Day | 12:00 NN Awitan | 6:00 PM topic and format |
+|---|---|---|
+| Mon | reel | Money (Asenso), reel |
+| Tue | image | Prices (Presyo), image |
+| Wed | reel | Church life (other Agapay tools), reel |
+| Thu | reel | Benefits or the Balitang Panalo website, carousel |
+| Fri | image | Scams (Bantay), reel |
+| Sat | image | Reading (Basa), image |
+| Sun | reel | Weddings and wakes (Agapay, Damayan), carousel |
 
 ## Awitan every day (from Dec 28, 2026)
 
