@@ -184,6 +184,46 @@ def brand_bar(im, p, y=H - 150):
     d.text((176, y + 4), NAMES[p], font=font("bold", 36), fill=tx)
     d.text((176, y + 46), URLS[p], font=font("body", 30), fill=ac)
 
+# ---------- Dunong masthead: the same lockup on top of every reel frame, image and carousel slide ----------
+# Owner's rule (Dec 22): people must recognize DUNONG first, before the product, guide or tool.
+MAST_NAVY = (19, 41, 75)
+_mast = {}
+
+def mast_img(p, scale=1.0):
+    """White pill: Dunong logo + DUNONG wordmark (fixed brand font) + the strand (e.g. Laro) after a divider."""
+    key = (p, scale)
+    if key in _mast: return _mast[key]
+    ls = int(72 * scale); fw = ImageFont.truetype(os.path.join(FONTS, "outfit-latin-800-normal.woff"), int(50 * scale))
+    fs = ImageFont.truetype(os.path.join(FONTS, "outfit-latin-600-normal.woff"), int(38 * scale))
+    sub = NAMES[p][7:] if NAMES[p].startswith("Dunong ") else ("" if p == "dunong" else NAMES[p])
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    pad = int(16 * scale); gap = int(16 * scale)
+    w1 = tmp.textlength("Dunong", font=fw); w2 = tmp.textlength(sub, font=fs) if sub else 0
+    w = int(pad + ls + gap + w1 + (gap * 2 + 3 * scale + w2 if sub else 0) + pad * 1.6); h = ls + pad * 2
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(255, 255, 255, 245))
+    lg, m = logo(ls); im.paste(lg, (pad, pad), m)
+    x = pad + ls + gap; d.text((x, h / 2), "Dunong", font=fw, fill=MAST_NAVY, anchor="lm"); x += w1
+    if sub:
+        x += gap; d.rectangle((x, h * .28, x + 3 * scale, h * .72), fill=(200, 205, 215)); x += 3 * scale + gap
+        d.text((x, h / 2), sub, font=fs, fill=(70, 90, 120), anchor="lm")
+    _mast[key] = im; return im
+
+def mast_paste(im, p, x=60, y=50, scale=0.9):
+    m = mast_img(p, scale); im.paste(m, (x, y), m); return y + m.height
+
+MAST_Y = 150      # reels: below the app's top bar
+CONTENT_TOP = 300 # reels: no slide content above this line
+
+def mast_overlay(p):
+    """Numpy alpha layer for reels: returns fn(frame) -> frame with the masthead."""
+    m = np.asarray(mast_img(p, 1.15)).astype(np.float32); a = m[..., 3:4] / 255.0; rgbm = m[..., :3]
+    h, w = m.shape[:2]; x, y = 60, MAST_Y
+    def apply(fr):
+        fr = np.array(fr, copy=True); reg = fr[y:y + h, x:x + w].astype(np.float32)
+        fr[y:y + h, x:x + w] = (reg * (1 - a) + rgbm * a).astype(np.uint8); return fr
+    return apply
+
 def screen_img(name):
     return Image.open(os.path.join(SRC, name)).convert("RGB")
 
@@ -208,7 +248,7 @@ def slide_hook(s, p):
 
 def slide_screen(s, p):
     im = background(p); d = ImageDraw.Draw(im); bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
-    y = 130
+    y = CONTENT_TOP
     if s.get("pill"): y = pill(d, (70, y), s["pill"], p, 34) + 26
     shot = screen_img(s["img"]); sw, sh = shot.size
     f = fit_font(d, s["head"], "head", s.get("fs", 84 if sw > sh else 76), 940, 3)
@@ -271,7 +311,7 @@ def slide_art(s, p):  # full-bleed game/cover art with a headline
 
 def slide_list(s, p):  # numbered points appear one by one
     bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
-    im = background(p); d = ImageDraw.Draw(im); y = 260
+    im = background(p); d = ImageDraw.Draw(im); y = CONTENT_TOP
     if s.get("pill"): y = pill(d, (80, y), s["pill"], p) + 40
     f = fit_font(d, s["head"], "head", s.get("fs", 88), 920, 3)
     y = text_block(d, (80, y), s["head"], f, tx, 920, 1.08) + 50
@@ -352,7 +392,7 @@ def fun_art(s, p):
     if card.height > 980: card = card.resize((int(card.width * 980 / card.height), 980), Image.LANCZOS)
     f = F.fit(d, s["head"], font, "head", s.get("fs", 104), 930, 4)
     tot = card.height + 30 + F.head_height(d, s["head"], f, 930) + (len(wrap(d, s["sub"], font("bodyb", 42), 930)) * 53 + 16 if s.get("sub") else 0)
-    top = max(110, int((H - 190 - tot) / 2))
+    top = max(CONTENT_TOP, int((H - 190 - tot) / 2))
     cy = top + card.height / 2
     y = int(top + card.height + 30)
     y = F.draw_head(d, (75, y), s["head"], f, 930, ink, mk) + 16
@@ -367,7 +407,7 @@ def fun_art(s, p):
         u = min(1, t / .5); sc = (.7 + .3 * F.ease_back(u)) * (1 + .02 * t / dur)
         out = F.overlay(arr, card, W / 2, cy, sc)
         if st is not None:
-            v = min(1, max(0, (t - .25) / .4)); out = F.overlay(out, st, W - 90 - st.width / 2, 150, (.6 + .4 * F.ease_back(v)) if v > 0 else 0.01)
+            v = min(1, max(0, (t - .25) / .4)); out = F.overlay(out, st, W - 90 - st.width / 2, top + 20, (.6 + .4 * F.ease_back(v)) if v > 0 else 0.01)
         return out
     return fr
 
@@ -376,7 +416,7 @@ def fun_screen(s, p):
     f = F.fit(d, s["head"], font, "head", s.get("fs", 92), 930, 3)
     shot0 = screen_img(s["img"]); est_h = (int(940 * shot0.size[1] / shot0.size[0] / s.get("zoom", 1.3) * s.get("zoom", 1.3)) if shot0.size[0] > shot0.size[1] else 1150)
     tot = (80 if s.get("pill") else 0) + F.head_height(d, s["head"], f, 930) + 76 + min(est_h, 1150)
-    y = max(130, int((H - 190 - tot) / 2))
+    y = max(CONTENT_TOP, int((H - 190 - tot) / 2))
     if s.get("pill"):
         st = F.sticker(s["pill"], font("bold", 36), inkh); im.paste(st, (70, y), st); y += st.height + 20
     y = F.draw_head(d, (75, y), s["head"], f, 930, ink, mk) + 36
@@ -417,7 +457,7 @@ def fun_list(s, p):
     ink, mk, inkh = _fp(); im = fun_bg(seed=6); d = ImageDraw.Draw(im)
     f0 = F.fit(d, s["head"], font, "head", s.get("fs", 100), 930, 3); fi0 = font("bodyb", s.get("ifs", 50))
     tot = (80 if s.get("pill") else 0) + F.head_height(d, s["head"], f0, 930) + 40 + sum(max(len(wrap(d, it, fi0, 800)) * int(fi0.size * 1.22), 80) + 30 for it in s["items"])
-    y = max(150, int((H - 190 - tot) / 2))
+    y = max(CONTENT_TOP, int((H - 190 - tot) / 2))
     if s.get("pill"):
         st = F.sticker(s["pill"], font("bold", 38), inkh); im.paste(st, (70, y), st); y += st.height + 20
     f = F.fit(d, s["head"], font, "head", s.get("fs", 100), 930, 3)
@@ -439,7 +479,7 @@ FUN_KINDS = {"quiz": None, "hook": fun_hook, "art": fun_art, "screen": fun_scree
 
 def fun_image(post, out):
     p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; ink, mk, inkh = _fp()
-    im = fun_bg(w, h, seed=5); d = ImageDraw.Draw(im); y = 80
+    im = fun_bg(w, h, seed=5); d = ImageDraw.Draw(im); y = mast_paste(im, p) + 30
     if s.get("pill"):
         st = F.sticker(s["pill"], font("bold", 34), inkh); im.paste(st, (60, y), st); y += st.height + 10
     f = F.fit(d, s["head"], font, "head", s.get("fs", 92), 950, 3)
@@ -465,7 +505,7 @@ def quiz_canvas(s, p, w=1080, h=1350, reel=False, seed=None, y0=None, measure=No
     s["big"] shows a big answer name instead of choices (for Sino Ako? answers). Fun style.
     reel=True lays it out bigger for a 1080x1920 reel slide (brand row at the bottom)."""
     ink, mk, inkh = _fp(); R = 1.35 if reel else 1.0
-    im = fun_bg(w, h, seed=seed if seed is not None else (7 if s.get("reveal") else 8)); d = ImageDraw.Draw(im); y = (y0 if y0 is not None else 230) if reel else 80
+    im = fun_bg(w, h, seed=seed if seed is not None else (7 if s.get("reveal") else 8)); d = ImageDraw.Draw(im); y = (y0 if y0 is not None else 230) if reel else mast_paste(im, p) + 30
     foot = 250 if reel else 140
     st = F.sticker(s.get("pill", "BIBLE CHALLENGE"), font("bold", int(36 * R)), inkh); im.paste(st, (60, y), st); y += st.height + 20
     cta = F.sticker(s.get("cta", "I-comment ang sagot mo!"), font("bold", int(38 * R)), inkh, fill=rgb(F.FUN[FUNC["name"]][4]), angle=-3)
@@ -546,7 +586,7 @@ def fun_quiz(post, out):
 
 def quiz_reel(s, p, seed):
     m = []; quiz_canvas(s, p, W, H, reel=True, seed=seed, y0=0, measure=m)
-    top = max(140, int((H - 190 - m[0]) / 2))
+    top = max(CONTENT_TOP + 40, int((H - 190 - m[0]) / 2))
     return quiz_canvas(s, p, W, H, reel=True, seed=seed, y0=top), top
 
 def fun_quizslide(s, p):
@@ -556,7 +596,7 @@ def fun_quizslide(s, p):
     if s.get("reveal"):
         q = dict(s); q["reveal"] = False; q["pill"] = s.get("qpill", "ANG TANONG"); q["cta"] = s.get("qcta", "Ano ang sagot mo?")
         if s.get("big"): q.pop("big", None); q["clues"] = s.get("clues")
-        m = []; quiz_canvas(s, p, W, H, reel=True, seed=7, y0=0, measure=m); top = max(140, int((H - 190 - m[0]) / 2))
+        m = []; quiz_canvas(s, p, W, H, reel=True, seed=7, y0=0, measure=m); top = max(CONTENT_TOP + 40, int((H - 190 - m[0]) / 2))
         A = np.asarray(quiz_canvas(q, p, W, H, reel=True, seed=7, y0=top)); B = np.asarray(quiz_canvas(s, p, W, H, reel=True, seed=7, y0=top))
         at = float(s.get("reveal_at", 2.2))
         def fr(t, dur):
@@ -581,6 +621,7 @@ def render_reel(post, out, music_offset=0):
     FUN_KINDS["quiz"] = fun_quizslide; FUNC["name"] = post.get("palette", FUNC["name"])
     kinds = dict(KINDS, **FUN_KINDS) if style == "fun" else KINDS
     fns = [(kinds[s["t"]](s, p), float(s.get("dur", 3.2))) for s in slides]
+    mast = mast_overlay(p); ends = [s["t"] == "end" for s in slides]
     starts, t = [], 0
     for _, dur in fns: starts.append(t); t += dur
     total = t; n = int(round(total * FPS))
@@ -597,16 +638,17 @@ def render_reel(post, out, music_offset=0):
         if i + 1 < len(fns) and dur - lt < FADE:
             a = 1 - (dur - lt) / FADE; nf = fns[i + 1][0](0, fns[i + 1][1])
             fr = cv2.addWeighted(fr, 1 - a, nf, a, 0)
+        if not ends[i]: fr = mast(fr)
         pr.stdin.write(np.ascontiguousarray(fr).tobytes())
     pr.stdin.close(); pr.wait()
     # poster for the kit page
-    fn, dur = fns[0]; Image.fromarray(fn(dur * .5, dur)).resize((360, 640), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
+    fn, dur = fns[0]; Image.fromarray(mast(fn(dur * .5, dur))).resize((360, 640), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("reel", out, f"{total:.1f}s")
 
 def render_image(post, out):
     p = post["strand"]; s = post["layout"]; w, h = 1080, 1350
     bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
-    im = background(p, w, h); d = ImageDraw.Draw(im); y = 70
+    im = background(p, w, h); d = ImageDraw.Draw(im); y = mast_paste(im, p) + 34
     if s.get("pill"): y = pill(d, (70, y), s["pill"], p, 32) + 24
     f = fit_font(d, s["head"], "head", s.get("fs", 74), 940, 3)
     y = text_block(d, (70, y), s["head"], f, tx, 940, 1.06) + 20
@@ -640,6 +682,7 @@ def render_carousel(post, outdir):
     bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
     for i, c in enumerate(cards):
         im = background(p, w, h); d = ImageDraw.Draw(im); t = c.get("t", "point")
+        if t != "end": mast_paste(im, p)
         if t == "cover":
             y = 210
             y = pill(d, (80, y), c.get("pill", "GABAY"), p, 40) + 50
@@ -666,7 +709,7 @@ def render_carousel(post, outdir):
             text_block(d, (80, y), "Libre, walang sign-up, para sa Pilipino.", font("body", 36), ac, 920, 1.3, "center")
         else:
             def draw_point(dd, k):
-                y = 150
+                y = 190
                 if c.get("num"):
                     nf = font("head", int(170 * k)); dd.text((76, y - 30), str(c["num"]), font=nf, fill=ac); y += int(190 * k)
                 if c.get("label"): y = pill(dd, (80, y), c["label"], p, 36) + 40
