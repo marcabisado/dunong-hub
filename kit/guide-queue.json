@@ -23,9 +23,9 @@
      {"title": "Ligtas na paggamit ng phone ng bata", "status": "todo"},
      {"title": "Family devotion sa bahay: simpleng paraan", "status": "todo"}]},
   "bantay":  {"repo": "marcabisado/dunong-bantay", "site": "bantay.dunong.org", "last": null, "topics": [
-     {"title": "Valentine at love scam (bago mag-Pebrero)", "status": "todo"},
+     {"title": "Valentine at love scam (bago mag-Pebrero)", "status": "dropped", "note": "Already covered by the existing /gabay/love-scam guide (checked 2026-12-23)."},
      {"title": "Graduation at job scam (Marso)", "status": "todo"},
-     {"title": "Travel at promo ticket scam (bago mag-summer)", "status": "todo"}]},
+     {"title": "Travel at promo ticket scam (bago mag-summer)", "status": "todo", "slug": "travel-booking-scam", "note": "Draft saved on dunong-hub branch guide-drafts/2026-12-23 (kit/guide-drafts/) on 2026-12-23; no PR yet because the scheduled task had no push access to this repo. Open the PR from that patch instead of rewriting it."}]},
   "presyo":  {"repo": "marcabisado/dunong-presyo", "site": "presyo.dunong.org", "last": null, "topics": [
      {"title": "Tipid sa kuryente sa bahay: ano ang malaki ang konsumo", "status": "todo"},
      {"title": "Paano basahin ang Meralco bill", "status": "todo"}]},
@@ -34,6 +34,6 @@
      {"title": "Graduation certificate wording (Sunday School at Bible class)", "status": "todo"}]},
   "laro":    {"repo": "marcabisado/dunong-laro", "site": "laro.dunong.org", "last": null, "topics": [
      {"title": "Holy Week Bible quiz night: paano ihanda", "status": "todo"},
-     {"title": "Valentine youth night games mula sa Biblia", "status": "todo"}]}
+     {"title": "Valentine youth night games mula sa Biblia", "status": "todo", "slug": "valentine-youth-night-bible-games", "note": "Draft saved on dunong-hub branch guide-drafts/2026-12-23 (kit/guide-drafts/) on 2026-12-23; no PR yet because the scheduled task had no push access to this repo. Open the PR from that patch instead of rewriting it."}]}
  }
 }
