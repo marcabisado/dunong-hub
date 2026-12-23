@@ -152,7 +152,12 @@ def fb_reel(graph, page_id, tok, url, caption):
                      "video_state": "PUBLISHED", "description": caption}, token=tok)
     if not fin.get("success"): raise GraphError(f"Reel publish failed: {fin}")
     for _ in range(30):
-        st = graph.call("GET", vid, {"fields": "status"}, token=tok).get("status") or {}
+        # Facebook has already accepted the reel here. If only this look-up fails, the post still counts as
+        # done: treating it as failed would post the reel a second time.
+        try:
+            st = graph.call("GET", vid, {"fields": "status"}, token=tok).get("status") or {}
+        except (GraphError, urllib.error.URLError, TimeoutError) as e:
+            print(f"status look-up failed, trying again: {e}"); time.sleep(10); continue
         if st.get("video_status") == "error" or (st.get("processing_phase") or {}).get("status") == "error":
             raise GraphError(f"Facebook couldn't process the reel: {json.dumps(st)[:300]}")
         if (st.get("publishing_phase") or {}).get("status") == "complete" or st.get("video_status") == "ready":
@@ -229,8 +234,16 @@ def main():
         return 1 if a.check else 0
     graph = Graph(token, cfg["graph_version"])
     if a.check:
-        pid, name, _ = resolve(graph, cfg)
+        pid, name, page_tok = resolve(graph, cfg)
         print(f"OK Facebook Page: {name} ({pid})")
+        for key, e in log["posts"].items():   # is each of today's posts really on the Page?
+            if e.get("date") == now.strftime("%Y-%m-%d") and e.get("id"):
+                try:
+                    r = graph.call("GET", e["id"], {"fields": "permalink_url" if "_" in e["id"] else "permalink_url,published,status"}, token=page_tok)
+                    print(f"{e['time']} {key}: {json.dumps(r)[:400]}")
+                except GraphError as err: print(f"{e['time']} {key}: NOT FOUND {err}")
+        vids = graph.call("GET", f"{pid}/video_reels", {"fields": "id,created_time,permalink_url,description", "limit": "6"}, token=page_tok).get("data", [])
+        for v in vids: print("REEL", v.get("created_time"), v.get("id"), v.get("permalink_url"), (v.get("description") or "")[:50].replace("\n", " "))
         print("Due right now: " + (", ".join(f"{p['time']} {p.get('title', '')[:40]}" for _, _, p, _ in due(cfg, log, now)) or "none"))
         print("Auto-posting is " + ("ON" if cfg["enabled"] else "OFF (set \"enabled\": true in kit/autopost.json)"))
         return 0
