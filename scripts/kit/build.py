@@ -764,7 +764,8 @@ def platforms_for(post):
     t, k = post.get("time", ""), post.get("kind")
     p = ["fb"]
     if t in ("12:00 NN", "4:00 PM", "8:00 PM") or (k == "carousel" and t in ("10:00 AM", "9:00 PM")): p.append("ig")
-    if k == "reel": p += ["tt", "yt"]
+    # from Dec 28, 2026 the 8:30 PM Bible Challenge reel is for Facebook only (owner, Dec 23): fewer uploads by hand
+    if k == "reel" and not (t == "8:30 PM" and post.get("date", "") >= "2026-12-28"): p += ["tt", "yt"]
     return p
 
 def brand_captions(post):
