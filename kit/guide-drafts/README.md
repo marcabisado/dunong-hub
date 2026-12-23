@@ -10,4 +10,4 @@ To turn one into a PR, in the site repo:
     git push -u origin guide/<slug>
 
 - dunong-bantay_travel-booking-scam.patch → /gabay/travel-booking-scam and /en/guides/travel-booking-scam
-- dunong-laro_valentine-youth-night-bible-games.patch → /guides/valentine-youth-night-bible-games/
+- dunong-laro_love-of-god-youth-night-bible-games.patch → /guides/love-of-god-youth-night-bible-games/
