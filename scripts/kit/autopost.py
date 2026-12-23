@@ -2,7 +2,9 @@
 """Auto-post the Dunong posting Kit to the Dunong Facebook Page (Facebook only; Instagram, TikTok
 and YouTube stay manual).
 
-Runs from GitHub Actions (.github/workflows/kit-autopost.yml) every 10 minutes, 9 AM to 11 PM Manila.
+Runs from GitHub Actions (.github/workflows/kit-autopost.yml) 8 AM to 11 PM Manila. GitHub starts
+the job late and only about once an hour, so each run stays on while a post is coming up (--next-wait)
+and posts at its exact time.
 For every post in the current week (kit/weeks/index.json -> kit/weeks/<id>.json) dated today whose time
 has come and is not more than `grace_hours` late, it publishes with the post's Facebook caption
 (captions.fb.text):
@@ -20,6 +22,7 @@ assigned to that System User.
   python3 scripts/kit/autopost.py            # post what is due (needs "enabled": true)
   python3 scripts/kit/autopost.py --check    # check the token and Page; posts nothing
   python3 scripts/kit/autopost.py --dry-run  # show what would be posted now; posts nothing
+  python3 scripts/kit/autopost.py --next-wait 120  # seconds until the next post in 120 minutes (empty = none)
 Standard library only.
 """
 import argparse, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -196,11 +199,27 @@ def due(cfg, log, now):
     return sorted(out, key=lambda x: x[0])
 
 
+def next_wait(cfg, log, now, window):
+    """Seconds until the job should look again, or None when nothing is coming within `window` minutes."""
+    if not cfg["enabled"] or now.strftime("%Y-%m-%d") < str(cfg.get("start_date") or ""): return None
+    if due(cfg, log, now): return 300   # a failed post waits 5 minutes before its next try
+    secs = now.hour * 3600 + now.minute * 60 + now.second; waits = []
+    for week, p in current_posts(now):
+        t = parse_time(p.get("time")); e = log["posts"].get(f"{week}|{p['id']}", {})
+        if t is None or p.get("autopost") is False or e.get("id") or e.get("tries", 0) >= int(cfg["max_tries"]): continue
+        if not ((p.get("captions") or {}).get("fb") or {}).get("text"): continue
+        if 0 < t * 60 - secs <= window * 60: waits.append(t * 60 - secs + 3)
+    return min(waits) if waits else None
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--next-wait", type=int, metavar="MINUTES")
     a = ap.parse_args()
     cfg = dict(DEFAULTS, **load(CFG_PATH, {})); log = load(LOG_PATH, {"updated": "", "posts": {}}); log.setdefault("posts", {})
     now = now_manila()
+    if a.next_wait:
+        w = next_wait(cfg, log, now, a.next_wait); print("" if w is None else w); return 0
     if a.dry_run:
         for t, week, p, key in due(cfg, log, now): print(f"DUE {p['time']}: {p['kind']} {p['id']} · {p.get('title', '')}")
         print("dry run: nothing posted"); return 0

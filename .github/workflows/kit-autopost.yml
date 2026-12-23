@@ -4,8 +4,9 @@ name: Kit auto-post to Facebook
 
 on:
   schedule:
-    # every 10 minutes, 9:00 AM to 10:59 PM Manila (01:00–14:59 UTC)
-    - cron: "*/10 1-14 * * *"
+    # 8:00 AM to 10:59 PM Manila (00:00–14:59 UTC). GitHub skips most of these and starts late, so a run
+    # that finds a post coming within 2 hours stays on and posts it at its exact time.
+    - cron: "4-59/10 0-14 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   autopost:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,33 +37,41 @@ jobs:
             kit/weeks
           sparse-checkout-cone-mode: false
 
-      - name: Media list (file checks only)
-        run: |
-          for f in $(git ls-tree -r --name-only HEAD kit/media | head -2000); do mkdir -p "$(dirname "$f")"; touch "$f"; done
-
-      - name: Post what's due
+      - name: Post what's due, and wait for the next post
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           MODE: ${{ github.event.inputs.mode || 'post' }}
         run: |
-          case "$MODE" in
-            check) python3 scripts/kit/autopost.py --check ;;
-            dry-run) python3 scripts/kit/autopost.py --dry-run ;;
-            *) python3 scripts/kit/autopost.py ;;
-          esac
-
-      - name: Save the posting log
-        if: always()
-        # --autostash: the empty media placeholders from the first step count as unstaged changes,
-        # and a plain pull --rebase refused to run, so the log was never saved and posts repeated.
-        run: |
-          if git diff --quiet -- kit/autopost-log.json; then exit 0; fi
           git config user.name "marcabisado"
           git config user.email "marcabisado@users.noreply.github.com"
-          git add kit/autopost-log.json
-          git commit -m "Kit auto-post log $(TZ=Asia/Manila date +'%Y-%m-%d %H:%M')"
-          for i in 1 2 3; do
-            git pull --rebase --autostash --quiet origin main && git push origin HEAD:main && exit 0
-            sleep 5
+          # empty stand-ins for the media files, so the script can check that they exist
+          media_list() { git ls-tree -r --name-only HEAD kit/media | head -4000 | while read -r f; do [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; touch "$f"; }; done; }
+          # --autostash: the stand-ins count as unstaged changes, and a plain pull --rebase refuses to run
+          fresh() { for i in 1 2 3; do git pull --rebase --autostash --quiet origin main && return 0; sleep 5; done; return 1; }
+          save_log() {
+            if git diff --quiet -- kit/autopost-log.json; then return 0; fi
+            git add kit/autopost-log.json
+            git commit -q -m "Kit auto-post log $(TZ=Asia/Manila date +'%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do fresh && git push -q origin HEAD:main && return 0; sleep 5; done
+            return 1
+          }
+          media_list
+          case "$MODE" in
+            check) python3 scripts/kit/autopost.py --check; exit ;;
+            dry-run) python3 scripts/kit/autopost.py --dry-run; exit ;;
+          esac
+          rc=0; end=$(( $(date +%s) + 3 * 3600 ))
+          while true; do
+            python3 scripts/kit/autopost.py || rc=1
+            # never go on without a saved log: that is what stops a post from going out twice
+            save_log || { echo "The posting log could not be saved; stopping."; exit 1; }
+            [ "$(date +%s)" -lt "$end" ] || break
+            w=$(python3 scripts/kit/autopost.py --next-wait 120)
+            [ -n "$w" ] || { echo "No post in the next 2 hours."; break; }
+            echo "Waiting $w seconds for the next post."
+            sleep "$w"
+            # the Kit may have changed while waiting
+            fresh || echo "Could not get the latest Kit; using the copy at hand."
+            media_list
           done
-          exit 1
+          exit $rc
