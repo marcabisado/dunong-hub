@@ -23,18 +23,18 @@
   "dunong":  {"repo": "marcabisado/dunong-hub", "site": "dunong.org/gabay", "last": null, "topics": [
      {"title": "Ligtas na paggamit ng phone ng bata", "status": "todo"},
      {"title": "Family devotion sa bahay: simpleng paraan", "status": "todo"}]},
-  "bantay":  {"repo": "marcabisado/dunong-bantay", "site": "bantay.dunong.org", "last": null, "topics": [
+  "bantay":  {"repo": "marcabisado/dunong-bantay", "site": "bantay.dunong.org", "last": "2026-12-23", "topics": [
      {"title": "Valentine at love scam (bago mag-Pebrero)", "status": "dropped", "note": "Already covered by the existing /gabay/love-scam guide (checked 2026-12-23)."},
      {"title": "Graduation at job scam (Marso)", "status": "todo"},
-     {"title": "Travel at promo ticket scam (bago mag-summer)", "status": "drafted", "slug": "travel-booking-scam", "pr": "https://github.com/marcabisado/dunong-bantay/pull/2", "date": "2026-12-23", "note": "PR opened 2026-12-23 from the draft saved on dunong-hub branch guide-drafts/2026-12-23."}]},
+     {"title": "Travel at promo ticket scam (bago mag-summer)", "status": "published", "slug": "travel-booking-scam", "pr": "https://github.com/marcabisado/dunong-bantay/pull/2", "date": "2026-12-23", "note": "PR opened 2026-12-23 from the draft saved on dunong-hub branch guide-drafts/2026-12-23."}]},
   "presyo":  {"repo": "marcabisado/dunong-presyo", "site": "presyo.dunong.org", "last": null, "topics": [
      {"title": "Tipid sa kuryente sa bahay: ano ang malaki ang konsumo", "status": "todo"},
      {"title": "Paano basahin ang Meralco bill", "status": "todo"}]},
   "agapay":  {"repo": "marcabisado/dunong-lingkod", "site": "agapay.dunong.org", "last": null, "topics": [
      {"title": "VBS checklist gamit ang libreng tools", "status": "todo"},
      {"title": "Graduation certificate wording (Sunday School at Bible class)", "status": "todo"}]},
-  "laro":    {"repo": "marcabisado/dunong-laro", "site": "laro.dunong.org", "last": null, "topics": [
+  "laro":    {"repo": "marcabisado/dunong-laro", "site": "laro.dunong.org", "last": "2026-12-23", "topics": [
      {"title": "Holy Week Bible quiz night: paano ihanda", "status": "todo"},
-     {"title": "Love of God Youth Night: Bible games (owner: do not call it Valentine)", "status": "drafted", "slug": "love-of-god-youth-night-bible-games", "pr": "https://github.com/marcabisado/dunong-laro/pull/2", "date": "2026-12-23", "note": "PR opened 2026-12-23 from the draft saved on dunong-hub branch guide-drafts/2026-12-23."}]}
+     {"title": "Love of God Youth Night: Bible games (owner: do not call it Valentine)", "status": "published", "slug": "love-of-god-youth-night-bible-games", "pr": "https://github.com/marcabisado/dunong-laro/pull/2", "date": "2026-12-23", "note": "PR opened 2026-12-23 from the draft saved on dunong-hub branch guide-drafts/2026-12-23."}]}
  }
 }
