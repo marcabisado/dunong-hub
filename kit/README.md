@@ -86,6 +86,20 @@ Captions carry the name too: `brand_captions()` in build.py adds "Mula sa Dunong
 | Sat | image | Reading (Basa), image |
 | Sun | reel | Weddings and wakes (Agapay, Damayan), carousel |
 
+## Hooks, endings and series (from Dec 28, 2026)
+
+- The first words on screen are the viewer's problem, as a question they say yes to ("Worship leader ka ba na walang chords tuwing Linggo?", "Magkano talaga ang pamasahe mo?"). The Dunong masthead is on every frame, but no logo, title or "BAGO" slide comes before the hook.
+- The opening makes a promise that only the last screen pays off. One idea and at most 5 screens; aim for 15 to 22 seconds.
+- Give people something to send or save: dates, amounts, lists, steps. No "i-share kay Nanay", "i-tag" or "comment YES".
+- Name the series and its next post in the end card or caption: "Bible Challenge araw-araw, 4 PM", "Presyo tuwing Martes, 6 PM".
+- One destination per post: a guide page, an app to install, the pastors' group or the email list.
+
+## Bible Challenge test (Dec 28, 2026 to Jan 10, 2027)
+
+- Mon, Wed, Fri, Sun: question at 4:00 PM, answer at 8:30 PM (as in the Bible Challenge section).
+- Tue, Thu, Sat: each reel is complete by itself. The 4:00 PM reel is one `"t": "quiz"` slide with `"reveal": true, "timer": true, "reveal_at": 6` (time to read, a countdown bar, then the answer with its reference), then the end slide. The 8:30 PM reel is a HARDER question from the same game, built the same way. Its caption says so, and neither caption gives the answer away.
+- Give these posts `"test": "split"` or `"test": "reveal"` so they can be compared on Jan 10 by average % watched and comments per 1,000 views.
+
 ## Awitan every day (from Dec 28, 2026)
 
 Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has at least 7 Awitan posts, one a day at 12:00 NN: a mix of reels, images and at most 1 carousel. Follow the "Awitan" section of the Masterplan for the weekly themes and hooks.
@@ -98,4 +112,4 @@ Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has 
 
 ## Which platforms get which post
 
-Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only. Instagram gets the 3 to 4 best a day: the 12 NN, 4 PM and 8 PM videos, the 10 AM Gabay carousel and a 9 PM Balitang Panalo carousel. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook and Instagram.
+Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only. Instagram gets the 12 NN Awitan post and the 4 PM Bible Challenge (from Dec 28, 2026). A week is 28 posts on Facebook, 21 reels each on TikTok and YouTube Shorts, and 14 on Instagram. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook and Instagram.

@@ -1168,13 +1168,6 @@
    "title": "Pasko Bible Bakbakan: ginagawa ng mga Pinoy tuwing Pasko",
    "slides": [
     {
-     "t": "hook",
-     "pill": "BIBLE CHALLENGE",
-     "head": "Pasko *Bakbakan!* 6 na sagot sa board.",
-     "fs": 124,
-     "dur": 2.6
-    },
-    {
      "t": "quiz",
      "pill": "BIBLE CHALLENGE · BIBLE BAKBAKAN",
      "head": "Magbigay ng *ginagawa ng mga Pinoy* tuwing Pasko!",
@@ -1241,7 +1234,7 @@
     "tt",
     "yt"
    ],
-   "v": 1797907357
+   "v": 1797997448
   },
   {
    "id": "r11",
@@ -1256,10 +1249,10 @@
    "slides": [
     {
      "t": "hook",
-     "pill": "BAGO: COMMUTE MO",
-     "head": "Commuter, saan ka pupunta ngayong Pasko?",
-     "sub": "Ruta, pamasahe at oras ng biyahe, isang tap lang.",
-     "dur": 3.2
+     "pill": "PARA SA COMMUTERS",
+     "head": "Magkano talaga ang pamasahe mo ngayong Pasko?",
+     "sub": "Alamin bago ka umalis ng bahay.",
+     "dur": 2.8
     },
     {
      "t": "screen",
@@ -1304,7 +1297,7 @@
    "captions": {
     "fb": {
      "title": "Bago: Commute Mo, ruta at pamasahe ngayong Pasko",
-     "text": "Commuter, saan ka pupunta ngayong Pasko? 🚌🚆\n\nSa Commute Mo, i-type lang kung saan ka galing at saan ka pupunta. Lalabas ang pinakamabilis at pinakamurang ruta, ang kabuuang pamasahe at ang oras ng biyahe depende sa trapiko.\n\n🚍 Jeep, city bus, UV Express, P2P at provincial bus\n🚆 LRT-1, LRT-2 at MRT-3\n🎓 Discount para sa estudyante, senior at PWD\n\nTantiya ito, hindi live traffic. Sundin pa rin ang pamasaheng nakapaskil sa sasakyan.\n\nhttps://presyo.dunong.org/commute/ #CommuteMo #Commute #Pamasahe #DunongPresyo\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Magkano talaga ang pamasahe mo ngayong Pasko? 🚌🚆\n\nSa Commute Mo, i-type lang kung saan ka galing at saan ka pupunta. Lalabas ang pinakamabilis at pinakamurang ruta, ang kabuuang pamasahe at ang oras ng biyahe depende sa trapiko.\n\n🚍 Jeep, city bus, UV Express, P2P at provincial bus\n🚆 LRT-1, LRT-2 at MRT-3\n🎓 Discount para sa estudyante, senior at PWD\n\nTantiya ito, hindi live traffic. Sundin pa rin ang pamasaheng nakapaskil sa sasakyan.\n\nhttps://presyo.dunong.org/commute/ #CommuteMo #Commute #Pamasahe #DunongPresyo\nLibre, walang sign-up, para sa Pilipino."
     },
     "ig": {
      "cover": "SAAN KA PUPUNTA? 🚌",
@@ -1324,7 +1317,7 @@
     "tt",
     "yt"
    ],
-   "v": 1797907362
+   "v": 1797997453
   },
   {
    "id": "r12",
@@ -1340,9 +1333,9 @@
     {
      "t": "hook",
      "pill": "GABAY PARA SA MAGULANG",
-     "head": "Magulang, 15 minuto lang araw-araw para gumaling magbasa ang anak.",
+     "head": "Hirap bang magbasa ang anak mo? 15 minuto lang araw-araw.",
      "fs": 100,
-     "dur": 3.4
+     "dur": 3.0
     },
     {
      "t": "list",
@@ -1376,7 +1369,7 @@
    "captions": {
     "fb": {
      "title": "15 minutong pagbasa araw-araw sa bahay",
-     "text": "Magulang, kuya, ate o volunteer tutor: hindi kailangan ng mahal na tutor para gumaling magbasa ang bata. 📖 15 minuto lang araw-araw:\n\n⏱ 3 min warm-up (8 hanggang 10 salita)\n⏱ 3 min ikaw muna ang babasa\n⏱ 3 min sabayang pagbasa at echo reading\n⏱ 4 min repeated reading\n⏱ 2 min pag-usapan ang kuwento\n\nIsang beses kada linggo, gumawa ng one-minute reading at isulat sa notebook.\n\nBuong gabay: https://dunong.org/gabay/paano-turuan-magbasa-ang-bata-sa-bahay/ #Pagbasa #Magulang #Dunong\nLibre, walang sign-up, para sa Pilipino."
+     "text": "Hirap bang magbasa ang anak mo?\nMagulang, kuya, ate o volunteer tutor: hindi kailangan ng mahal na tutor para gumaling magbasa ang bata. 📖 15 minuto lang araw-araw:\n\n⏱ 3 min warm-up (8 hanggang 10 salita)\n⏱ 3 min ikaw muna ang babasa\n⏱ 3 min sabayang pagbasa at echo reading\n⏱ 4 min repeated reading\n⏱ 2 min pag-usapan ang kuwento\n\nIsang beses kada linggo, gumawa ng one-minute reading at isulat sa notebook.\n\nBuong gabay: https://dunong.org/gabay/paano-turuan-magbasa-ang-bata-sa-bahay/ #Pagbasa #Magulang #Dunong\nLibre, walang sign-up, para sa Pilipino."
     },
     "ig": {
      "cover": "15 MINUTO LANG ARAW-ARAW",
@@ -1397,7 +1390,7 @@
     "tt",
     "yt"
    ],
-   "v": 1797907370
+   "v": 1797997462
   },
   {
    "id": "q06",

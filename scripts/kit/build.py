@@ -599,8 +599,13 @@ def fun_quizslide(s, p):
         m = []; quiz_canvas(s, p, W, H, reel=True, seed=7, y0=0, measure=m); top = max(CONTENT_TOP + 40, int((H - 190 - m[0]) / 2))
         A = np.asarray(quiz_canvas(q, p, W, H, reel=True, seed=7, y0=top)); B = np.asarray(quiz_canvas(s, p, W, H, reel=True, seed=7, y0=top))
         at = float(s.get("reveal_at", 2.2))
+        bc = np.array(rgb(F.FUN[FUNC["name"]][4]), np.uint8); by, bh = max(60, top - 60), 26
         def fr(t, dur):
-            if t < at: return A
+            if t < at:
+                if not s.get("timer"): return A
+                out = A.copy(); x1 = 60 + int((W - 120) * max(0, 1 - t / at))   # countdown to the reveal
+                out[by:by + bh, 60:W - 60] = (out[by:by + bh, 60:W - 60] * .55).astype(np.uint8); out[by:by + bh, 60:x1] = bc
+                return out
             u = min(1, (t - at) / .25)
             return cv2.addWeighted(A, 1 - u, B, u, 0) if u < 1 else B
         return fr
@@ -755,7 +760,7 @@ def render_carousel(post, outdir):
 
 def platforms_for(post):
     """Where a post goes (owner's split, Dec 18): Facebook gets everything (auto-posted); TikTok and YouTube Shorts get the videos;
-    Instagram gets the 3 to 4 best a day (12 NN, 4 PM and 8 PM videos, the 10 AM Gabay carousel, 9 PM Balitang Panalo carousels)."""
+    Instagram gets the 12 NN Awitan post and the 4 PM Bible Challenge (from Dec 28; the other times below are the older schedule)."""
     t, k = post.get("time", ""), post.get("kind")
     p = ["fb"]
     if t in ("12:00 NN", "4:00 PM", "8:00 PM") or (k == "carousel" and t in ("10:00 AM", "9:00 PM")): p.append("ig")
