@@ -1,5 +1,6 @@
 {
  "about": "Queue for the weekly guide-writing task. Each week: 2 guides from 2 different strands, taking the strand that waited longest (see 'last' dates). Status: todo -> drafted (PR open, waiting for the owner's approval) -> published (merged) or dropped. Add new ideas to the end of a strand's list.",
+ "rules": ["Owner rule (Dec 23, 2026): never use the word \"Valentine\" in a guide title, slug, heading or text on any Dunong site. For February guides use names like \"Love of God\" instead (e.g. \"Love of God Youth Night\")."],
  "strands": {
   "asenso":  {"repo": "marcabisado/dunong-asenso", "site": "asenso.dunong.org", "last": null, "topics": [
      {"title": "Emergency fund: magkano at saan itatabi", "status": "todo"},
