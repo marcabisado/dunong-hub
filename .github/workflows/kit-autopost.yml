@@ -29,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main   # a run that waited in the queue must see the newest posting log, not the one from when it was queued
           fetch-depth: 1
           sparse-checkout: |
             scripts/kit/autopost.py
@@ -60,6 +61,8 @@ jobs:
             check) python3 scripts/kit/autopost.py --check; exit ;;
             dry-run) python3 scripts/kit/autopost.py --dry-run; exit ;;
           esac
+          fresh || { echo "Could not load the latest posting log; posting nothing."; exit 1; }
+          media_list
           rc=0; end=$(( $(date +%s) + 3 * 3600 ))
           while true; do
             python3 scripts/kit/autopost.py || rc=1
@@ -71,7 +74,7 @@ jobs:
             echo "Waiting $w seconds for the next post."
             sleep "$w"
             # the Kit may have changed while waiting
-            fresh || echo "Could not get the latest Kit; using the copy at hand."
+            fresh || { echo "Could not load the latest posting log; stopping."; exit 1; }
             media_list
           done
           exit $rc
