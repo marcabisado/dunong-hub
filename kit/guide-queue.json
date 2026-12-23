@@ -34,6 +34,6 @@
      {"title": "Graduation certificate wording (Sunday School at Bible class)", "status": "todo"}]},
   "laro":    {"repo": "marcabisado/dunong-laro", "site": "laro.dunong.org", "last": null, "topics": [
      {"title": "Holy Week Bible quiz night: paano ihanda", "status": "todo"},
-     {"title": "Valentine youth night games mula sa Biblia", "status": "todo", "slug": "valentine-youth-night-bible-games", "note": "Draft saved on dunong-hub branch guide-drafts/2026-12-23 (kit/guide-drafts/) on 2026-12-23; no PR yet because the scheduled task had no push access to this repo. Open the PR from that patch instead of rewriting it."}]}
+     {"title": "Love of God Youth Night: Bible games (owner: do not call it Valentine)", "status": "todo", "slug": "love-of-god-youth-night-bible-games", "note": "Draft saved on dunong-hub branch guide-drafts/2026-12-23 (kit/guide-drafts/) on 2026-12-23; no PR yet because the scheduled task had no push access to this repo. Open the PR from that patch instead of rewriting it."}]}
  }
 }
