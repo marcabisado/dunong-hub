@@ -1,0 +1,492 @@
+From cccb5cef2532241a4b47a610128aa3ea20fd9571 Mon Sep 17 00:00:00 2001
+From: marcabisado <marcabisado@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 14:22:35 +0800
+Subject: [PATCH] New guide: Travel at Booking Scam: Pekeng Resort, Promo
+ Ticket at Staycation
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ en/guides/index.html               |   2 +-
+ en/guides/travel-booking-scam.html | 105 +++++++++++++++++++++++++++++
+ en/index.html                      |   2 +-
+ gabay/index.html                   |   2 +-
+ gabay/travel-booking-scam.html     | 105 +++++++++++++++++++++++++++++
+ index.html                         |   2 +-
+ sitemap.xml                        |  66 +++++++++---------
+ tools/guides.py                    |  52 ++++++++++++++
+ tools/guides_en.py                 |  50 ++++++++++++++
+ 9 files changed, 350 insertions(+), 36 deletions(-)
+ create mode 100644 en/guides/travel-booking-scam.html
+ create mode 100644 gabay/travel-booking-scam.html
+
+diff --git a/en/guides/index.html b/en/guides/index.html
+index b68e699..e73fe70 100644
+--- a/en/guides/index.html
++++ b/en/guides/index.html
+@@ -34,7 +34,7 @@
+ 
+ <section class="hero"><h1>Guides against scams</h1>
+ <p>Simple explanations of common scams in the Philippines — how they work, how to recognize them, and what to do.</p></section>
+-<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/holiday-13th-month-scam"><strong>Holiday and 13th Month Pay Scams</strong><span>Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.</span></a><a class="gcard" href="/en/guides/online-selling-scam"><strong>Online Selling Scams</strong><span>Bogus sellers, fake payment screenshots and &quot;I overpaid.&quot;</span></a><a class="gcard" href="/en/guides/loan-app-scam"><strong>Loan App Scams and Harassment</strong><span>Fake loans with a &quot;processing fee,&quot; and lending apps that threaten you.</span></a><a class="gcard" href="/en/guides/investment-scam"><strong>Investment Scams</strong><span>Doubling, paluwagan, crypto or trading with &quot;guaranteed&quot; profits.</span></a><a class="gcard" href="/en/guides/prize-promo-scam"><strong>Fake Promos</strong><span>Fake raffles or promos that make you pay before you get the prize.</span></a><a class="gcard" href="/en/guides/love-scam"><strong>Romance Scams</strong><span>An online relationship that ends in requests for money or a &quot;customs fee.&quot;</span></a><a class="gcard" href="/en/guides/hacked-account-scam"><strong>Hacked Accounts</strong><span>A friend suddenly borrowing, a &quot;new number,&quot; or an &quot;is this you?&quot; link.</span></a><a class="gcard" href="/en/guides/fake-ayuda-scam"><strong>Fake Aid (Ayuda)</strong><span>Fake links for ayuda, cash assistance or government subsidies.</span></a></div>
++<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/holiday-13th-month-scam"><strong>Holiday and 13th Month Pay Scams</strong><span>Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.</span></a><a class="gcard" href="/en/guides/online-selling-scam"><strong>Online Selling Scams</strong><span>Bogus sellers, fake payment screenshots and &quot;I overpaid.&quot;</span></a><a class="gcard" href="/en/guides/loan-app-scam"><strong>Loan App Scams and Harassment</strong><span>Fake loans with a &quot;processing fee,&quot; and lending apps that threaten you.</span></a><a class="gcard" href="/en/guides/investment-scam"><strong>Investment Scams</strong><span>Doubling, paluwagan, crypto or trading with &quot;guaranteed&quot; profits.</span></a><a class="gcard" href="/en/guides/prize-promo-scam"><strong>Fake Promos</strong><span>Fake raffles or promos that make you pay before you get the prize.</span></a><a class="gcard" href="/en/guides/love-scam"><strong>Romance Scams</strong><span>An online relationship that ends in requests for money or a &quot;customs fee.&quot;</span></a><a class="gcard" href="/en/guides/hacked-account-scam"><strong>Hacked Accounts</strong><span>A friend suddenly borrowing, a &quot;new number,&quot; or an &quot;is this you?&quot; link.</span></a><a class="gcard" href="/en/guides/fake-ayuda-scam"><strong>Fake Aid (Ayuda)</strong><span>Fake links for ayuda, cash assistance or government subsidies.</span></a><a class="gcard" href="/en/guides/travel-booking-scam"><strong>Travel and Booking Scams</strong><span>A too-cheap resort, flight or staycation that wants payment to a personal account right away.</span></a></div>
+ <div class="cta-box"><p><strong>Been scammed?</strong></p><a class="btn" href="/en/report">🚨 Where to report</a></div>
+ 
+ </main>
+diff --git a/en/guides/travel-booking-scam.html b/en/guides/travel-booking-scam.html
+new file mode 100644
+index 0000000..63adef1
+--- /dev/null
++++ b/en/guides/travel-booking-scam.html
+@@ -0,0 +1,105 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations</title>
++<meta name="description" content="Before you book for Holy Week and summer: how to spot fake resort pages, fake promo tickets and staycation scams, how to check if a booking is legit, and where…">
++<link rel="canonical" href="https://bantay.dunong.org/en/guides/travel-booking-scam">
++<link rel="alternate" hreflang="fil" href="https://bantay.dunong.org/gabay/travel-booking-scam">
++<link rel="alternate" hreflang="en" href="https://bantay.dunong.org/en/guides/travel-booking-scam">
++<link rel="alternate" hreflang="x-default" href="https://bantay.dunong.org/gabay/travel-booking-scam">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Dunong Bantay">
++<meta property="og:title" content="Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations | Dunong Bantay">
++<meta property="og:description" content="Before you book for Holy Week and summer: how to spot fake resort pages, fake promo tickets and staycation scams, how to check if a booking is legit, and where to report.">
++<meta property="og:url" content="https://bantay.dunong.org/en/guides/travel-booking-scam">
++<meta property="og:image" content="https://bantay.dunong.org/og.png">
++<meta property="og:locale" content="en_PH">
++<meta name="theme-color" content="#d9684f">
++<link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml">
++<link rel="apple-touch-icon" href="/icon-192.png?v=dl">
++<link rel="manifest" href="/manifest.json">
++<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
++<link rel="stylesheet" href="/header.css?v=9">
++<link rel="stylesheet" href="/style.css?v=9">
++<script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){var K='bantay-lang',v;try{v=localStorage.getItem(K)}catch(e){}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}})()</script>
++<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations", "description": "Before you book for Holy Week and summer: how to spot fake resort pages, fake promo tickets and staycation scams, how to check if a booking is legit, and where to report.", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Dunong"}, "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "mainEntityOfPage": "https://bantay.dunong.org/en/guides/travel-booking-scam"}</script>
++</head>
++<body>
++<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://bantay.dunong.org/" style="--dbc:#d9684f">Bantay</a><!-- dunong-search --><style>.dbar-q{margin-left:auto;gap:6px!important;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:600;font-size:14.5px}.dbar-q:hover{background:rgba(255,255,255,.22);text-decoration:none!important}.dbar-q svg{width:17px;height:17px;display:block}@media(max-width:380px){.dbar-q span{display:none}.dbar-q{padding:6px 8px}}.dbar-q.q-en{display:none!important}html[data-l=en] .dbar-q.q-tl,html[data-lang=en] .dbar-q.q-tl,html[lang^=en]:not([data-l=tl]):not([data-lang=tl]) .dbar-q.q-tl{display:none!important}html[data-l=en] .dbar-q.q-en,html[data-lang=en] .dbar-q.q-en,html[lang^=en]:not([data-l=tl]):not([data-lang=tl]) .dbar-q.q-en{display:inline-flex!important}</style><a class="dbar-q q-tl" href="https://dunong.org/hanap/" aria-label="Hanapin sa buong Dunong" lang="fil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Hanap</span></a><a class="dbar-q q-en" href="https://dunong.org/hanap/?l=en" aria-label="Search all of Dunong" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Search</span></a><!-- /dunong-search --></div></nav><!-- /dunong-bar -->
++<!-- dunong-follow --><div class="dfol" id="dfol" data-site="bantay" role="region" aria-label="Follow Dunong"><style>.dfol{display:block;width:100%;box-sizing:border-box;height:44px;overflow:hidden;background:#e6f7f5;border-bottom:1px solid #c4e9e3;color:#14386c;font:500 14.5px/1.2 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 max(5vw,16px);position:relative;z-index:4;flex:none;text-align:left}.dfol[hidden]{display:none!important}.dfol-in{max-width:1180px;height:44px;margin:0 auto;display:flex;align-items:center;gap:6px}.dfol-v{flex:1;min-width:0;height:44px;position:relative;touch-action:pan-y}.dfol-a{position:absolute;inset:0;display:flex;align-items:center;gap:10px;color:#14386c!important;text-decoration:none!important;transition:opacity .45s ease,transform .45s ease}.dfol-a[aria-hidden=true]{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}.dfol-a:focus-visible{outline:2px solid #14386c;outline-offset:-2px;border-radius:6px}.dfol-ic{flex:none;width:26px;height:26px;display:block}.dfol-t,.dfol-s{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dfol-s{display:none}.dfol-b{flex:none;margin-left:auto;background:#14386c;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.dfol-a:hover .dfol-b{background:#0e2a52}.dfol-n,.dfol-x{flex:none;width:32px;height:32px;border:0;background:none;color:#14386c;font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%;padding:0;opacity:.65}.dfol-n:hover,.dfol-x:hover{opacity:1;background:rgba(20,56,108,.08)}.dfol-n:focus-visible,.dfol-x:focus-visible{outline:2px solid #14386c;opacity:1}.dfol-n[hidden]{display:none}@media(max-width:600px){.dfol{font-size:14px;padding:0 6px 0 12px}.dfol-t{display:none}.dfol-s{display:block}.dfol-b{padding:6px 10px}}@media(prefers-reduced-motion:reduce){.dfol-a{transition:none}}@media print{.dfol{display:none!important}}</style><div class="dfol-in"><div class="dfol-v"><a class="dfol-a" href="https://www.facebook.com/profile.php?id=61597358663423" target="_blank" rel="noopener" data-k="fb"><svg class="dfol-ic" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1877f2"/><path d="M14.3 21v-6.6h2.2l.4-2.6h-2.6v-1.6c0-.8.3-1.3 1.4-1.3h1.3V6.6a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v1.9H9.5v2.6h2.2V21z" fill="#fff"/></svg><span class="dfol-t">Follow Dunong on Facebook for new free tools and tips every day</span><span class="dfol-s">Follow us on Facebook</span><span class="dfol-b">Follow</span></a></div><button class="dfol-n" type="button" aria-label="Next" hidden>›</button><button class="dfol-x" type="button" aria-label="Close">×</button></div></div><script>(function(){var d=document.getElementById('dfol');if(!d)return;try{if(+localStorage.getItem('dfol-x')>Date.now()){d.hidden=true;return}}catch(e){}d.querySelector('.dfol-x').onclick=function(){d.hidden=true;try{localStorage.setItem('dfol-x',Date.now()+6048e5)}catch(e){}}})();</script><script src="https://dunong.org/assets/follow.js" defer></script><!-- /dunong-follow -->
++<header class="bh"><div class="bh-in"><a class="bh-logo" href="/en/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30"><span><span class="bh-d">Dunong </span>Bantay<small>Guides against scams</small></span></a><nav class="bh-nav" aria-label="Main menu"><a href="/en/guides/" aria-current="page">Guides</a><a class="bh-sos" href="/en/scammed"><span class="bh-x" aria-hidden="true">🆘 </span>Scammed?</a><a href="/en/report">Report</a></nav><div class="bh-lang" role="group" aria-label="Language / Wika"><a href="/gabay/travel-booking-scam" hreflang="fil" lang="fil" data-bl="tl"><span class="bh-langfull">Tagalog</span><span class="bh-langshort">TL</span></a><a href="/en/guides/travel-booking-scam" hreflang="en" lang="en" data-bl="en" aria-current="true"><span class="bh-langfull">English</span><span class="bh-langshort">EN</span></a></div></div></header>
++<main class="wrap">
++
++<div class="crumbs"><a href="/en/">Dunong Bantay</a> › <a href="/en/guides/">Guides</a></div>
++<article>
++<h1>Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations</h1>
++<p class="note">What it looks like:</p>
++<div class="example-msg">PROMO! 3D2N beach resort + roundtrip ticket, P2,999 na lang for 2 pax! Last 3 slots na lang po. Mag-down payment na sa GCash para ma-reserve, i-PM ang receipt.</div>
++
++<p class="lead">If a resort, flight or staycation is unusually cheap and you are asked to pay right away to a <strong>personal GCash or bank account</strong>, don't pay yet. Book only on the airline's or hotel's official website or app, or through an accredited travel agency, and check that the page is real before you send any money.</p>
++<h2>Why to be careful now</h2>
++<p>Booking scams rise before Holy Week and summer, when families plan their trips. The PNP Anti-Cybercrime Group recorded 29 cases of fake accommodation deals in January and February 2026 alone. In Central Visayas, DOT 7 received 198 complaints from September 2025 to March 17, 2026, involving 26 accredited resorts and hotels that scammers copied, with losses of over ₱1 million.</p>
++<h2>How scammers do it</h2>
++<ul>
++<li><strong>Fake resort or hotel page.</strong> They take a real resort's photos and videos, make a Facebook page that looks like it, and add fake comments and reviews.</li>
++<li><strong>Fake promo tickets.</strong> They claim a link to an airline or accredited travel agency and offer tickets at very low prices. The CAB says this leads to invalid or fake bookings and extra charges.</li>
++<li><strong>Down payment first.</strong> Once you send a down payment or the full amount, they block you. Some victims arrive at the address and find no resort or hotel there.</li>
++</ul>
++<h2>How to tell it's a scam</h2>
++<ul>
++<li><strong>Unusually cheap ("too good to be true").</strong> This is the first bait, according to the PNP-ACG.</li>
++<li><strong>You're told to pay a personal GCash or bank account.</strong> Real resorts and airlines have official ways to pay.</li>
++<li><strong>A newly created page that rushes you ("last 3 slots").</strong> DOT 7 says these are signs of a fake page, even one with many followers.</li>
++<li><strong>No DOT Quality Seal or accreditation number.</strong> The DOT says travel agencies and tour operators, including online bookings, need accreditation.</li>
++</ul>
++<h2>How to check before you pay</h2>
++<ol>
++<li><strong>Buy tickets only through official channels:</strong> the airline's website or app, its ticket offices, or an accredited travel partner (CAB advice).</li>
++<li><strong>Find the resort's or hotel's official page</strong> and ask there. Don't rely on a page that messaged you or showed up as an ad.</li>
++<li><strong>Check accreditation.</strong> Look for the DOT Quality Seal and accreditation number, and check the list of accredited establishments at <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. You can also ask the LGU whether the resort has a permit.</li>
++<li><strong>Read reviews</strong> from other travelers outside the page itself, and look for complaints.</li>
++<li><strong>Read the fine print</strong> and payment instructions, and make sure you will get an e-ticket or reservation confirmation (DTI advice).</li>
++<li><strong>Don't rush.</strong> If in doubt, don't pay yet.</li>
++</ol>
++<h2>If you were already scammed</h2>
++<ul>
++<li><strong>Call your bank or e-wallet right away</strong> and report the transaction.</li>
++<li><strong>Save the evidence:</strong> screenshots of the page and chat, the page link, the account name and number you paid, and receipts.</li>
++<li><strong>Report to 1326</strong> (CICC) or <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, or to the PNP Anti-Cybercrime Group.</li>
++<li><strong>If a real business didn't honor your booking</strong>, complain to the DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
++<li><strong>Tell the resort or airline that was copied</strong> so they can get the fake page taken down.</li>
++</ul>
++<h2>Sources</h2>
++<ul>
++<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG warns against fake vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
++<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos and the LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
++<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 and CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
++<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7 campaign against online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
++<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB warns against fake airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
++<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI warns against travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
++<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT warns against non-accredited travel businesses</a> (PNA)</li>
++</ul>
++<p class="note">Last checked: December 23, 2026</p>
++
++</article>
++<div class="cta-box">
++  <p><strong>Scammed, or got a message like this?</strong> See what to do and where to report it.</p>
++  <a class="btn" href="/en/scammed">🆘 I got scammed, what now?</a> <a class="btn" href="/en/report">🚨 Where to report</a>
++</div>
++<h2>More guides</h2>
++<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/holiday-13th-month-scam"><strong>Holiday and 13th Month Pay Scams</strong><span>Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.</span></a></div>
++
++</main>
++<footer class="site"><div class="wrap">
++  <strong>Dunong Bantay</strong> — free guides against scams for every Filipino.
++  <a href="/en/guides/">All guides</a> · <a href="/en/scammed">I got scammed, what now?</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Tagalog</a>
++  <p style="margin:12px 0 0">When in doubt, don't pay and don't share your OTP. Call 1326.</p>
++</div></footer>
++<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#d9842f"><a class="dfam-c" href="https://damayan.dunong.org/"><b><img src="https://dunong.org/assets/strands/damayan-128.png" alt="" width="20" height="20">Dunong Damayan</b><span>Tulong-tulong sa oras ng pangangailangan: Akay burol at abuloy page, at mga gabay</span></a></li><li style="--dfc:#2f7fd0"><a class="dfam-c" href="https://presyo.dunong.org/"><b><img src="https://dunong.org/assets/strands/presyo-128.png" alt="" width="20" height="20">Dunong Presyo</b><span>Libreng tools sa presyo: gas, ₱20 na bigas, padala at papeles</span></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#1b6b3a"><a class="dfam-c" href="https://asenso.dunong.org/"><b><img src="https://dunong.org/assets/strands/asenso-128.png" alt="" width="20" height="20">Dunong Asenso</b><span>Libreng tools para sa negosyo, ipon at pera</span></a></li></ul><p class="dfam-fb" data-tl="May mali o suggestion? &lt;a href=&quot;https://dunong.org/feedback/?page=https%3A%2F%2Fbantay.dunong.org%2Fen%2Fguides%2Ftravel-booking-scam&quot;&gt;Sabihin sa amin ›&lt;/a&gt;">Found a mistake or have a suggestion? <a href="https://dunong.org/en/feedback/?page=https%3A%2F%2Fbantay.dunong.org%2Fen%2Fguides%2Ftravel-booking-scam">Tell us ›</a></p></div></nav><!-- /dunong-family -->
++<script>document.querySelectorAll('[data-bl]').forEach(function(a){a.addEventListener('click',function(e){try{localStorage.setItem('bantay-lang',a.dataset.bl)}catch(x){}if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();location.href=a.href+location.hash})})</script>
++<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){})</script>
++<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
++</body>
++</html>
+diff --git a/en/index.html b/en/index.html
+index b6dcbd1..4d80001 100644
+--- a/en/index.html
++++ b/en/index.html
+@@ -38,7 +38,7 @@
+   <p>Simple guides to common scams in the Philippines: how they work, how to recognize them, and what to do.</p>
+ </section>
+ <a class="sos" href="/en/scammed"><strong>🆘 Got scammed? See what to do now</strong><span>Pick what happened and follow the steps, one at a time →</span></a>
+-<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/holiday-13th-month-scam"><strong>Holiday and 13th Month Pay Scams</strong><span>Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.</span></a><a class="gcard" href="/en/guides/online-selling-scam"><strong>Online Selling Scams</strong><span>Bogus sellers, fake payment screenshots and &quot;I overpaid.&quot;</span></a><a class="gcard" href="/en/guides/loan-app-scam"><strong>Loan App Scams and Harassment</strong><span>Fake loans with a &quot;processing fee,&quot; and lending apps that threaten you.</span></a><a class="gcard" href="/en/guides/investment-scam"><strong>Investment Scams</strong><span>Doubling, paluwagan, crypto or trading with &quot;guaranteed&quot; profits.</span></a><a class="gcard" href="/en/guides/prize-promo-scam"><strong>Fake Promos</strong><span>Fake raffles or promos that make you pay before you get the prize.</span></a><a class="gcard" href="/en/guides/love-scam"><strong>Romance Scams</strong><span>An online relationship that ends in requests for money or a &quot;customs fee.&quot;</span></a><a class="gcard" href="/en/guides/hacked-account-scam"><strong>Hacked Accounts</strong><span>A friend suddenly borrowing, a &quot;new number,&quot; or an &quot;is this you?&quot; link.</span></a><a class="gcard" href="/en/guides/fake-ayuda-scam"><strong>Fake Aid (Ayuda)</strong><span>Fake links for ayuda, cash assistance or government subsidies.</span></a></div>
++<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/holiday-13th-month-scam"><strong>Holiday and 13th Month Pay Scams</strong><span>Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.</span></a><a class="gcard" href="/en/guides/online-selling-scam"><strong>Online Selling Scams</strong><span>Bogus sellers, fake payment screenshots and &quot;I overpaid.&quot;</span></a><a class="gcard" href="/en/guides/loan-app-scam"><strong>Loan App Scams and Harassment</strong><span>Fake loans with a &quot;processing fee,&quot; and lending apps that threaten you.</span></a><a class="gcard" href="/en/guides/investment-scam"><strong>Investment Scams</strong><span>Doubling, paluwagan, crypto or trading with &quot;guaranteed&quot; profits.</span></a><a class="gcard" href="/en/guides/prize-promo-scam"><strong>Fake Promos</strong><span>Fake raffles or promos that make you pay before you get the prize.</span></a><a class="gcard" href="/en/guides/love-scam"><strong>Romance Scams</strong><span>An online relationship that ends in requests for money or a &quot;customs fee.&quot;</span></a><a class="gcard" href="/en/guides/hacked-account-scam"><strong>Hacked Accounts</strong><span>A friend suddenly borrowing, a &quot;new number,&quot; or an &quot;is this you?&quot; link.</span></a><a class="gcard" href="/en/guides/fake-ayuda-scam"><strong>Fake Aid (Ayuda)</strong><span>Fake links for ayuda, cash assistance or government subsidies.</span></a><a class="gcard" href="/en/guides/travel-booking-scam"><strong>Travel and Booking Scams</strong><span>A too-cheap resort, flight or staycation that wants payment to a personal account right away.</span></a></div>
+ <div class="hotline">
+   <div style="font-size:2rem">☎️</div>
+   <div><a class="num" href="tel:1326">1326</a><br><span class="note">The government's anti-scam hotline (CICC). Free, 24/7, holidays included.</span></div>
+diff --git a/gabay/index.html b/gabay/index.html
+index 4e0f94e..311a740 100644
+--- a/gabay/index.html
++++ b/gabay/index.html
+@@ -34,7 +34,7 @@
+ 
+ <section class="hero"><h1>Gabay laban sa scam</h1>
+ <p>Simpleng paliwanag ng mga karaniwang scam sa Pilipinas — paano ito gumagana, paano makikilala, at ano ang gagawin.</p></section>
+-<div class="grid"><a class="gcard" href="/gabay/otp-mpin-scam"><strong>OTP at MPIN Scam</strong><span>Pekeng text mula sa GCash, Maya o bangko na humihingi ng code.</span></a><a class="gcard" href="/gabay/task-job-scam"><strong>Task Scam</strong><span>Online job na pinapag-like, follow o review kapalit ng bayad.</span></a><a class="gcard" href="/gabay/parcel-delivery-scam"><strong>Parcel Scam</strong><span>Pekeng text ng courier na pinapabayad ka ng delivery o customs fee.</span></a><a class="gcard" href="/gabay/holiday-13th-month-scam"><strong>Holiday at 13th Month Pay Scams</strong><span>Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.</span></a><a class="gcard" href="/gabay/online-selling-scam"><strong>Online Selling Scam</strong><span>Bogus seller, pekeng screenshot ng bayad, at &#x27;nasobrahan ang bayad&#x27;.</span></a><a class="gcard" href="/gabay/loan-app-scam"><strong>Loan App Scam at Panghaharass</strong><span>Pekeng loan na may &#x27;processing fee&#x27;, at lending app na nananakot.</span></a><a class="gcard" href="/gabay/investment-scam"><strong>Investment Scam</strong><span>Doubling, paluwagan, crypto o trading na sigurado raw ang kita.</span></a><a class="gcard" href="/gabay/prize-promo-scam"><strong>Pekeng Promo</strong><span>Pekeng raffle o promo na pinapabayad ka bago makuha ang premyo.</span></a><a class="gcard" href="/gabay/love-scam"><strong>Love Scam</strong><span>Online na karelasyon na nauuwi sa paghingi ng pera o &#x27;customs fee&#x27;.</span></a><a class="gcard" href="/gabay/hacked-account-scam"><strong>Na-hack na Account</strong><span>Kakilalang biglang humihiram, bagong number, o link na &#x27;ikaw ba to?&#x27;.</span></a><a class="gcard" href="/gabay/fake-ayuda-scam"><strong>Pekeng Ayuda</strong><span>Pekeng link para sa ayuda, cash assistance o government subsidy.</span></a></div>
++<div class="grid"><a class="gcard" href="/gabay/otp-mpin-scam"><strong>OTP at MPIN Scam</strong><span>Pekeng text mula sa GCash, Maya o bangko na humihingi ng code.</span></a><a class="gcard" href="/gabay/task-job-scam"><strong>Task Scam</strong><span>Online job na pinapag-like, follow o review kapalit ng bayad.</span></a><a class="gcard" href="/gabay/parcel-delivery-scam"><strong>Parcel Scam</strong><span>Pekeng text ng courier na pinapabayad ka ng delivery o customs fee.</span></a><a class="gcard" href="/gabay/holiday-13th-month-scam"><strong>Holiday at 13th Month Pay Scams</strong><span>Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.</span></a><a class="gcard" href="/gabay/online-selling-scam"><strong>Online Selling Scam</strong><span>Bogus seller, pekeng screenshot ng bayad, at &#x27;nasobrahan ang bayad&#x27;.</span></a><a class="gcard" href="/gabay/loan-app-scam"><strong>Loan App Scam at Panghaharass</strong><span>Pekeng loan na may &#x27;processing fee&#x27;, at lending app na nananakot.</span></a><a class="gcard" href="/gabay/investment-scam"><strong>Investment Scam</strong><span>Doubling, paluwagan, crypto o trading na sigurado raw ang kita.</span></a><a class="gcard" href="/gabay/prize-promo-scam"><strong>Pekeng Promo</strong><span>Pekeng raffle o promo na pinapabayad ka bago makuha ang premyo.</span></a><a class="gcard" href="/gabay/love-scam"><strong>Love Scam</strong><span>Online na karelasyon na nauuwi sa paghingi ng pera o &#x27;customs fee&#x27;.</span></a><a class="gcard" href="/gabay/hacked-account-scam"><strong>Na-hack na Account</strong><span>Kakilalang biglang humihiram, bagong number, o link na &#x27;ikaw ba to?&#x27;.</span></a><a class="gcard" href="/gabay/fake-ayuda-scam"><strong>Pekeng Ayuda</strong><span>Pekeng link para sa ayuda, cash assistance o government subsidy.</span></a><a class="gcard" href="/gabay/travel-booking-scam"><strong>Travel at Booking Scam</strong><span>Sobrang murang resort, flight o staycation na pinapabayad ka agad sa personal na account.</span></a></div>
+ <div class="cta-box"><p><strong>Nabiktima ng scam?</strong></p><a class="btn" href="/saan-magreport">🚨 Saan magre-report</a></div>
+ 
+ </main>
+diff --git a/gabay/travel-booking-scam.html b/gabay/travel-booking-scam.html
+new file mode 100644
+index 0000000..1f3aa60
+--- /dev/null
++++ b/gabay/travel-booking-scam.html
+@@ -0,0 +1,105 @@
++<!DOCTYPE html>
++<html lang="fil">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation</title>
++<meta name="description" content="Bago mag-book para sa Holy Week at summer: paano makikilala ang pekeng resort page, pekeng promo ticket at staycation scam, paano i-check kung legit, at saan…">
++<link rel="canonical" href="https://bantay.dunong.org/gabay/travel-booking-scam">
++<link rel="alternate" hreflang="fil" href="https://bantay.dunong.org/gabay/travel-booking-scam">
++<link rel="alternate" hreflang="en" href="https://bantay.dunong.org/en/guides/travel-booking-scam">
++<link rel="alternate" hreflang="x-default" href="https://bantay.dunong.org/gabay/travel-booking-scam">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Dunong Bantay">
++<meta property="og:title" content="Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation | Dunong Bantay">
++<meta property="og:description" content="Bago mag-book para sa Holy Week at summer: paano makikilala ang pekeng resort page, pekeng promo ticket at staycation scam, paano i-check kung legit, at saan magre-report.">
++<meta property="og:url" content="https://bantay.dunong.org/gabay/travel-booking-scam">
++<meta property="og:image" content="https://bantay.dunong.org/og.png">
++<meta property="og:locale" content="fil_PH">
++<meta name="theme-color" content="#d9684f">
++<link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml">
++<link rel="apple-touch-icon" href="/icon-192.png?v=dl">
++<link rel="manifest" href="/manifest.json">
++<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
++<link rel="stylesheet" href="/header.css?v=9">
++<link rel="stylesheet" href="/style.css?v=9">
++<script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){var K='bantay-lang',v;try{v=localStorage.getItem(K)}catch(e){}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}})()</script>
++<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation", "description": "Bago mag-book para sa Holy Week at summer: paano makikilala ang pekeng resort page, pekeng promo ticket at staycation scam, paano i-check kung legit, at saan magre-report.", "inLanguage": "fil", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Dunong"}, "publisher": {"@type": "Organization", "name": "Dunong", "url": "https://dunong.org"}, "mainEntityOfPage": "https://bantay.dunong.org/gabay/travel-booking-scam"}</script>
++</head>
++<body>
++<!-- dunong-bar --><nav class="dbar" aria-label="Dunong"><style>.dbar{display:block;width:100%;box-sizing:border-box;background:#14386c;color:#fff;font:600 15px/1 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px max(5vw,16px);position:relative;z-index:5;flex:none}.dbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:9px;min-height:28px}.dbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.dbar a:hover{text-decoration:underline;text-underline-offset:3px}.dbar a:focus-visible{outline:2px solid #40e0d0;outline-offset:3px;border-radius:4px}.dbar img{width:28px;height:28px;border-radius:7px;display:block}.dbar-sep{opacity:.5;font-weight:400}.dbar-s:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dbc);box-shadow:0 0 0 2px rgba(255,255,255,.25)}@media print{.dbar{display:none!important}}</style><div class="dbar-in"><a class="dbar-d" href="https://dunong.org/"><img src="https://dunong.org/assets/logo-96.png" alt="" width="28" height="28">Dunong</a><span class="dbar-sep" aria-hidden="true">/</span><a class="dbar-s" href="https://bantay.dunong.org/" style="--dbc:#d9684f">Bantay</a><!-- dunong-search --><style>.dbar-q{margin-left:auto;gap:6px!important;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:600;font-size:14.5px}.dbar-q:hover{background:rgba(255,255,255,.22);text-decoration:none!important}.dbar-q svg{width:17px;height:17px;display:block}@media(max-width:380px){.dbar-q span{display:none}.dbar-q{padding:6px 8px}}.dbar-q.q-en{display:none!important}html[data-l=en] .dbar-q.q-tl,html[data-lang=en] .dbar-q.q-tl,html[lang^=en]:not([data-l=tl]):not([data-lang=tl]) .dbar-q.q-tl{display:none!important}html[data-l=en] .dbar-q.q-en,html[data-lang=en] .dbar-q.q-en,html[lang^=en]:not([data-l=tl]):not([data-lang=tl]) .dbar-q.q-en{display:inline-flex!important}</style><a class="dbar-q q-tl" href="https://dunong.org/hanap/" aria-label="Hanapin sa buong Dunong" lang="fil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Hanap</span></a><a class="dbar-q q-en" href="https://dunong.org/hanap/?l=en" aria-label="Search all of Dunong" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Search</span></a><!-- /dunong-search --></div></nav><!-- /dunong-bar -->
++<!-- dunong-follow --><div class="dfol" id="dfol" data-site="bantay" role="region" aria-label="Sundan ang Dunong"><style>.dfol{display:block;width:100%;box-sizing:border-box;height:44px;overflow:hidden;background:#e6f7f5;border-bottom:1px solid #c4e9e3;color:#14386c;font:500 14.5px/1.2 Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:0 max(5vw,16px);position:relative;z-index:4;flex:none;text-align:left}.dfol[hidden]{display:none!important}.dfol-in{max-width:1180px;height:44px;margin:0 auto;display:flex;align-items:center;gap:6px}.dfol-v{flex:1;min-width:0;height:44px;position:relative;touch-action:pan-y}.dfol-a{position:absolute;inset:0;display:flex;align-items:center;gap:10px;color:#14386c!important;text-decoration:none!important;transition:opacity .45s ease,transform .45s ease}.dfol-a[aria-hidden=true]{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}.dfol-a:focus-visible{outline:2px solid #14386c;outline-offset:-2px;border-radius:6px}.dfol-ic{flex:none;width:26px;height:26px;display:block}.dfol-t,.dfol-s{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dfol-s{display:none}.dfol-b{flex:none;margin-left:auto;background:#14386c;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.dfol-a:hover .dfol-b{background:#0e2a52}.dfol-n,.dfol-x{flex:none;width:32px;height:32px;border:0;background:none;color:#14386c;font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%;padding:0;opacity:.65}.dfol-n:hover,.dfol-x:hover{opacity:1;background:rgba(20,56,108,.08)}.dfol-n:focus-visible,.dfol-x:focus-visible{outline:2px solid #14386c;opacity:1}.dfol-n[hidden]{display:none}@media(max-width:600px){.dfol{font-size:14px;padding:0 6px 0 12px}.dfol-t{display:none}.dfol-s{display:block}.dfol-b{padding:6px 10px}}@media(prefers-reduced-motion:reduce){.dfol-a{transition:none}}@media print{.dfol{display:none!important}}</style><div class="dfol-in"><div class="dfol-v"><a class="dfol-a" href="https://www.facebook.com/profile.php?id=61597358663423" target="_blank" rel="noopener" data-k="fb"><svg class="dfol-ic" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1877f2"/><path d="M14.3 21v-6.6h2.2l.4-2.6h-2.6v-1.6c0-.8.3-1.3 1.4-1.3h1.3V6.6a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v1.9H9.5v2.6h2.2V21z" fill="#fff"/></svg><span class="dfol-t">Sundan ang Dunong sa Facebook: bagong libreng tools at tips araw-araw</span><span class="dfol-s">Sundan kami sa Facebook</span><span class="dfol-b">I-follow</span></a></div><button class="dfol-n" type="button" aria-label="Susunod" hidden>›</button><button class="dfol-x" type="button" aria-label="Isara">×</button></div></div><script>(function(){var d=document.getElementById('dfol');if(!d)return;try{if(+localStorage.getItem('dfol-x')>Date.now()){d.hidden=true;return}}catch(e){}d.querySelector('.dfol-x').onclick=function(){d.hidden=true;try{localStorage.setItem('dfol-x',Date.now()+6048e5)}catch(e){}}})();</script><script src="https://dunong.org/assets/follow.js" defer></script><!-- /dunong-follow -->
++<header class="bh"><div class="bh-in"><a class="bh-logo" href="/"><img src="/favicon.svg?v=dl" alt="" width="30" height="30"><span><span class="bh-d">Dunong </span>Bantay<small>Gabay laban sa scam</small></span></a><nav class="bh-nav" aria-label="Pangunahing menu"><a href="/gabay/" aria-current="page">Gabay</a><a class="bh-sos" href="/na-scam-ako"><span class="bh-x" aria-hidden="true">🆘 </span>Na-scam?</a><a href="/saan-magreport">Mag-report</a></nav><div class="bh-lang" role="group" aria-label="Language / Wika"><a href="/gabay/travel-booking-scam" hreflang="fil" lang="fil" data-bl="tl" aria-current="true"><span class="bh-langfull">Tagalog</span><span class="bh-langshort">TL</span></a><a href="/en/guides/travel-booking-scam" hreflang="en" lang="en" data-bl="en"><span class="bh-langfull">English</span><span class="bh-langshort">EN</span></a></div></div></header>
++<main class="wrap">
++
++<div class="crumbs"><a href="/">Dunong Bantay</a> › <a href="/gabay/">Gabay</a></div>
++<article>
++<h1>Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation</h1>
++<p class="note">Ganito ang itsura:</p>
++<div class="example-msg">PROMO! 3D2N beach resort + roundtrip ticket, P2,999 na lang for 2 pax! Last 3 slots na lang po. Mag-down payment na sa GCash para ma-reserve, i-PM ang receipt.</div>
++
++<p class="lead">Kung sobrang mura ang resort, flight o staycation at pinapabayad ka agad sa <strong>personal na GCash o bank account</strong>, huwag munang magbayad. Mag-book lang sa official na website o app ng airline at hotel, o sa accredited na travel agency, at i-check muna kung totoo ang page bago maglabas ng pera.</p>
++<h2>Bakit ngayon dapat mag-ingat</h2>
++<p>Dumarami ang booking scams bago ang Holy Week at summer, kasi ito ang panahon ng pagpaplano ng bakasyon. Ayon sa PNP Anti-Cybercrime Group, may 29 kaso ng pekeng accommodation deals noong Enero hanggang Pebrero 2026 pa lang. Sa Central Visayas, nakatanggap ang DOT 7 ng 198 reklamo mula Setyembre 2025 hanggang Marso 17, 2026, na kinasangkutan ng 26 accredited na resort at hotel na ginaya ng scammers, at mahigit ₱1 milyon ang nawala.</p>
++<h2>Paano ito ginagawa ng scammers</h2>
++<ul>
++<li><strong>Pekeng resort o hotel page.</strong> Kinukuha nila ang totoong litrato at video ng resort, gumagawa ng Facebook page na kamukha nito, at naglalagay ng pekeng comments at reviews.</li>
++<li><strong>Pekeng promo ticket.</strong> Nagpapanggap na konektado sa airline o accredited na travel agency, at nag-aalok ng ticket sa napakababang presyo. Ayon sa CAB, nauuwi ito sa invalid o pekeng booking at dagdag na singil.</li>
++<li><strong>Down payment muna.</strong> Pagkapadala mo ng down payment o buong bayad, iba-block ka na. Ang iba, pagdating sa address, walang resort o hotel pala doon.</li>
++</ul>
++<h2>Paano malalaman na scam</h2>
++<ul>
++<li><strong>Sobrang mura ("too good to be true").</strong> Ito ang unang pain, ayon sa PNP-ACG.</li>
++<li><strong>Sa personal na GCash o bank account ka pinapabayad.</strong> Ang totoong resort at airline ay may official na paraan ng pagbabayad.</li>
++<li><strong>Bagong gawang page, minamadali ka ("last 3 slots").</strong> Ayon sa DOT 7, ito ang palatandaan ng pekeng page, kahit marami pang followers.</li>
++<li><strong>Walang DOT Quality Seal o accreditation number.</strong> Ayon sa DOT, kailangan ng accreditation ang travel agencies at tour operators, kasama ang online bookings.</li>
++</ul>
++<h2>Paano i-check bago magbayad</h2>
++<ol>
++<li><strong>Bumili ng ticket sa official channel lang:</strong> website o app ng airline, ticket office nila, o accredited na travel partner (payo ng CAB).</li>
++<li><strong>Hanapin ang official na page ng resort o hotel</strong>, at doon mismo magtanong. Huwag umasa sa page na nag-message sa iyo o lumabas lang na ad.</li>
++<li><strong>Tingnan kung accredited.</strong> Hanapin ang DOT Quality Seal at accreditation number, at i-check ang listahan ng accredited establishments sa <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. Puwede ring tanungin ang LGU kung may permit ang resort.</li>
++<li><strong>Basahin ang reviews</strong> ng ibang biyahero sa labas ng page mismo, at hanapin kung may reklamo.</li>
++<li><strong>Basahin ang fine print</strong> at payment instructions, at siguraduhing may matatanggap kang e-ticket o reservation confirmation (payo ng DTI).</li>
++<li><strong>Huwag magmadali.</strong> Kung nagdududa, huwag munang magbayad.</li>
++</ol>
++<h2>Kung nabiktima ka na</h2>
++<ul>
++<li><strong>Tawagan agad ang bangko o e-wallet mo</strong> at i-report ang transaksyon.</li>
++<li><strong>I-save ang ebidensya:</strong> screenshots ng page at chat, link ng page, account name at number na pinagpadalhan, at resibo.</li>
++<li><strong>Mag-report sa 1326</strong> (CICC) o sa <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, o sa PNP Anti-Cybercrime Group.</li>
++<li><strong>Kung totoong negosyo pero hindi tumupad sa booking</strong>, mag-reklamo sa DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
++<li><strong>Sabihan ang resort o airline na ginaya</strong> para mapa-takedown nila ang pekeng page.</li>
++</ul>
++<h2>Pinagkunan</h2>
++<ul>
++<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG: babala laban sa pekeng vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
++<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos at LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
++<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 at CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
++<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7: campaign laban sa online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
++<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB: babala laban sa pekeng airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
++<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI: babala laban sa travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
++<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT: babala laban sa non-accredited travel businesses</a> (PNA)</li>
++</ul>
++<p class="note">Huling na-check: December 23, 2026</p>
++
++</article>
++<div class="cta-box">
++  <p><strong>Nabiktima, o may natanggap kang ganito?</strong> Alamin ang gagawin at kung saan magre-report.</p>
++  <a class="btn" href="/na-scam-ako">🆘 Na-scam ako, ano'ng gagawin?</a> <a class="btn" href="/saan-magreport">🚨 Saan magre-report</a>
++</div>
++<h2>Iba pang gabay</h2>
++<div class="grid"><a class="gcard" href="/gabay/otp-mpin-scam"><strong>OTP at MPIN Scam</strong><span>Pekeng text mula sa GCash, Maya o bangko na humihingi ng code.</span></a><a class="gcard" href="/gabay/task-job-scam"><strong>Task Scam</strong><span>Online job na pinapag-like, follow o review kapalit ng bayad.</span></a><a class="gcard" href="/gabay/parcel-delivery-scam"><strong>Parcel Scam</strong><span>Pekeng text ng courier na pinapabayad ka ng delivery o customs fee.</span></a><a class="gcard" href="/gabay/holiday-13th-month-scam"><strong>Holiday at 13th Month Pay Scams</strong><span>Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.</span></a></div>
++
++</main>
++<footer class="site"><div class="wrap">
++  <strong>Dunong Bantay</strong> — libreng gabay laban sa scam para sa bawat Pilipino.
++  <a href="/gabay/">Lahat ng gabay</a> · <a href="/na-scam-ako">Na-scam ako, ano'ng gagawin?</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a> · <a href="/en/">English</a>
++  <p style="margin:12px 0 0">Kapag may duda, huwag magbayad at huwag magbigay ng OTP. Tumawag sa 1326.</p>
++</div></footer>
++<!-- dunong-family --><nav class="dfam" aria-label="Dunong sites"><style>.dfam{border-top:1px solid rgba(127,140,150,.28);padding:22px max(5vw,16px) 26px;font:14px/1.45 system-ui,sans-serif;color:inherit}.dfam-in{max-width:980px;margin:0 auto}.dfam-h{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.72}.dfam-h a{color:inherit;font-weight:700}.dfam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.dfam li>*{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(127,140,150,.28);border-left:4px solid var(--dfc);border-radius:10px;color:inherit;text-decoration:none}.dfam a.dfam-c:hover,.dfam a.dfam-c:focus-visible{background:rgba(127,140,150,.10)}.dfam b{display:block;font-size:15px}.dfam b img{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px}.dfam span{display:block;opacity:.75}.dfam em{font-style:normal;font-size:12px;opacity:.7}.dfam-fb{margin:12px 0 0;font-size:13.5px;opacity:.85}.dfam-fb a{color:inherit;font-weight:700}@media print{.dfam{display:none!important}}</style><div class="dfam-in"><p class="dfam-h">Bahagi ng <a href="https://dunong.org/">Dunong</a></p><ul><li style="--dfc:#ffb733"><a class="dfam-c" href="https://balita.dunong.org/"><b><img src="https://dunong.org/assets/strands/balita-128.png" alt="" width="20" height="20">Balitang Panalo</b><span>Good news para sa bawat Pilipino, araw-araw</span></a></li><li style="--dfc:#63cccb"><a class="dfam-c" href="https://basa.dunong.org/"><b><img src="https://dunong.org/assets/strands/basa-128.png" alt="" width="20" height="20">Dunong Basa</b><span>Bible-based reading practice para sa mga bata</span></a></li><li style="--dfc:#e3c786"><a class="dfam-c" href="https://agapay.dunong.org/"><b><img src="https://dunong.org/assets/strands/agapay-128.png" alt="" width="20" height="20">Dunong Agapay</b><span>Libreng tools para sa church, school at iba pang organization</span></a></li><li style="--dfc:#d9842f"><a class="dfam-c" href="https://damayan.dunong.org/"><b><img src="https://dunong.org/assets/strands/damayan-128.png" alt="" width="20" height="20">Dunong Damayan</b><span>Tulong-tulong sa oras ng pangangailangan: Akay burol at abuloy page, at mga gabay</span></a></li><li style="--dfc:#2f7fd0"><a class="dfam-c" href="https://presyo.dunong.org/"><b><img src="https://dunong.org/assets/strands/presyo-128.png" alt="" width="20" height="20">Dunong Presyo</b><span>Libreng tools sa presyo: gas, ₱20 na bigas, padala at papeles</span></a></li><li style="--dfc:#8fcf6a"><a class="dfam-c" href="https://laro.dunong.org/"><b><img src="https://dunong.org/assets/strands/laro-128.png" alt="" width="20" height="20">Dunong Laro</b><span>Libreng Bible games para sa mga bata at kabataan</span></a></li><li style="--dfc:#d9684f"><a class="dfam-c" href="https://bantay.dunong.org/"><b><img src="https://dunong.org/assets/strands/bantay-128.png" alt="" width="20" height="20">Dunong Bantay</b><span>Libreng gabay laban sa scam para sa bawat Pilipino</span><em>Nandito ka · Home ›</em></a></li><li style="--dfc:#1b6b3a"><a class="dfam-c" href="https://asenso.dunong.org/"><b><img src="https://dunong.org/assets/strands/asenso-128.png" alt="" width="20" height="20">Dunong Asenso</b><span>Libreng tools para sa negosyo, ipon at pera</span></a></li></ul><p class="dfam-fb">May mali o suggestion? <a href="https://dunong.org/feedback/?page=https%3A%2F%2Fbantay.dunong.org%2Fgabay%2Ftravel-booking-scam">Sabihin sa amin ›</a></p></div></nav><!-- /dunong-family -->
++<script>document.querySelectorAll('[data-bl]').forEach(function(a){a.addEventListener('click',function(e){try{localStorage.setItem('bantay-lang',a.dataset.bl)}catch(x){}if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();location.href=a.href+location.hash})})</script>
++<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){})</script>
++<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1165dacf41e048e7ae121510588b7a25"}'></script><!-- End Cloudflare Web Analytics -->
++</body>
++</html>
+diff --git a/index.html b/index.html
+index 9c55059..98007f7 100644
+--- a/index.html
++++ b/index.html
+@@ -38,7 +38,7 @@
+   <p>Simpleng gabay sa mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin.</p>
+ </section>
+ <a class="sos" href="/na-scam-ako"><strong>🆘 Na-scam ka? Alamin ang gagawin ngayon</strong><span>Piliin ang nangyari at sundin ang mga hakbang, isa-isa →</span></a>
+-<div class="grid"><a class="gcard" href="/gabay/otp-mpin-scam"><strong>OTP at MPIN Scam</strong><span>Pekeng text mula sa GCash, Maya o bangko na humihingi ng code.</span></a><a class="gcard" href="/gabay/task-job-scam"><strong>Task Scam</strong><span>Online job na pinapag-like, follow o review kapalit ng bayad.</span></a><a class="gcard" href="/gabay/parcel-delivery-scam"><strong>Parcel Scam</strong><span>Pekeng text ng courier na pinapabayad ka ng delivery o customs fee.</span></a><a class="gcard" href="/gabay/holiday-13th-month-scam"><strong>Holiday at 13th Month Pay Scams</strong><span>Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.</span></a><a class="gcard" href="/gabay/online-selling-scam"><strong>Online Selling Scam</strong><span>Bogus seller, pekeng screenshot ng bayad, at &#x27;nasobrahan ang bayad&#x27;.</span></a><a class="gcard" href="/gabay/loan-app-scam"><strong>Loan App Scam at Panghaharass</strong><span>Pekeng loan na may &#x27;processing fee&#x27;, at lending app na nananakot.</span></a><a class="gcard" href="/gabay/investment-scam"><strong>Investment Scam</strong><span>Doubling, paluwagan, crypto o trading na sigurado raw ang kita.</span></a><a class="gcard" href="/gabay/prize-promo-scam"><strong>Pekeng Promo</strong><span>Pekeng raffle o promo na pinapabayad ka bago makuha ang premyo.</span></a><a class="gcard" href="/gabay/love-scam"><strong>Love Scam</strong><span>Online na karelasyon na nauuwi sa paghingi ng pera o &#x27;customs fee&#x27;.</span></a><a class="gcard" href="/gabay/hacked-account-scam"><strong>Na-hack na Account</strong><span>Kakilalang biglang humihiram, bagong number, o link na &#x27;ikaw ba to?&#x27;.</span></a><a class="gcard" href="/gabay/fake-ayuda-scam"><strong>Pekeng Ayuda</strong><span>Pekeng link para sa ayuda, cash assistance o government subsidy.</span></a></div>
++<div class="grid"><a class="gcard" href="/gabay/otp-mpin-scam"><strong>OTP at MPIN Scam</strong><span>Pekeng text mula sa GCash, Maya o bangko na humihingi ng code.</span></a><a class="gcard" href="/gabay/task-job-scam"><strong>Task Scam</strong><span>Online job na pinapag-like, follow o review kapalit ng bayad.</span></a><a class="gcard" href="/gabay/parcel-delivery-scam"><strong>Parcel Scam</strong><span>Pekeng text ng courier na pinapabayad ka ng delivery o customs fee.</span></a><a class="gcard" href="/gabay/holiday-13th-month-scam"><strong>Holiday at 13th Month Pay Scams</strong><span>Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.</span></a><a class="gcard" href="/gabay/online-selling-scam"><strong>Online Selling Scam</strong><span>Bogus seller, pekeng screenshot ng bayad, at &#x27;nasobrahan ang bayad&#x27;.</span></a><a class="gcard" href="/gabay/loan-app-scam"><strong>Loan App Scam at Panghaharass</strong><span>Pekeng loan na may &#x27;processing fee&#x27;, at lending app na nananakot.</span></a><a class="gcard" href="/gabay/investment-scam"><strong>Investment Scam</strong><span>Doubling, paluwagan, crypto o trading na sigurado raw ang kita.</span></a><a class="gcard" href="/gabay/prize-promo-scam"><strong>Pekeng Promo</strong><span>Pekeng raffle o promo na pinapabayad ka bago makuha ang premyo.</span></a><a class="gcard" href="/gabay/love-scam"><strong>Love Scam</strong><span>Online na karelasyon na nauuwi sa paghingi ng pera o &#x27;customs fee&#x27;.</span></a><a class="gcard" href="/gabay/hacked-account-scam"><strong>Na-hack na Account</strong><span>Kakilalang biglang humihiram, bagong number, o link na &#x27;ikaw ba to?&#x27;.</span></a><a class="gcard" href="/gabay/fake-ayuda-scam"><strong>Pekeng Ayuda</strong><span>Pekeng link para sa ayuda, cash assistance o government subsidy.</span></a><a class="gcard" href="/gabay/travel-booking-scam"><strong>Travel at Booking Scam</strong><span>Sobrang murang resort, flight o staycation na pinapabayad ka agad sa personal na account.</span></a></div>
+ <div class="hotline">
+   <div style="font-size:2rem">☎️</div>
+   <div><a class="num" href="tel:1326">1326</a><br><span class="note">Anti-scam hotline ng gobyerno (CICC). Libre, 24/7, kasama ang holidays.</span></div>
+diff --git a/sitemap.xml b/sitemap.xml
+index 5471e59..25073bf 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -1,35 +1,37 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+-  <url><loc>https://bantay.dunong.org/</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/na-scam-ako</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/saan-magreport</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/tungkol</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/otp-mpin-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/task-job-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/parcel-delivery-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/holiday-13th-month-scam</loc><lastmod>2026-12-16</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/online-selling-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/loan-app-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/investment-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/prize-promo-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/love-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/hacked-account-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/gabay/fake-ayuda-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/scammed</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/report</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/about</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/otp-mpin-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/task-job-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/parcel-delivery-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/holiday-13th-month-scam</loc><lastmod>2026-12-16</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/online-selling-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/loan-app-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/investment-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/prize-promo-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/love-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/hacked-account-scam</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://bantay.dunong.org/en/guides/fake-ayuda-scam</loc><lastmod>2026-12-12</lastmod></url>
++  <url><loc>https://bantay.dunong.org/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/na-scam-ako</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/saan-magreport</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/tungkol</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/otp-mpin-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/task-job-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/parcel-delivery-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/holiday-13th-month-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/online-selling-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/loan-app-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/investment-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/prize-promo-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/love-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/hacked-account-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/fake-ayuda-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/gabay/travel-booking-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/scammed</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/report</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/about</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/otp-mpin-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/task-job-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/parcel-delivery-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/holiday-13th-month-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/online-selling-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/loan-app-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/investment-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/prize-promo-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/love-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/hacked-account-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/fake-ayuda-scam</loc><lastmod>2026-12-23</lastmod></url>
++  <url><loc>https://bantay.dunong.org/en/guides/travel-booking-scam</loc><lastmod>2026-12-23</lastmod></url>
+ </urlset>
+diff --git a/tools/guides.py b/tools/guides.py
+index af91849..171387f 100644
+--- a/tools/guides.py
++++ b/tools/guides.py
+@@ -344,4 +344,56 @@ body="""
+ <li>Huwag i-share ang link sa group chats. I-report ito bilang scam.</li>
+ </ul>
+ """),
++dict(
++slug="travel-booking-scam",
++title="Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation",
++short="Sobrang murang resort, flight o staycation na pinapabayad ka agad sa personal na account.",
++desc="Bago mag-book para sa Holy Week at summer: paano makikilala ang pekeng resort page, pekeng promo ticket at staycation scam, paano i-check kung legit, at saan magre-report.",
++example="PROMO! 3D2N beach resort + roundtrip ticket, P2,999 na lang for 2 pax! Last 3 slots na lang po. Mag-down payment na sa GCash para ma-reserve, i-PM ang receipt.",
++body="""
++<p class="lead">Kung sobrang mura ang resort, flight o staycation at pinapabayad ka agad sa <strong>personal na GCash o bank account</strong>, huwag munang magbayad. Mag-book lang sa official na website o app ng airline at hotel, o sa accredited na travel agency, at i-check muna kung totoo ang page bago maglabas ng pera.</p>
++<h2>Bakit ngayon dapat mag-ingat</h2>
++<p>Dumarami ang booking scams bago ang Holy Week at summer, kasi ito ang panahon ng pagpaplano ng bakasyon. Ayon sa PNP Anti-Cybercrime Group, may 29 kaso ng pekeng accommodation deals noong Enero hanggang Pebrero 2026 pa lang. Sa Central Visayas, nakatanggap ang DOT 7 ng 198 reklamo mula Setyembre 2025 hanggang Marso 17, 2026, na kinasangkutan ng 26 accredited na resort at hotel na ginaya ng scammers, at mahigit ₱1 milyon ang nawala.</p>
++<h2>Paano ito ginagawa ng scammers</h2>
++<ul>
++<li><strong>Pekeng resort o hotel page.</strong> Kinukuha nila ang totoong litrato at video ng resort, gumagawa ng Facebook page na kamukha nito, at naglalagay ng pekeng comments at reviews.</li>
++<li><strong>Pekeng promo ticket.</strong> Nagpapanggap na konektado sa airline o accredited na travel agency, at nag-aalok ng ticket sa napakababang presyo. Ayon sa CAB, nauuwi ito sa invalid o pekeng booking at dagdag na singil.</li>
++<li><strong>Down payment muna.</strong> Pagkapadala mo ng down payment o buong bayad, iba-block ka na. Ang iba, pagdating sa address, walang resort o hotel pala doon.</li>
++</ul>
++<h2>Paano malalaman na scam</h2>
++<ul>
++<li><strong>Sobrang mura ("too good to be true").</strong> Ito ang unang pain, ayon sa PNP-ACG.</li>
++<li><strong>Sa personal na GCash o bank account ka pinapabayad.</strong> Ang totoong resort at airline ay may official na paraan ng pagbabayad.</li>
++<li><strong>Bagong gawang page, minamadali ka ("last 3 slots").</strong> Ayon sa DOT 7, ito ang palatandaan ng pekeng page, kahit marami pang followers.</li>
++<li><strong>Walang DOT Quality Seal o accreditation number.</strong> Ayon sa DOT, kailangan ng accreditation ang travel agencies at tour operators, kasama ang online bookings.</li>
++</ul>
++<h2>Paano i-check bago magbayad</h2>
++<ol>
++<li><strong>Bumili ng ticket sa official channel lang:</strong> website o app ng airline, ticket office nila, o accredited na travel partner (payo ng CAB).</li>
++<li><strong>Hanapin ang official na page ng resort o hotel</strong>, at doon mismo magtanong. Huwag umasa sa page na nag-message sa iyo o lumabas lang na ad.</li>
++<li><strong>Tingnan kung accredited.</strong> Hanapin ang DOT Quality Seal at accreditation number, at i-check ang listahan ng accredited establishments sa <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. Puwede ring tanungin ang LGU kung may permit ang resort.</li>
++<li><strong>Basahin ang reviews</strong> ng ibang biyahero sa labas ng page mismo, at hanapin kung may reklamo.</li>
++<li><strong>Basahin ang fine print</strong> at payment instructions, at siguraduhing may matatanggap kang e-ticket o reservation confirmation (payo ng DTI).</li>
++<li><strong>Huwag magmadali.</strong> Kung nagdududa, huwag munang magbayad.</li>
++</ol>
++<h2>Kung nabiktima ka na</h2>
++<ul>
++<li><strong>Tawagan agad ang bangko o e-wallet mo</strong> at i-report ang transaksyon.</li>
++<li><strong>I-save ang ebidensya:</strong> screenshots ng page at chat, link ng page, account name at number na pinagpadalhan, at resibo.</li>
++<li><strong>Mag-report sa 1326</strong> (CICC) o sa <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, o sa PNP Anti-Cybercrime Group.</li>
++<li><strong>Kung totoong negosyo pero hindi tumupad sa booking</strong>, mag-reklamo sa DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
++<li><strong>Sabihan ang resort o airline na ginaya</strong> para mapa-takedown nila ang pekeng page.</li>
++</ul>
++<h2>Pinagkunan</h2>
++<ul>
++<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG: babala laban sa pekeng vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
++<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos at LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
++<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 at CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
++<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7: campaign laban sa online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
++<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB: babala laban sa pekeng airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
++<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI: babala laban sa travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
++<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT: babala laban sa non-accredited travel businesses</a> (PNA)</li>
++</ul>
++<p class="note">Huling na-check: December 23, 2026</p>
++"""),
+ ]
+diff --git a/tools/guides_en.py b/tools/guides_en.py
+index 690b7f3..7d7a717 100644
+--- a/tools/guides_en.py
++++ b/tools/guides_en.py
+@@ -322,4 +322,54 @@ body="""
+ <li>Don't share the link in group chats. Report it as a scam.</li>
+ </ul>
+ """),
++"travel-booking-scam": dict(
++title="Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations",
++short="A too-cheap resort, flight or staycation that wants payment to a personal account right away.",
++desc="Before you book for Holy Week and summer: how to spot fake resort pages, fake promo tickets and staycation scams, how to check if a booking is legit, and where to report.",
++body="""
++<p class="lead">If a resort, flight or staycation is unusually cheap and you are asked to pay right away to a <strong>personal GCash or bank account</strong>, don't pay yet. Book only on the airline's or hotel's official website or app, or through an accredited travel agency, and check that the page is real before you send any money.</p>
++<h2>Why to be careful now</h2>
++<p>Booking scams rise before Holy Week and summer, when families plan their trips. The PNP Anti-Cybercrime Group recorded 29 cases of fake accommodation deals in January and February 2026 alone. In Central Visayas, DOT 7 received 198 complaints from September 2025 to March 17, 2026, involving 26 accredited resorts and hotels that scammers copied, with losses of over ₱1 million.</p>
++<h2>How scammers do it</h2>
++<ul>
++<li><strong>Fake resort or hotel page.</strong> They take a real resort's photos and videos, make a Facebook page that looks like it, and add fake comments and reviews.</li>
++<li><strong>Fake promo tickets.</strong> They claim a link to an airline or accredited travel agency and offer tickets at very low prices. The CAB says this leads to invalid or fake bookings and extra charges.</li>
++<li><strong>Down payment first.</strong> Once you send a down payment or the full amount, they block you. Some victims arrive at the address and find no resort or hotel there.</li>
++</ul>
++<h2>How to tell it's a scam</h2>
++<ul>
++<li><strong>Unusually cheap ("too good to be true").</strong> This is the first bait, according to the PNP-ACG.</li>
++<li><strong>You're told to pay a personal GCash or bank account.</strong> Real resorts and airlines have official ways to pay.</li>
++<li><strong>A newly created page that rushes you ("last 3 slots").</strong> DOT 7 says these are signs of a fake page, even one with many followers.</li>
++<li><strong>No DOT Quality Seal or accreditation number.</strong> The DOT says travel agencies and tour operators, including online bookings, need accreditation.</li>
++</ul>
++<h2>How to check before you pay</h2>
++<ol>
++<li><strong>Buy tickets only through official channels:</strong> the airline's website or app, its ticket offices, or an accredited travel partner (CAB advice).</li>
++<li><strong>Find the resort's or hotel's official page</strong> and ask there. Don't rely on a page that messaged you or showed up as an ad.</li>
++<li><strong>Check accreditation.</strong> Look for the DOT Quality Seal and accreditation number, and check the list of accredited establishments at <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. You can also ask the LGU whether the resort has a permit.</li>
++<li><strong>Read reviews</strong> from other travelers outside the page itself, and look for complaints.</li>
++<li><strong>Read the fine print</strong> and payment instructions, and make sure you will get an e-ticket or reservation confirmation (DTI advice).</li>
++<li><strong>Don't rush.</strong> If in doubt, don't pay yet.</li>
++</ol>
++<h2>If you were already scammed</h2>
++<ul>
++<li><strong>Call your bank or e-wallet right away</strong> and report the transaction.</li>
++<li><strong>Save the evidence:</strong> screenshots of the page and chat, the page link, the account name and number you paid, and receipts.</li>
++<li><strong>Report to 1326</strong> (CICC) or <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, or to the PNP Anti-Cybercrime Group.</li>
++<li><strong>If a real business didn't honor your booking</strong>, complain to the DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
++<li><strong>Tell the resort or airline that was copied</strong> so they can get the fake page taken down.</li>
++</ul>
++<h2>Sources</h2>
++<ul>
++<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG warns against fake vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
++<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos and the LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
++<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 and CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
++<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7 campaign against online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
++<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB warns against fake airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
++<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI warns against travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
++<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT warns against non-accredited travel businesses</a> (PNA)</li>
++</ul>
++<p class="note">Last checked: December 23, 2026</p>
++"""),
+ }
+-- 
+2.43.0
+
