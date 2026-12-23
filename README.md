@@ -9,3 +9,13 @@ The main Dunong page: links all Dunong sites (Balitang Panalo, Dunong Agapay, Du
 ## Search (dunong.org/hanap/)
 
 `scripts/hanap.py` builds the search page; `scripts/search_index.py` builds `hanap/index.json` from every Dunong site's sitemap. The **Search index** GitHub Action refreshes the index every day (about 3:15 AM Manila) and can be run by hand. To add a new Dunong site, add it to `SITES` in `scripts/search_index.py`. The 🔍 Hanap button in each site's Dunong bar comes from `dunong_search.py` in that site's repo.
+
+## Brand files (registered logo)
+
+The Dunong logo as filed for registration: the turquoise oil lamp and the "Dunong" wordmark on navy `#14386C`. The lamp and the wordmark may be used together or on their own.
+
+- `assets/dunong-lockup.png` — lamp + wordmark together, as filed.
+- `assets/dunong-wordmark.svg` — the wordmark alone (turquoise `#40E0D0`). Every strand's Dunong bar loads this file, and the header/footer here draw it through `.wm` in `site.css` (navy on light, turquoise on dark).
+- `assets/logo-96.png`, `assets/logo-480.jpg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`, `kit/src/dunong-logo.webp` — the lamp alone on flat navy. Every strand's Dunong bar loads `logo-96.png`.
+
+Don't set the brand name in another font beside the lamp; use the wordmark file.

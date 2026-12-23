@@ -179,11 +179,11 @@ def head(title, desc, path, ld=None, og_type="website", lang="fil", alt=None):
 <meta name="twitter:card" content="summary_large_image">
 {lds}
 {FONT}
-<link rel="stylesheet" href="/assets/site.css?v=hq">
+<link rel="stylesheet" href="/assets/site.css?v=wm">
 {remember}
 </head>
 <body>
-<header class="top"><a href="{home_p}"><img src="/assets/logo-96.png" alt="" width="40" height="40">Dunong</a><nav aria-label="{"Main menu" if en else "Pangunahing menu"}">{nav}</nav>{switch}</header>
+<header class="top"><a href="{home_p}"><img src="/assets/logo-96.png" alt="" width="40" height="40"><span class="wm" role="img" aria-label="Dunong"></span></a><nav aria-label="{"Main menu" if en else "Pangunahing menu"}">{nav}</nav>{switch}</header>
 '''
 
 
@@ -195,7 +195,7 @@ def foot(lang="fil"):
     links = " · ".join(f'<a href="{s["url"]}">{s["name"]}</a>' for s in STRANDS)
     pages = ('<a href="/en/guides/">Guides</a> · <a href="/en/about/">About</a> · <a href="/en/feedback/">Feedback</a> · <a href="/en/privacy/">Privacy</a>' if lang == "en" else
              '<a href="/gabay/">Guides</a> · <a href="/tungkol/">Tungkol</a> · <a href="/feedback/">May mali o suggestion?</a> · <a href="/privacy/">Privacy</a>')
-    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30">Dunong</span><span>{links}</span><span>{pages} · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
+    return f'''<footer><div class="in"><span class="brand"><img src="/assets/logo-96.png" alt="" width="30" height="30"><span class="wm" role="img" aria-label="Dunong"></span></span><span>{links}</span><span>{pages} · <a href="https://www.facebook.com/profile.php?id=61597358663423" rel="noopener">Facebook</a></span></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -5,6 +5,7 @@ a{color:var(--acd)}
 .top{display:flex;gap:14px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}
 .top>a{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font-size:19px}
 .top>a img{width:40px;height:40px;border-radius:10px}
+.wm{display:inline-block;flex:none;width:82px;height:21.5px;position:relative;top:2.5px;background:#14386c;background:light-dark(#14386c,#40e0d0);-webkit-mask:url(/assets/dunong-wordmark.svg) center/contain no-repeat;mask:url(/assets/dunong-wordmark.svg) center/contain no-repeat}footer .brand .wm{width:65px;height:17px;top:2px}@media print{.wm{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .top nav{margin-left:auto;display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
 .top nav a{color:var(--acd);text-decoration:none}
 .top nav a:hover{text-decoration:underline}
