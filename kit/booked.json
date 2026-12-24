@@ -1,6 +1,48 @@
 {
  "note": "Pre-booked posts the Sunday Kit build must keep exactly as they are (date, time, captions, files) and build around. Media: kit/media/booked/<id>.jpg|mp4, copied into the week's media folder. 'carry' are finished Kit posts moved out of a busy week: give them new dates in the next week, re-render if the look changed.",
- "posts": [],
+ "posts": [
+  {
+   "id": "ai01",
+   "kind": "reel",
+   "date": "2027-01-03",
+   "time": "7:00 PM",
+   "strand": "presyo",
+   "audience": "Every Filipino",
+   "pillar": "AI video",
+   "ai": true,
+   "autopost": false,
+   "title": "Commute Mo: unang araw mo sa BGC, magkano ang pamasahe?",
+   "prebuilt": true,
+   "source": "ai-video",
+   "save": "2027-01-03_1900_AI01.mp4",
+   "platforms": [
+    "fb",
+    "ig",
+    "tt",
+    "yt"
+   ],
+   "captions": {
+    "fb": {
+     "title": "Unang araw mo sa BGC? Magkano ang pamasahe?",
+     "text": "Para sa magsisimula sa trabaho ngayong 2027: ₱26, dalawang sakay, mga 1 oras kapag traffic. 🚆🚌\n\n🚆 MRT-3, Ortigas → Buendia: ₱8\n🚌 Bus 63 papuntang BGC High Street: ₱18\n\nHalimbawang biyahe: Ortigas (SM Megamall) → BGC High Street, alis nang 7:00 AM, Lunes, beep card sa MRT-3. Tantiya ang oras, at puwedeng magbago ang pamasahe.\n\nAlamin ang sarili mong ruta sa Dunong Commute Mo: https://presyo.dunong.org/commute/\n\n🤖 AI-generated ang boses at background scenes. Totoong screen ng app ang ipinakita.\n#CommuteMo #BGC #Dunong\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "ig": {
+     "cover": "UNANG ARAW SA BGC?",
+     "text": "Ortigas → BGC: ₱26, dalawang sakay, mga 1 oras kapag traffic 🚆🚌 Alamin ang ruta mo sa Dunong Commute Mo: presyo.dunong.org/commute\n\nHalimbawang biyahe: Ortigas (SM Megamall) → BGC High Street, alis nang 7:00 AM, Lunes, beep card sa MRT-3. Tantiya ang oras, at puwedeng magbago ang pamasahe.\n\n🤖 AI-generated ang boses at background scenes. Totoong screen ng app ang ipinakita. #commuteph #bgc #commutemo #dunong\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "tt": {
+     "title": "Unang araw mo sa BGC? 🚆",
+     "text": "Ortigas → BGC: ₱26, dalawang sakay. I-check ang ruta mo sa Dunong Commute Mo: presyo.dunong.org/commute. Tantiya ang oras; puwedeng magbago ang pamasahe. 🤖 AI-generated ang boses at background scenes. Totoong screen ng app ang ipinakita. #commuteph #bgc #commutemo\nLibre, walang sign-up, para sa Pilipino."
+    },
+    "yt": {
+     "title": "Unang Araw Mo sa BGC? Magkano ang Pamasahe? | Dunong Commute Mo",
+     "text": "Ortigas → BGC High Street: MRT-3 (₱8), tapos Bus 63 (₱18). ₱26, dalawang sakay, mga 1 oras kapag traffic.\n\nHalimbawang biyahe: Ortigas (SM Megamall) → BGC High Street, alis nang 7:00 AM, Lunes, beep card sa MRT-3. Tantiya ang oras, at puwedeng magbago ang pamasahe.\n\nAlamin ang ruta mo: https://presyo.dunong.org/commute/\n\nAI-generated ang boses at background scenes. Totoong screen ng app ang ipinakita. #shorts #commuteph #bgc\nLibre, walang sign-up, para sa Pilipino."
+    }
+   },
+   "note": "Post by hand on all four platforms with the AI label on. Recheck the fare in Commute Mo on Jan 2 or 3: the MRT-3 half-price discount can end.",
+   "v": 1798107382
+  }
+ ],
  "carry": [
   {
    "id": "i16",

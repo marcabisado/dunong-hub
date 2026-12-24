@@ -55,7 +55,7 @@ From Dec 28, 2026: one post a week, the Thursday 6:00 PM carousel, promotes the 
 - Both posts are VIDEOS (reels), never still images (owner's decision, Dec 18). 4 PM reel: a hook slide, then a `"t": "quiz"` slide (pill, head with *marker* words, choices, answer index, `"timer": true`, cta "Comment: A, B, C o D?"), then an end slide that says the answer comes at 8:30 PM and invites people to play the Bible group games (laro.dunong.org). 8:30 PM reel: a `"t": "quiz"` slide with `"reveal": true`, `"reveal_at"`, `"qpill": "TANONG KANINA, 4 PM"`, `"ref"` (question first, then the right answer turns green), then an end slide inviting them to play that game and visit the site. Model: q01/q02 in kit/weeks/2026-12-17.json. When the owner can export, make the pair as animations (Motion) instead (see Claude Duet section). Older image layouts (survey boards, clues with "big") may be used as a quiz slide inside a reel.
 - The 4:00 PM post NEVER shows or hints the answer (not in the image, caption or story). The 8:30 PM post repeats the full question (all choices, clues or the empty board) and then reveals the answer.
 - Rotate ALL the games through the week: Mon Bible Climb (A–D), Tue Bible Quiz Bee (true/false or identification), Wed Bible Bakbakan (empty board of N answers at 4 PM; full board with points at 8:30 PM via `"survey": [[answer, points], ...]`; say the points are Bible Bakbakan sample answers, never "survey of people"), Thu Bible Henyo (4 PM: `"clues"` written as Oo/Hindi/Pwede questions about the word, all true for it, plus `"big": "?"`; 8:30 PM: same clues and `"big": "<word>"`), Fri Bible Sino Ako? (clue reel at 4 PM; answer image with `"clues"` and `"big"` at 8:30 PM), Sat Bible Climb (harder), Sun Quiz Bee or a seasonal pick. Shepherd Squad gets a weekly "beat my score" Story instead.
-- Captions ask people to comment their answer and tag friends, and say when the answer comes out; the answer caption says when the next challenge is.
+- Captions ask people to comment their answer (never to tag or share), and say when the answer comes out; the answer caption says when the next challenge is.
 
 ## Claude Duet posts and pre-booked slots
 
@@ -84,7 +84,19 @@ Captions carry the name too: `brand_captions()` in build.py adds "Mula sa Dunong
 | Thu | reel | Benefits or the Balitang Panalo website, carousel |
 | Fri | image | Scams (Bantay), reel |
 | Sat | image | Reading (Basa), image |
-| Sun | reel | Weddings and wakes (Agapay, Damayan), carousel |
+| Sun | reel | Weddings and wakes (Agapay, Damayan), carousel (Jan 3: the Commute Mo AI video at 7:00 PM instead) |
+
+## AI videos (from Jan 3, 2027)
+
+One or two of the week's 28 posts are AI videos: a short AI scene, real app screens, the Dunong voice, captions and music. The plan, scripts, dates, voice guide, budget and test rules are in the Masterplan section "AI video: one or two a week from Jan 3" (https://claude.ai/artifact/RTrUZEWnqab4oGg9atV7V8). They replace a post and never add one.
+
+- **Slots:** Jan 3, 7:00 PM Commute Mo (replaces that day's 6:00 PM post) · Jan 8, 6:00 PM Bantay · Jan 13 and 20, 12:00 NN Awitan · Jan 18 and 25, 4:00 PM Bible Challenge · Jan 26, 6:00 PM Commute Mo (replaces the image).
+- **Fallback:** build the ordinary post for each of these slots too, unless the finished AI video is already in `kit/booked.json`. The AI video replaces it when it arrives.
+- **Fields:** `"ai": true`, `"prebuilt": true`, `"source": "ai-video"`, `"autopost": false`, `"platforms": ["fb","ig","tt","yt"]`, `"save": "YYYY-MM-DD_HHMM_AI##.mp4"`, and `"note"` for what to recheck. Keep all of them when a booked post moves into its week.
+- **Posting is by hand on every platform, Facebook too**, because `autopost.py` doesn't send Facebook's AI label (`is_ai_generated`) yet. When it does and a test post shows the label, drop `"autopost": false`.
+- **Labels:** "AI-generated scene" on the opening scene, "AI-generated ang boses at background scenes. Totoong screen ng app ang ipinakita." on the end card and in every caption, and the platform's own AI label.
+- **Voice:** the ElevenLabs clone "Dunong Oss" (owner has permission). No own-voice recording is asked for; it is only the backup. Don't use the AI voice on Asenso, health or benefits posts, and never let it claim a personal experience.
+- **Facts:** recheck fares, prices and steps the day before or the day of posting.
 
 ## Hooks, endings and series (from Dec 28, 2026)
 
@@ -112,6 +124,6 @@ Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has 
 
 ## Which platforms get which post
 
-Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only, except the 8:30 PM Bible Challenge reel, which is for Facebook only from Dec 28, 2026. Instagram gets the 12 NN Awitan post and the 4 PM Bible Challenge (from Dec 28, 2026). A week is 28 posts on Facebook, 14 reels each on TikTok and YouTube Shorts, and 14 posts on Instagram: 42 uploads by hand, 6 a day.
+Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only, except the 8:30 PM Bible Challenge reel, which is for Facebook only from Dec 28, 2026. Instagram gets only the AI videos from Dec 28, 2026 to Jan 31, 2027 (it starts from 0 followers), always by hand. A week is 28 posts on Facebook, 14 reels each on TikTok and YouTube Shorts (15 in the weeks of Jan 3 and Jan 26), and 0 to 2 on Instagram: about 30 uploads by hand, 4 or 5 a day. No Instagram captions are needed for other posts in this period.
 
-Because TikTok, YouTube and Instagram have no 8:30 PM reel: on split days (Mon, Wed, Fri, Sun) their 4:00 PM captions say "Sagot: sa comments mamayang 8:30 PM", the 4:00 PM end slide says only that the answer comes at 8:30 PM (never "next video"), and the 4:00 PM post gets an `"answer_comment"` field: the short comment to paste there at 8:30 PM (the answer with its Bible reference, then laro.dunong.org). Don't write TikTok, YouTube or Instagram captions for the 8:30 PM post. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook and Instagram.
+Because TikTok and YouTube have no 8:30 PM reel: on split days (Mon, Wed, Fri, Sun) their 4:00 PM captions say "Sagot: sa comments mamayang 8:30 PM", the 4:00 PM end slide says only that the answer comes at 8:30 PM (never "next video"), and the 4:00 PM post gets an `"answer_comment"` field: the short comment to paste there at 8:30 PM (the answer with its Bible reference, then laro.dunong.org). Don't write TikTok or YouTube captions for the 8:30 PM post. build.py sets each post's `"platforms"` (fb, ig, tt, yt) by this rule unless the post already has one; the Kit page and the reminders show it. Stories (8 AM) go on Facebook only until Jan 31, 2027.

@@ -760,10 +760,13 @@ def render_carousel(post, outdir):
 
 def platforms_for(post):
     """Where a post goes (owner's split, Dec 18): Facebook gets everything (auto-posted); TikTok and YouTube Shorts get the videos;
-    Instagram gets the 12 NN Awitan post and the 4 PM Bible Challenge (from Dec 28; the other times below are the older schedule)."""
+    Instagram gets only the AI videos ("ai": true) from Dec 28, 2026 to Jan 31, 2027 (owner, Dec 24); after that the older rule below
+    returns unless the owner decides otherwise."""
     t, k = post.get("time", ""), post.get("kind")
     p = ["fb"]
-    if t in ("12:00 NN", "4:00 PM", "8:00 PM") or (k == "carousel" and t in ("10:00 AM", "9:00 PM")): p.append("ig")
+    lean = "2026-12-28" <= post.get("date", "") <= "2027-01-31"
+    if post.get("ai"): return ["fb", "ig", "tt", "yt"]
+    if not lean and (t in ("12:00 NN", "4:00 PM", "8:00 PM") or (k == "carousel" and t in ("10:00 AM", "9:00 PM"))): p.append("ig")
     # from Dec 28, 2026 the 8:30 PM Bible Challenge reel is for Facebook only (owner, Dec 23): fewer uploads by hand
     if k == "reel" and not (t == "8:30 PM" and post.get("date", "") >= "2026-12-28"): p += ["tt", "yt"]
     return p
