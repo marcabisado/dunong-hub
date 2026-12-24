@@ -4,6 +4,9 @@
 Two kinds of posts take exports: prebuilt posts (Duet films; nothing posts
 until the export arrives) and Kit posts with a "film" (a Motion upgrade of an
 automatic reel; the automatic reel posts if the export is late).
+A post with "ai_slot" is the ordinary backup for an AI video: when the video
+arrives it takes the post over, with its AI captions, and Facebook auto-posting
+is turned off for it so the owner can post it by hand with the AI label on.
 
 Usage: python3 scripts/kit/ingest_exports.py <folder with downloaded files>
 
@@ -54,7 +57,7 @@ def main(folder):
     index = {}
     for f, d in loaded.items():
         for p in d.get("posts", []):
-            if p.get("save") and (p.get("prebuilt") or p.get("film")):
+            if p.get("save") and (p.get("prebuilt") or p.get("film") or p.get("ai_slot")):
                 index[norm(p["save"])[0]] = (f, p)
     changed = set()
     for src in sorted(files):
@@ -68,6 +71,15 @@ def main(folder):
         if done and "--replace" not in sys.argv:
             print(f"ALREADY {src.name}: {p['id']} is already in the Kit (use --replace to swap it)")
             continue
+        if p.get("ai_slot") and not p.get("ai"):
+            if ext not in (".mp4", ".mov", ".webm", ".m4v"):
+                print(f"SKIPPED {src.name}: {p['id']} needs a video"); continue
+            if not p.get("ai_captions"):
+                print(f"SKIPPED {src.name}: {p['id']} has no AI captions yet"); continue
+            p["captions"] = p.pop("ai_captions")
+            p["title"] = p.pop("ai_title", p.get("title", ""))
+            p.update(kind="reel", ai=True, prebuilt=True, source="ai-video", autopost=False,
+                     platforms=["fb", "ig", "tt", "yt"])
         out_dir = media[f]
         out_dir.mkdir(parents=True, exist_ok=True)
         if p["kind"] == "reel":
