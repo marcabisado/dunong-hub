@@ -123,6 +123,10 @@ Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has 
 - Never show copyrighted lyrics on screen: use public domain songs from the Awitan Library.
 - A real church, its people or its words appear only with their permission.
 
+## Image post look (sleek, Dec 26)
+
+Owner's rule: image posts must not look like a document; they should feel sleek enough for Gen Z. `render_image` (photo style) is now a poster: Dunong masthead, a small spaced tag (from `pill`), a BIG headline (up to 4 lines) with the audience opener (text up to the first comma) or any `*marked*` words on an accent bar, at most 3 short lines of `sub`, up to 4 `items` as frosted-glass chips (long ones shrink; extras are dropped), the real screenshot inside a tilted phone mockup on the right (a browser-window card for wide crops), and a CTA pill with the URL at the bottom. Write for it: short headline (6 to 12 words), sub of one or two short sentences, items under about 60 characters each, and a `crop` that starts at the most interesting part of the screen. The old layout is kept as `render_image_doc` for reference only. Fun-style images (`style: fun`) and quiz images are unchanged.
+
 ## Which platforms get which post
 
 Facebook gets every post (auto-posted). TikTok and YouTube Shorts get the videos only, except the 8:30 PM Bible Challenge reel, which is for Facebook only from Dec 28, 2026. Instagram gets only the AI videos from Dec 28, 2026 to Jan 31, 2027 (it starts from 0 followers), always by hand. A week is 28 posts on Facebook, 14 reels each on TikTok and YouTube Shorts (15 in the weeks of Jan 3 and Jan 26), and 0 to 2 on Instagram: about 30 uploads by hand, 4 or 5 a day. No Instagram captions are needed for other posts in this period.
