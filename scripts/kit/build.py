@@ -769,14 +769,20 @@ def render_image(post, out, _yoff=0, _measure=False):
         fs -= 3
     spw = d.textlength(" ", font=f)
     for ln in lines:
-        lw = sum(t[2] for t in ln) + spw * (len(ln) - 1); x = (w - lw) / 2; xs = []
-        for w_, on, tw in ln: xs.append(x); x += tw + spw
+        gap = int(fs * .22)   # extra room where a highlight starts or ends, so the shape never touches a word
+        adds = [gap if (i_ > 0 and ln[i_][1] != ln[i_ - 1][1]) else 0 for i_ in range(len(ln))]
+        lw = sum(t[2] for t in ln) + spw * (len(ln) - 1) + sum(adds); x = (w - lw) / 2; xs = []
+        for (w_, on, tw), ad in zip(ln, adds): x += ad; xs.append(x); x += tw + spw
         k = 0
         while k < len(ln):
             if ln[k][1]:
                 j = k
                 while j + 1 < len(ln) and ln[j + 1][1]: j += 1
-                d.rounded_rectangle((xs[k] - 10, y + fs * .08, xs[j] + ln[j][2] + 10, y + fs * 1.18), 12, fill=ac); k = j + 1
+                run = " ".join(t[0] for t in ln[k:j + 1])
+                bx = d.textbbox((xs[k], y), run, font=f)            # ink of the words themselves
+                vy = d.textbbox((xs[k], y), "Hg", font=f)           # even height for every line: cap top to descender
+                px_, py_ = int(fs * .2), int(fs * .14)
+                d.rounded_rectangle((bx[0] - px_, vy[1] - py_, bx[2] + px_, vy[3] + py_), int(fs * .2), fill=ac); k = j + 1
             else: k += 1
         for (w_, on, tw), x in zip(ln, xs):
             if on: d.text((x, y), w_, font=f, fill=dark)
