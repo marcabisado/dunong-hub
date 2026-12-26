@@ -733,44 +733,46 @@ def _browser(shot, fw=900, fh=520):
     m = Image.new("L", (fw, fh), 255); md = ImageDraw.Draw(m); md.rectangle((0, 0, fw, fh), fill=255)
     bm = rounded_mask(fw, fh + 30, 30).crop((0, 30, fw, fh + 30)); card.paste(scr, (0, top), bm); return card
 
-def render_image(post, out):
-    p = post["strand"]; s = post["layout"]; w, h = 1080, 1350
+def render_image(post, out, _yoff=0, _measure=False):
+    """Sleek poster with room to breathe (Dec 26): wide margins, one idea per zone, max 3 points, no boxes behind text."""
+    p = post["strand"]; s = post["layout"]; w, h = 1080, 1350; M = 96
     bg, ac, tx, a2 = [rgb(c) for c in PAL[p]]
+    dark = bg if sum(bg) < sum(ac) else (20, 20, 28)
     base = np.asarray(background(p, w, h)).astype(np.float32)
     yy = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
-    base = base * (0.62 + 0.18 * (1 - yy)) * (1 - 0.35 * np.clip((yy - .55) / .45, 0, 1))      # deeper toward the bottom
+    base = base * (0.55 + 0.15 * (1 - yy)) * (1 - 0.35 * np.clip((yy - .5) / .5, 0, 1))
     gx, gy = np.meshgrid(np.linspace(0, 1, w // 8), np.linspace(0, 1, h // 8))
-    glow = np.exp(-(((gx - .95) / .5) ** 2 + ((gy - .02) / .3) ** 2))[..., None] * np.array(ac, np.float32) * .30
-    glow += np.exp(-(((gx - .0) / .45) ** 2 + ((gy - 1.0) / .3) ** 2))[..., None] * np.array(a2, np.float32) * .18
+    glow = np.exp(-(((gx - .95) / .5) ** 2 + ((gy - .02) / .3) ** 2))[..., None] * np.array(ac, np.float32) * .26
+    glow += np.exp(-(((gx - .0) / .45) ** 2 + ((gy - 1.0) / .3) ** 2))[..., None] * np.array(a2, np.float32) * .14
     base = np.clip(base + cv2.resize(glow.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC), 0, 255)
     im = Image.fromarray(base.astype(np.uint8)); d = ImageDraw.Draw(im)
-    y = mast_paste(im, p) + 40
-    if s.get("pill"):   # small spaced tag instead of a box
-        ft = font("bold", 26); tag = s["pill"].upper()
-        tw_ = sum(d.textlength(ch, font=ft) + 2.5 for ch in tag) + 28; x = (w - tw_) / 2
-        d.rounded_rectangle((x, y + 11, x + 12, y + 23), 6, fill=ac); x += 28
-        for ch in tag: d.text((x, y), ch, font=ft, fill=ac); x += d.textlength(ch, font=ft) + 2.5
-        y += 52
+    y = mast_paste(im, p, x=M - 16, y=64, scale=0.8) + 78 + _yoff
+    if s.get("pill"):
+        ft = font("bold", 24); tag = s["pill"].upper()
+        tw_ = sum(d.textlength(ch, font=ft) + 3 for ch in tag) + 26; x = (w - tw_) / 2
+        d.ellipse((x, y + 9, x + 12, y + 21), fill=ac); x += 26
+        for ch in tag: d.text((x, y), ch, font=ft, fill=ac); x += d.textlength(ch, font=ft) + 3
+        y += 64
     shot = None
     if s.get("img"):
         shot = screen_img(s["img"]); sw, sh = shot.size
         if s.get("crop"): cx0, cy0, cx1, cy1 = s["crop"]; shot = shot.crop((int(cx0 * sw), int(cy0 * sh), int(cx1 * sw), int(cy1 * sh)))
     land = shot is not None and shot.size[0] > shot.size[1] * 1.15
-    items = s.get("items", [])[:4]
-    side = shot is not None and not land          # phone on the right, words on the left below the headline
-    # headline: big, tight, highlighted words in the accent colour
-    toks = _hl_tokens(s["head"]); fs = s.get("hfs", 76)
+    items = s.get("items", [])[:3]
+    side = shot is not None and not land and bool(items)
+    # headline
+    toks = _hl_tokens(s["head"]); fs = s.get("hfs", 66)
     while True:
         f = ImageFont.truetype(os.path.join(FONTS, "plus-jakarta-sans-latin-800-normal.woff"), fs)
-        lines = _hl_lines(d, toks, f, 920)
-        if (len(lines) <= 4 and len(lines) * fs * 1.12 <= 360) or fs <= 50: break
+        lines = _hl_lines(d, toks, f, w - 2 * M - 40)
+        if len(lines) <= 3 or fs <= 50: break
         fs -= 3
-    spw = d.textlength(" ", font=f); dark = bg if sum(bg) < sum(ac) else (20, 20, 28)
+    spw = d.textlength(" ", font=f)
     for ln in lines:
         lw = sum(t[2] for t in ln) + spw * (len(ln) - 1); x = (w - lw) / 2; xs = []
         for w_, on, tw in ln: xs.append(x); x += tw + spw
         k = 0
-        while k < len(ln):   # one highlight bar per run of highlighted words
+        while k < len(ln):
             if ln[k][1]:
                 j = k
                 while j + 1 < len(ln) and ln[j + 1][1]: j += 1
@@ -779,66 +781,56 @@ def render_image(post, out):
         for (w_, on, tw), x in zip(ln, xs):
             if on: d.text((x, y), w_, font=f, fill=dark)
             else: d.text((x + 2, y + 3), w_, font=f, fill=(0, 0, 0)); d.text((x, y), w_, font=f, fill=(255, 255, 255))
-        y += int(fs * 1.16)
-    y += 14; y_head = y
-    colw = 520 if side else 960
-    if s.get("sub") and not (side and items):
-        fsb = font("body", 32)
-        for ln in wrap(d, s["sub"], fsb, 900)[:2]:
-            d.text((w / 2, y), ln, font=fsb, fill=(225, 230, 240), anchor="ma"); y += 42
-        y += 16; y_head = y
-    # CTA pill (bottom-left)
-    url = s.get("url", URLS[p]); fc = font("bold", 32)
-    label = url
-    while d.textlength(label, font=fc) + 108 > colw and fc.size > 22: fc = font("bold", fc.size - 2)
-    cw, ch = d.textlength(label, font=fc) + 64 + 44, fc.size + 40
-    cta_y = h - 70 - ch
-    # phone / browser card
-    if shot is not None:
-        if side:
-            top = max(y + 10, 470) if items else max(y_head + 6, 430)
-            pw = 372 if items else 410
-            ph = _phone(shot, pw, max(560, min(880, h - top + 60)))
-            ph = ph.rotate(-4, resample=Image.BICUBIC, expand=True)
-            card, pad = _shadowed(ph)
-            px = (w - card.width) // 2 + 200 if not items else w - card.width + pad - 40
-            im.paste(card, (px, top - pad), card)
-        else:
-            top = max(y + (0 if not items else 0), 560 if not items else y)
-            if items: top = h   # placed after the chips below
-            bw = _browser(shot, 900, 520); card_b = bw
-    # chips
-    if items:
-        fi = font("semi", s.get("cfs", 34))
-        def chips_height(fi):
-            hh = 0
-            for it in items: hh += max(len(wrap(d, it, fi, colw - 110)), 1) * int(fi.size * 1.22) + 34 + 14
-            return hh
-        room = (cta_y - 24 - y) if (side or not land) else 9999
-        while chips_height(fi) > room and fi.size > 27: fi = font("semi", fi.size - 2)
-        while len(items) > 2 and chips_height(fi) > room: items = items[:-1]
-        for i, it in enumerate(items):
-            ls = wrap(d, it, fi, colw - 110); hh = len(ls) * int(fi.size * 1.22) + 34
-            _glass(im, (60, y, 60 + colw, y + hh), 26); d = ImageDraw.Draw(im)
-            d.ellipse((78, y + hh / 2 - 22, 122, y + hh / 2 + 22), fill=ac); n = str(i + 1); fn_ = font("head", 26)
-            d.text((100 - d.textlength(n, font=fn_) / 2, y + hh / 2 - 17), n, font=fn_, fill=bg if sum(bg) < sum(ac) else (20, 20, 28))
-            yy2 = y + 17
-            for ln in ls: d.text((140, yy2), ln, font=fi, fill=(255, 255, 255)); yy2 += int(fi.size * 1.22)
-            y += hh + 14
+        y += int(fs * 1.2)
+    y += 26
+    if s.get("sub") and not items:
+        fsb = font("body", 30)
+        for ln in wrap(d, s["sub"], fsb, 760)[:2]:
+            d.text((w / 2, y), ln, font=fsb, fill=(210, 216, 228), anchor="ma"); y += 42
         y += 10
-    if shot is not None and land:
-        avail = cta_y - 30 - y
-        if items and avail < 220: pass
-        else:
-            sc_ = min(1.0, max(220, avail + 120) / (card_b.height))
-            cb = card_b.resize((int(card_b.width * sc_), int(card_b.height * sc_)), Image.LANCZOS).rotate(3, resample=Image.BICUBIC, expand=True)
-            card, pad = _shadowed(cb); im.paste(card, ((w - card.width) // 2 + 30, y + 10 - pad), card)
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((60, cta_y, 60 + cw, cta_y + ch), ch // 2, fill=ac)
-    dk = bg if sum(bg) < sum(ac) else (20, 20, 28); ay = cta_y + ch / 2
-    d.line((90, ay, 116, ay), fill=dk, width=5); d.polygon([(112, ay - 11), (126, ay), (112, ay + 11)], fill=dk)   # drawn arrow
-    d.text((92 + 44, ay), label, font=fc, fill=dk, anchor="lm")
-    d.text((60, h - 52), "Libre \u00b7 Walang sign-up \u00b7 Para sa Pilipino", font=font("body", 24), fill=(200, 205, 215))
+    # CTA pill
+    url = s.get("url", URLS[p]); fc = font("bold", 28)
+    maxw = 470 if side else w - 2 * M
+    while d.textlength(url, font=fc) + 100 > maxw and fc.size > 20: fc = font("bold", fc.size - 2)
+    cw, ch = int(d.textlength(url, font=fc) + 100), fc.size + 36
+    def cta(x, yc):
+        dd = ImageDraw.Draw(im); dd.rounded_rectangle((x, yc, x + cw, yc + ch), ch // 2, fill=ac); ay = yc + ch / 2
+        dd.line((x + 28, ay, x + 50, ay), fill=dark, width=4); dd.polygon([(x + 46, ay - 9), (x + 58, ay), (x + 46, ay + 9)], fill=dark)
+        dd.text((x + 72, ay), url, font=fc, fill=dark, anchor="lm")
+    if side:
+        # left: up to 3 points, no boxes; right: phone
+        top = y + 24; colw = 470; fi = font("semi", 30); yi = top
+        for i, it in enumerate(items):
+            ls = wrap(d, it, fi, colw - 64)
+            if yi + len(ls) * 40 > h - 220 and i >= 2: break      # no half points: drop the rest
+            d.ellipse((M, yi + 4, M + 34, yi + 38), fill=ac); n = str(i + 1); fn_ = font("bold", 22)
+            d.text((M + 17, yi + 21), n, font=fn_, fill=dark, anchor="mm")
+            for ln in ls: d.text((M + 56, yi), ln, font=fi, fill=(240, 242, 248)); yi += 40
+            yi += 30
+        cta(M, max(yi + 20, h - 96 - ch) if yi + 20 + ch < h - 96 else yi + 10)
+        ph = _phone(shot, 330, max(520, h - top + 40)).rotate(-4, resample=Image.BICUBIC, expand=True)
+        card, pad = _shadowed(ph); im.paste(card, (w - card.width + pad - M + 20, top - pad), card)
+    else:
+        if items:   # points without a phone: centered list
+            fi = font("semi", 32); colw = 760; x0 = (w - colw) // 2
+            for i, it in enumerate(items):
+                ls = wrap(d, it, fi, colw - 64)
+                d.ellipse((x0, y + 4, x0 + 36, y + 40), fill=ac); d.text((x0 + 18, y + 22), str(i + 1), font=font("bold", 22), fill=dark, anchor="mm")
+                for ln in ls: d.text((x0 + 58, y), ln, font=fi, fill=(240, 242, 248)); y += 42
+                y += 34
+            y += 6
+        cta((w - cw) // 2, y); y += ch + 56
+        if shot is None and not _measure and _yoff == 0:     # nothing below: center the block vertically
+            off = (h - 40 - y) // 2 - 30
+            if off > 40: return render_image(post, out, _yoff=off)
+        if shot is not None:
+            if land:
+                bw = _browser(shot, 860, 500); sc_ = min(1.0, max(300, h - y + 80) / bw.height)
+                cb = bw.resize((int(bw.width * sc_), int(bw.height * sc_)), Image.LANCZOS)
+                card, pad = _shadowed(cb); im.paste(card, ((w - card.width) // 2, y - pad), card)
+            else:
+                ph = _phone(shot, 360, max(480, h - y + 40))
+                card, pad = _shadowed(ph); im.paste(card, ((w - card.width) // 2, y - pad), card)
     im.save(out, quality=92)
     im.resize((360, 450), Image.LANCZOS).save(out[:-4] + "-poster.jpg", quality=80)
     print("image", out)

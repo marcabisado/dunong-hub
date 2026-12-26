@@ -125,7 +125,10 @@ Awitan (agapay.dunong.org/songs) is the most-used Dunong app, so every week has 
 
 ## Image post look (sleek, Dec 26)
 
-Owner's rule: image posts must not look like a document; they should feel sleek enough for Gen Z. `render_image` (photo style) is now a poster: Dunong masthead, a small spaced tag (from `pill`), a centered headline in Plus Jakarta Sans ExtraBold (76 px, shrinks to fit 4 lines; owner asked Dec 26 for centered and smaller, since people read on their phones) with the audience opener (text up to the first comma) or any `*marked*` words on an accent bar, a centered `sub` of at most 2 lines, up to 4 `items` as frosted-glass chips (long ones shrink; extras are dropped), the real screenshot inside a tilted phone mockup on the right (a browser-window card for wide crops), and a CTA pill with the URL at the bottom. Write for it: short headline (6 to 12 words), sub of one or two short sentences, items under about 60 characters each, and a `crop` that starts at the most interesting part of the screen. The old layout is kept as `render_image_doc` for reference only. Fun-style images (`style: fun`) and quiz images are unchanged.
+Owner's rules: image posts must not look like a document, must feel sleek enough for Gen Z, with a centered, smaller headline and plenty of negative space so the image breathes. `render_image` (photo style) is a poster with wide margins (96 px): small Dunong masthead, a small spaced tag (from `pill`), a centered headline in Plus Jakarta Sans ExtraBold (66 px, at most 3 lines) with the audience opener (text up to the first comma) or `*marked*` words on an accent bar, then EITHER
+- no points: a centered `sub` (max 2 lines), a centered CTA pill with the URL, and the real screenshot in a phone mockup (browser card for wide crops) centered below, bleeding off the bottom; text-only posts are centered vertically;
+- points: up to 3 `items` on the left as plain lines with a numbered dot (no boxes), the CTA pill under them, and a tilted phone on the right. `sub` is not shown.
+Write for it: headline 6 to 12 words, sub one short sentence, at most 3 items under about 60 characters each, and a `crop` that starts at the most interesting part of the screen. Points that don't fit are dropped, never cut. Fun-style and quiz images are unchanged.
 
 ## Which platforms get which post
 
