@@ -746,9 +746,9 @@ def render_image(post, out):
     im = Image.fromarray(base.astype(np.uint8)); d = ImageDraw.Draw(im)
     y = mast_paste(im, p) + 40
     if s.get("pill"):   # small spaced tag instead of a box
-        ft = font("bold", 28); tag = s["pill"].upper()
-        d.rounded_rectangle((62, y + 13, 74, y + 25), 6, fill=ac)
-        x = 90
+        ft = font("bold", 26); tag = s["pill"].upper()
+        tw_ = sum(d.textlength(ch, font=ft) + 2.5 for ch in tag) + 28; x = (w - tw_) / 2
+        d.rounded_rectangle((x, y + 11, x + 12, y + 23), 6, fill=ac); x += 28
         for ch in tag: d.text((x, y), ch, font=ft, fill=ac); x += d.textlength(ch, font=ft) + 2.5
         y += 52
     shot = None
@@ -759,33 +759,34 @@ def render_image(post, out):
     items = s.get("items", [])[:4]
     side = shot is not None and not land          # phone on the right, words on the left below the headline
     # headline: big, tight, highlighted words in the accent colour
-    toks = _hl_tokens(s["head"]); fs = s.get("hfs", 104)
+    toks = _hl_tokens(s["head"]); fs = s.get("hfs", 76)
     while True:
-        f = font("head", fs); lines = _hl_lines(d, toks, f, 960)
-        if (len(lines) <= 4 and len(lines) * fs * 1.04 <= 470) or fs <= 60: break
-        fs -= 4
+        f = ImageFont.truetype(os.path.join(FONTS, "plus-jakarta-sans-latin-800-normal.woff"), fs)
+        lines = _hl_lines(d, toks, f, 920)
+        if (len(lines) <= 4 and len(lines) * fs * 1.12 <= 360) or fs <= 50: break
+        fs -= 3
     spw = d.textlength(" ", font=f); dark = bg if sum(bg) < sum(ac) else (20, 20, 28)
     for ln in lines:
-        x = 60; xs = []
+        lw = sum(t[2] for t in ln) + spw * (len(ln) - 1); x = (w - lw) / 2; xs = []
         for w_, on, tw in ln: xs.append(x); x += tw + spw
         k = 0
         while k < len(ln):   # one highlight bar per run of highlighted words
             if ln[k][1]:
                 j = k
                 while j + 1 < len(ln) and ln[j + 1][1]: j += 1
-                d.rounded_rectangle((xs[k] - 8, y + fs * .10, xs[j] + ln[j][2] + 8, y + fs * 1.04), 14, fill=ac); k = j + 1
+                d.rounded_rectangle((xs[k] - 10, y + fs * .08, xs[j] + ln[j][2] + 10, y + fs * 1.18), 12, fill=ac); k = j + 1
             else: k += 1
         for (w_, on, tw), x in zip(ln, xs):
             if on: d.text((x, y), w_, font=f, fill=dark)
             else: d.text((x + 2, y + 3), w_, font=f, fill=(0, 0, 0)); d.text((x, y), w_, font=f, fill=(255, 255, 255))
-        y += int(fs * 1.04)
-    y += 18; y_head = y
+        y += int(fs * 1.16)
+    y += 14; y_head = y
     colw = 520 if side else 960
     if s.get("sub") and not (side and items):
-        fsb = font("body", 34)
-        for ln in wrap(d, s["sub"], fsb, colw)[:3]:
-            d.text((60, y), ln, font=fsb, fill=(225, 230, 240)); y += 44
-        y += 14
+        fsb = font("body", 32)
+        for ln in wrap(d, s["sub"], fsb, 900)[:2]:
+            d.text((w / 2, y), ln, font=fsb, fill=(225, 230, 240), anchor="ma"); y += 42
+        y += 16; y_head = y
     # CTA pill (bottom-left)
     url = s.get("url", URLS[p]); fc = font("bold", 32)
     label = url
@@ -799,7 +800,9 @@ def render_image(post, out):
             pw = 372 if items else 410
             ph = _phone(shot, pw, max(560, min(880, h - top + 60)))
             ph = ph.rotate(-4, resample=Image.BICUBIC, expand=True)
-            card, pad = _shadowed(ph); im.paste(card, (w - card.width + pad - 40, top - pad), card)
+            card, pad = _shadowed(ph)
+            px = (w - card.width) // 2 + 200 if not items else w - card.width + pad - 40
+            im.paste(card, (px, top - pad), card)
         else:
             top = max(y + (0 if not items else 0), 560 if not items else y)
             if items: top = h   # placed after the chips below
